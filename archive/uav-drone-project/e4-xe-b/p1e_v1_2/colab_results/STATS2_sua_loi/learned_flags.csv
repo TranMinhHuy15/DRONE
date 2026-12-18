@@ -1,0 +1,16 @@
+run,selected_step,comp,rmse_pad,learned_ok
+track_cf_first_principles_nominal_B_s0,1000000,1.0,0.01991948045067848,True
+track_cf_first_principles_nominal_B_s1,600000,1.0,0.04209210213782296,True
+track_cf_first_principles_nominal_B_s2,1003520,1.0,0.01868029940936557,True
+track_cf_first_principles_nominal_B_s3,1003520,1.0,0.023201926744098243,True
+track_cf_first_principles_nominal_B_s4,1003520,1.0,0.027031293880556966,True
+track_mj_MJC_nominal_B_s0,1000000,1.0,0.02412234528431602,True
+track_mj_MJC_nominal_B_s1,1003520,1.0,0.02202370654224363,True
+track_mj_MJC_nominal_B_s2,1003520,1.0,0.023452533533988816,True
+track_mj_MJC_nominal_B_s3,1003520,1.0,0.022991735091424315,True
+track_mj_MJC_nominal_B_s4,800000,1.0,0.023220604300052915,True
+track_pyb_PYB_nominal_B_s0,400000,0.9666666666666667,0.05498678858611843,True
+track_pyb_PYB_nominal_B_s1,1003520,1.0,0.019152392566609087,True
+track_pyb_PYB_nominal_B_s2,1003520,1.0,0.021642800601964607,True
+track_pyb_PYB_nominal_B_s3,600000,1.0,0.03719299328221936,True
+track_pyb_PYB_nominal_B_s4,800000,1.0,0.023774785170254997,True

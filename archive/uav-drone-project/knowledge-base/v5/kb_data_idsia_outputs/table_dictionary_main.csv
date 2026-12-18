@@ -1,0 +1,8 @@
+,cột main,đơn vị,ý nghĩa
+0,t,s,"thời gian từ đầu đoạn cắt, bước 0,01 s"
+1,x y z,m,"vị trí thế giới (mocap đã xử lý), z lên"
+2,qx qy qz qw,—,quaternion xyzw thân → thế giới
+3,vx vy vz,m/s,vận tốc thế giới
+4,wx wy wz,rad/s,vận tốc góc hệ thân (mục 3 kiểm)
+5,m1_rads..m4_rads,rad/s,"tốc độ rotor **đo** = eRPM/6 · 2π/60 (6 cặp cực, mục 3)"
+6,ax_body ay_body az_body,m/s²,lực riêng hệ thân (mục 3 kiểm nguồn)

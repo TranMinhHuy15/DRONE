@@ -1,0 +1,470 @@
+{
+ "notebook": "kb_sim_mujoco",
+ "python": "3.13.18",
+ "figures": [
+  "m1_thrust.png",
+  "m2_step_response.png",
+  "m3_yaw.png",
+  "m4_drag.png",
+  "m6_ground_effect.png"
+ ],
+ "tables": [
+  "source_params",
+  "m1_thrust",
+  "m2_step_response",
+  "m3_authority",
+  "m4_drag",
+  "mechanism_card"
+ ],
+ "checks": {},
+ "asserts": {},
+ "asserts_failed": [],
+ "kb": {
+  "m1": [
+   {
+    "index": "conv/MJC",
+    "g_sim": "9.809371104331499",
+    "hover_rpm": "14475.809152959684",
+    "rpm_max": "21713.71372943953",
+    "TW": "2.2499807743510227",
+    "p_exp": "2.0000615451105066",
+    "eps_hover": "2.000111233851485",
+    "kF_rad_eff": "2.8813897319320098e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "phys/MJC",
+    "g_sim": "9.81",
+    "hover_rpm": "14475.809152959684",
+    "rpm_max": "21713.71372943953",
+    "TW": "2.2499999999999996",
+    "p_exp": "1.9999999999999967",
+    "eps_hover": "2.0000000000000044",
+    "kF_rad_eff": "2.881574462788086e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "conv/DYN",
+    "g_sim": "9.81",
+    "hover_rpm": "14475.809152959684",
+    "rpm_max": "21713.71372943953",
+    "TW": "2.2499999999999996",
+    "p_exp": "1.9999999999999967",
+    "eps_hover": "2.0000000000000044",
+    "kF_rad_eff": "2.881574462788086e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "phys/DYN",
+    "g_sim": "9.81",
+    "hover_rpm": "14475.809152959684",
+    "rpm_max": "21713.71372943953",
+    "TW": "2.2499999999999996",
+    "p_exp": "1.9999999999999967",
+    "eps_hover": "2.0000000000000044",
+    "kF_rad_eff": "2.881574462788086e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "conv/MJC_DRAG",
+    "g_sim": "9.809371104331499",
+    "hover_rpm": "14475.809152959684",
+    "rpm_max": "21713.71372943953",
+    "TW": "2.247162100182942",
+    "p_exp": "1.9969278255093565",
+    "eps_hover": "1.9971018722928493",
+    "kF_rad_eff": "2.8813897319320098e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "conv/MJC_GND",
+    "g_sim": "9.809371104331499",
+    "hover_rpm": "14475.809152959684",
+    "rpm_max": "21713.71372943953",
+    "TW": "2.2508443610055604",
+    "p_exp": "2.000061210806671",
+    "eps_hover": "2.0001108083378147",
+    "kF_rad_eff": "2.8824965115870538e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "conv/MJC_GND_DRAG_DW",
+    "g_sim": "9.809371104331499",
+    "hover_rpm": "14475.809152959684",
+    "rpm_max": "21713.71372943953",
+    "TW": "2.248023739248999",
+    "p_exp": "1.9969281834609656",
+    "eps_hover": "1.9971020244791011",
+    "kF_rad_eff": "2.882494847015142e-08",
+    "rotor_state": "False"
+   }
+  ],
+  "m2": {
+   "conv/MJC": {
+    "delay_up_ms": 0.0,
+    "tau_up_ms": 0.5,
+    "delay_down_ms": 0.0,
+    "tau_down_ms": 0.5
+   },
+   "phys/MJC": {
+    "delay_up_ms": 0.0,
+    "tau_up_ms": 0.5,
+    "delay_down_ms": 0.0,
+    "tau_down_ms": 0.5
+   },
+   "conv/DYN": {
+    "delay_up_ms": 0.0,
+    "tau_up_ms": 0.5,
+    "delay_down_ms": 0.0,
+    "tau_down_ms": 0.5
+   },
+   "phys/DYN": {
+    "delay_up_ms": 0.0,
+    "tau_up_ms": 0.5,
+    "delay_down_ms": 0.0,
+    "tau_down_ms": 0.5
+   },
+   "conv/MJC_DRAG": {
+    "delay_up_ms": 0.0,
+    "tau_up_ms": 0.5,
+    "delay_down_ms": 0.0,
+    "tau_down_ms": 0.5
+   },
+   "conv/MJC_GND": {
+    "delay_up_ms": 0.0,
+    "tau_up_ms": 0.5,
+    "delay_down_ms": 0.0,
+    "tau_down_ms": 0.5
+   },
+   "conv/MJC_GND_DRAG_DW": {
+    "delay_up_ms": 0.0,
+    "tau_up_ms": 0.5,
+    "delay_down_ms": 0.0,
+    "tau_down_ms": 0.5
+   }
+  },
+  "m3": [
+   {
+    "config": "conv/MJC",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "False",
+    "rho": "0.5776192851495174",
+    "beta_x_mean": "5.7764357095233094e-05",
+    "beta_z_mean": "3.3365806652469996e-05",
+    "yaw_transient_ratio": "1.0012897706381636"
+   },
+   {
+    "config": "phys/MJC",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "True",
+    "rho": "0.5773141559397426",
+    "beta_x_mean": "5.7795141367829414e-05",
+    "beta_z_mean": "3.3365953256186535e-05",
+    "yaw_transient_ratio": "0.9999999999999896"
+   },
+   {
+    "config": "conv/DYN",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "False",
+    "rho": "0.5775918176508258",
+    "beta_x_mean": "5.776735732360561e-05",
+    "beta_z_mean": "3.336595291742611e-05",
+    "yaw_transient_ratio": "0.9999999999999891"
+   },
+   {
+    "config": "phys/DYN",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "True",
+    "rho": "0.5773397131240091",
+    "beta_x_mean": "5.779258235481768e-05",
+    "beta_z_mean": "3.336595291742611e-05",
+    "yaw_transient_ratio": "0.9999999999999891"
+   },
+   {
+    "config": "conv/MJC_DRAG",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "False",
+    "rho": "0.5776192851495174",
+    "beta_x_mean": "5.7764357095233094e-05",
+    "beta_z_mean": "3.3365806652469996e-05",
+    "yaw_transient_ratio": "1.0012897706381636"
+   },
+   {
+    "config": "conv/MJC_GND",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "False",
+    "rho": "0.5776192851495174",
+    "beta_x_mean": "5.7764357095233094e-05",
+    "beta_z_mean": "3.3365806652469996e-05",
+    "yaw_transient_ratio": "1.0012897706381636"
+   },
+   {
+    "config": "conv/MJC_GND_DRAG_DW",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "False",
+    "rho": "0.5776192851495174",
+    "beta_x_mean": "5.7764357095233094e-05",
+    "beta_z_mean": "3.3365806652469996e-05",
+    "yaw_transient_ratio": "1.0012897706381636"
+   }
+  ],
+  "m4": {
+   "conv/MJC": {
+    "c_x": 0.05926,
+    "c_y": 0.05926,
+    "c_z": 0.10959,
+    "ang_damp_x": 0.008
+   },
+   "phys/MJC": {
+    "c_x": 0.0,
+    "c_y": 0.0,
+    "c_z": -0.0,
+    "ang_damp_x": -0.0
+   },
+   "conv/DYN": {
+    "c_x": 0.0,
+    "c_y": 0.0,
+    "c_z": -0.0,
+    "ang_damp_x": -0.0
+   },
+   "phys/DYN": {
+    "c_x": 0.0,
+    "c_y": 0.0,
+    "c_z": -0.0,
+    "ang_damp_x": -0.0
+   },
+   "conv/MJC_DRAG": {
+    "c_x": 0.26493,
+    "c_y": 0.26493,
+    "c_z": 0.34039,
+    "ang_damp_x": 0.008
+   },
+   "conv/MJC_GND": {
+    "c_x": 0.05926,
+    "c_y": 0.05926,
+    "c_z": 0.10965,
+    "ang_damp_x": 0.008
+   },
+   "conv/MJC_GND_DRAG_DW": {
+    "c_x": 0.26493,
+    "c_y": 0.26493,
+    "c_z": 0.34045,
+    "ang_damp_x": 0.008
+   }
+  },
+  "m6": {
+   "conv/MJC": {
+    "0.03": 1.0,
+    "0.04": 1.0,
+    "0.06": 1.0,
+    "0.08": 1.0,
+    "0.12": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0,
+    "1.0": 1.0
+   },
+   "phys/MJC": {
+    "0.03": 1.0,
+    "0.04": 1.0,
+    "0.06": 1.0,
+    "0.08": 1.0,
+    "0.12": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0,
+    "1.0": 1.0
+   },
+   "conv/DYN": {
+    "0.03": 1.0,
+    "0.04": 1.0,
+    "0.06": 1.0,
+    "0.08": 1.0,
+    "0.12": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0,
+    "1.0": 1.0
+   },
+   "phys/DYN": {
+    "0.03": 1.0,
+    "0.04": 1.0,
+    "0.06": 1.0,
+    "0.08": 1.0,
+    "0.12": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0,
+    "1.0": 1.0
+   },
+   "conv/MJC_DRAG": {
+    "0.03": 1.0,
+    "0.04": 1.0,
+    "0.06": 1.0,
+    "0.08": 1.0,
+    "0.12": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0,
+    "1.0": 1.0
+   },
+   "conv/MJC_GND": {
+    "0.03": 1.2662,
+    "0.04": 1.2389,
+    "0.06": 1.1062,
+    "0.08": 1.0596,
+    "0.12": 1.0263,
+    "0.2": 1.0092,
+    "0.4": 1.002,
+    "1.0": 1.0
+   },
+   "conv/MJC_GND_DRAG_DW": {
+    "0.03": 1.2658,
+    "0.04": 1.2385,
+    "0.06": 1.106,
+    "0.08": 1.0595,
+    "0.12": 1.0262,
+    "0.2": 1.0092,
+    "0.4": 1.002,
+    "1.0": 1.0
+   }
+  },
+  "card": [
+   {
+    "index": "conv/MJC",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.809",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✗",
+    "M3 ρ": "0.578",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.059",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "index": "phys/MJC",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.810",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.577",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.000",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "index": "conv/DYN",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.810",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✗",
+    "M3 ρ": "0.578",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.000",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "index": "phys/DYN",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.810",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.577",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.000",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "index": "conv/MJC_DRAG",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.809",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✗",
+    "M3 ρ": "0.578",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.265",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "index": "conv/MJC_GND",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.809",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✗",
+    "M3 ρ": "0.578",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.059",
+    "M6 f(3 cm)/f(1 m)": "1.266"
+   },
+   {
+    "index": "conv/MJC_GND_DRAG_DW",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.809",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✗",
+    "M3 ρ": "0.578",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.265",
+    "M6 f(3 cm)/f(1 m)": "1.266"
+   },
+   {
+    "index": "THẬT: NanoBench (brushed)",
+    "M1 p / ε_hover": "ε_u 1,69 (theo điện áp)",
+    "M1 T/W": "≈1,47 @3,7 V",
+    "g": "—",
+    "M2 d+τ lên (ms)": "≈40 tổng",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.034",
+    "M3b quá độ yaw": "chưa đo",
+    "M4 c_x (1/s)": "0.38–0.44",
+    "M6 f(3 cm)/f(1 m)": "+9% ở h/R<2 (định tính)"
+   },
+   {
+    "index": "THẬT: IDSIA (brushless)",
+    "M1 p / ε_hover": "1,93 / 1,92",
+    "M1 T/W": "≥1,60",
+    "g": "—",
+    "M2 d+τ lên (ms)": "10+30",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0,30 (tin cậy thấp)",
+    "M3b quá độ yaw": "J_r/J_z 1,1e-3",
+    "M4 c_x (1/s)": "0.35",
+    "M6 f(3 cm)/f(1 m)": "N/A"
+   }
+  ],
+  "source": {
+   "mass": 0.027,
+   "J": [
+    1.4e-05,
+    1.4e-05,
+    2.17e-05
+   ],
+   "kF_rpm": 3.16e-10,
+   "kF_rad": 2.8815744627880866e-08,
+   "kappa_m": 0.025126582278481014,
+   "arm_xy": 0.028072139213105935,
+   "Jr_over_Jz": 0.0,
+   "xml_option": [
+    "<option integrator=\"RK4\" density=\"1.225\" viscosity=\"1.8e-5\" timestep=\"{timestep}\"/>"
+   ],
+   "physics": [
+    "MJC",
+    "DYN",
+    "MJC_GND",
+    "MJC_DRAG",
+    "MJC_DW",
+    "MJC_GND_DRAG_DW"
+   ],
+   "rho": 0.5774657257546326
+  }
+ }
+}

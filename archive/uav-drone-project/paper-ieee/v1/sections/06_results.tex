@@ -1,0 +1,170 @@
+\subsection{Training Outcomes}
+All 39 trained runs passed the training gate and the learned criterion of the checkpoint rule. Fig.~\ref{fig:learning} shows the
+episode return of the four G3 arms. The $\NH=1$ baseline reaches the highest return on its training plant; the history, DR, and
+oracle arms learn more slowly. Training return therefore does not anticipate robustness to other actuators, which is measured
+separately below.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_learning}
+  \caption{Mean episode return during training for the four G3 arms (line: mean over seeds 100--104, smoothed over five
+  logging intervals; band: range over seeds). Each arm is evaluated on its own training plant.}
+  \label{fig:learning}
+\end{figure}
+
+\subsection{Screening: History Length and Controls}
+Table~\ref{tab:screening} and Fig.~\ref{fig:nh} summarize G1 and G2 on the validation split. The region grew with history length,
+from 8.5 cells for $\NH=1$ to 9.0, 12.5, and 16.5 cells for $\NH=4$, 8, and 16. The 16-step history, however, raised the tracking
+error at the identified actuator to 10.9\,cm, beyond the 1\,cm tolerance fixed for G1, so the rule selected $\NH^\star=8$, which
+improved the region by four cells for both seeds. The two-seed oracle trained on $(2,60)$ completed 0.975 of its validation episodes there,
+showing that the slowest anchor can be flown by this policy class.
+
+In G2 the hover-filled control reached 9.5 cells, below the 12.5 cells of the real history by two and four cells for the two seeds,
+which satisfied the pre-set criterion for an information effect but only at its margin for seed~0. Adding rotor speeds to the
+$\NH=1$ observation kept the error low (2.4\,cm) but did not widen the region (9.5 cells). Measured-range DR covered 19.5 cells and
+all three anchors, but its error at the identified actuator was 9.4\,cm, more than 1\,cm above nominal $\NH=8$; by the G2 rule the
+confirmation stage therefore used nominal $\NH=8$ as the main arm, with DR and the oracle as secondary arms.
+
+\input{tables/tab_screening}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_nh_screening}
+  \caption{G1 screening of history length on the validation split (seeds 0 and 1). Markers: individual seeds; bars: mean.
+  Labels give the tracking RMSE of completed episodes at the identified actuator.}
+  \label{fig:nh}
+\end{figure}
+
+\subsection{H1: Action History Widens the Flyable Region}
+Table~\ref{tab:main} reports the confirmation results and Table~\ref{tab:tests} the pre-registered tests. On test$_4$, nominal
+$\NH=8$ flew 14.4 cells against 9.4 for $\NH=1$, a seed-wise difference of 5.0 cells (95\,\% CI 3.8--6.2) that was positive for all
+five seeds (Holm-adjusted $p=0.004$). H1 is therefore confirmed by the registered criterion. The mean completion over the grid rose
+by 0.170 (CI 0.142--0.191). The exact sign-flip test, which cannot fall below 0.0625 with five seeds, gives $p=0.0625$ for every
+comparison in which all seeds agree.
+
+Figs.~\ref{fig:grid_h1} and~\ref{fig:grid_h8} show where the region grows. With one step of delay, $\NH=1$ fails abruptly between
+$\tau=30$ and 60\,ms (completion 0.78 at 45\,ms and 0.01 at 60\,ms), whereas $\NH=8$ still completes 0.94 of the episodes at the
+Crazyflow-native actuator $(1,60)$. In total the history arm gains the cells $(0,80)$, $(1,45)$, $(1,60)$, $(2,15)$, and $(3,0)$,
+that is, both slower lags at moderate delay and longer delays at fast lags. Neither arm flies the
+second Crazyflow anchor $(2,60)$, and no arm flies any cell with three steps of delay and $\tau\geq30$\,ms.
+
+\input{tables/tab_main}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_grid_nom_h1}
+  \caption{Completion rate of the $\NH=1$ baseline on the actuator grid (test$_4$, mean over seeds 100--104, 30 episodes per cell
+  and seed). Orange outline and bold value: flyable cell (completion $\geq0.9$). White markers: identified actuator ($\circ$) and
+  Crazyflow-native actuators with one ($\square$) and two ($\diamond$) delay steps.}
+  \label{fig:grid_h1}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_grid_nom_h8}
+  \caption{Completion rate of the $\NH=8$ history policy on the actuator grid (test$_4$, same conventions as Fig.~\ref{fig:grid_h1}).
+  The region extends to the Crazyflow-native actuator with one delay step.}
+  \label{fig:grid_h8}
+\end{figure}
+
+\subsection{H2: The Gain Comes from the History's Content}
+On the unused test$_5$, the hover-filled control flew 8.6 cells, against 13.8 for the real history and 8.8 for $\NH=1$
+(Fig.~\ref{fig:regions}). The primary contrast, history minus control, was 5.2 cells (CI 3.8--6.6, five of five seeds, Holm-adjusted
+$p=0.006$), which confirms H2. The control and the baseline did not differ ($-0.2$ cells, CI $-0.8$ to $0.4$, $p=0.62$), and its
+grid (Fig.~\ref{fig:grid_h8m}) has the same failure pattern as that of $\NH=1$. Re-evaluating the G3 actors on the new episodes
+reproduced the H1 difference exactly (5.0 cells, CI 3.8--6.2). A larger input without information thus neither helps nor hurts; the
+benefit requires the past commands themselves.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_regions_g3b}
+  \caption{Flyable region per training seed on test$_5$ (G3b). Markers: seeds 100--104; bars and labels: mean. The hover-filled
+  control has the same network input size as the history policy but receives no information about $\mathbf{a}_{t-2},\dots,\mathbf{a}_{t-8}$.}
+  \label{fig:regions}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_grid_nom_h8m}
+  \caption{Completion rate of the hover-filled control on the actuator grid (test$_5$, same conventions as Fig.~\ref{fig:grid_h1}).}
+  \label{fig:grid_h8m}
+\end{figure}
+
+\subsection{Precision Cost}
+The wider envelope is not free. At the identified actuator, $\mathrm{RMSE}_c$ was 2.3\,cm for $\NH=1$ and 5.6\,cm for $\NH=8$ on
+test$_4$, a difference of 3.34\,cm (CI 1.60--5.19) that was positive for all seeds (Holm-adjusted $p=0.031$). On test$_5$ the
+history policy was 3.57\,cm less precise than the hover-filled control (CI 1.53--5.77, five of five seeds), a difference that did not
+reach significance after correction within its secondary family ($p=0.087$). The cost also varied across seeds, from 2.9 to 8.7\,cm
+for the history arm on test$_4$. Fig.~\ref{fig:tradeoff} places every actor in the plane of region and nominal error.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_tradeoff}
+  \caption{Trade-off between robustness and nominal precision on test$_4$. Filled markers: individual seeds; open markers: arm means.
+  Moving up widens the flyable region; moving right increases tracking error at the identified actuator.}
+  \label{fig:tradeoff}
+\end{figure}
+
+\subsection{Domain Randomization and Slow-Plant Oracle}
+Measured-range DR covered 19.2 cells (Fig.~\ref{fig:grid_drm}), 4.8 cells more than nominal $\NH=8$ (CI 4.0--6.0, $p=0.002$), and
+completed 0.99 of the episodes at $(2,60)$. Its error at the identified actuator, 12.3\,cm, was 6.6\,cm larger than that of nominal
+$\NH=8$ on average, with a wide interval (1.0--11.8\,cm, four of five seeds, $p=0.106$). The oracle trained on $(2,60)$ completed
+0.99 of its episodes there (CI 0.97--1.00), confirming that this anchor is feasible for the policy class, and flew 18.6 cells
+(Fig.~\ref{fig:grid_oracle}). The nominal arms' failure at that anchor is therefore a consequence of their training distribution, not
+of a physical limit.
+
+The checkpoint history of the DR runs explains part of their imprecision (Figs.~\ref{fig:drm_comp} and~\ref{fig:drm_rmse}). As
+training continued, the validation error at the identified actuator fell from 14.9\,cm at $4\times10^5$ steps to 5.2\,cm at the end,
+but completion at the slowest corner of the randomization box dropped from 0.99 to 0.87. The selection rule, which favours
+completion, chose the $4\times10^5$-step checkpoint for four of five seeds, retaining coverage at the price of precision.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_grid_drm_h8}
+  \caption{Completion rate of the measured-range DR policy on the actuator grid (test$_4$, same conventions as Fig.~\ref{fig:grid_h1}).
+  Training randomized $d\in\{1,2\}$ and $\tau\in[30,60]$\,ms.}
+  \label{fig:grid_drm}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_grid_oracle}
+  \caption{Completion rate of the slow-plant oracle, trained on $(d,\tau)=(2,60\,\mathrm{ms})$, on the actuator grid (test$_4$, same
+  conventions as Fig.~\ref{fig:grid_h1}).}
+  \label{fig:grid_oracle}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_drm_ckpt_completion}
+  \caption{Validation completion of the DR runs at the four corners of the randomization box versus training steps (markers: mean
+  over seeds 100--104; bars: range). Completion at the slowest corner declines late in training.}
+  \label{fig:drm_comp}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_drm_ckpt_rmse}
+  \caption{Validation padded RMSE of the DR runs at the four corners of the randomization box versus training steps (same conventions
+  as Fig.~\ref{fig:drm_comp}). Precision keeps improving while coverage of the slowest corner degrades.}
+  \label{fig:drm_rmse}
+\end{figure}
+
+\subsection{Cross-Simulator Anchors and Consistency}
+When the frozen nominal actors were executed in PyBullet and MuJoCo with matched vehicle and actuator parameters, completion at
+the three anchors differed from Crazyflow by at most 0.02 and the error at the identified actuator by less than 0.1\,cm
+(Table~\ref{tab:xsim}). This agrees with our preliminary finding that the physics engine matters little once the parameters are
+matched, and indicates that the observed envelopes are a property of the actuator rather than of the Crazyflow implementation.
+Because the same seeds are reused, this check is descriptive. Finally, Fig.~\ref{fig:consistency} tracks the regions of the
+same arm types across the four stages: the ordering and the size of the effect are stable from validation to both test splits.
+
+\input{tables/tab_tests}
+\input{tables/tab_xsim}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_consistency}
+  \caption{Flyable region of the baseline, hover-filled control, and history arms across stages (markers: mean; bars: range over
+  seeds). G1 and G2 use seeds 0--1 on the validation split; G3 and G3b use seeds 100--104 on the two test splits.}
+  \label{fig:consistency}
+\end{figure}

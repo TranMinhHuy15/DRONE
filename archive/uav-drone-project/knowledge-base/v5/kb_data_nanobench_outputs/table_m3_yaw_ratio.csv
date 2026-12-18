@@ -1,0 +1,4 @@
+nguồn,kappa_m,arm_xy,Jx,Jz,rho
+gym-pybullet-drones cf2x.urdf,0.02513,0.02807,1.4e-05,2.17e-05,0.5775
+"Förster 2015 (CF2, đo bàn thử)",0.005964,0.03253,1.395e-05,2.173e-05,0.1177
+"NanoBench (đo, mục 7)",—,—,—,—,0.0336

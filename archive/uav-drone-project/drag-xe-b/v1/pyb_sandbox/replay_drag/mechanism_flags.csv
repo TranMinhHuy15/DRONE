@@ -1,0 +1,29 @@
+sim,engine,variant,mechanism,value,rule,flagged,note
+pyb,PYB,nominal_idsia,lực đẩy (kF),1.0064743461717789,|s_T − 1| > 0.02,False,
+pyb,PYB,nominal_idsia,drag (tắt trong plant),0.28410098151718144,thêm drag giảm MAE att_forced val > 10%,True,"c_fit x -0.017, y -0.020"
+pyb,PYB,nominal_idsia,mô-men quay trục x,0.21101312343273762,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -4.94
+pyb,PYB,nominal_idsia,mô-men quay trục y,0.09547238804871035,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -13.90
+pyb,PYB,nominal_idsia,mô-men quay trục z,0.7745736634080469,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -0.04
+pyb,PYB,nominal_idsia,"quán tính rotor (yaw, = 0 trong plant)",0.0012602994977572682,tăng R² ω̇_z val > 0.1,True,R² -0.04 → 0.46
+pyb,PYB,nominal_idsia,trễ RPM → ω̇,10.0,"|trễ| ≥ 20 ms ở trục nào, hoặc tối ưu ở mép",False,"{""x"": -10, ""y"": -10, ""z (có rotor)"": -10}"
+pyb,PYB,sens_cf21b,lực đẩy (kF),1.006476631921097,|s_T − 1| > 0.02,False,
+pyb,PYB,sens_cf21b,drag (tắt trong plant),0.28410098151718144,thêm drag giảm MAE att_forced val > 10%,True,"c_fit x -0.017, y -0.020"
+pyb,PYB,sens_cf21b,mô-men quay trục x,0.2202256437629991,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -4.44
+pyb,PYB,sens_cf21b,mô-men quay trục y,0.11147629796746349,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -9.87
+pyb,PYB,sens_cf21b,mô-men quay trục z,0.3885332075657946,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -0.40
+pyb,PYB,sens_cf21b,"quán tính rotor (yaw, = 0 trong plant)",0.0013008887490553122,tăng R² ω̇_z val > 0.1,True,R² -0.40 → 0.17
+pyb,PYB,sens_cf21b,trễ RPM → ω̇,10.0,"|trễ| ≥ 20 ms ở trục nào, hoặc tối ưu ở mép",False,"{""x"": -10, ""y"": -10, ""z (có rotor)"": -10}"
+pyb,DYN,nominal_idsia,lực đẩy (kF),1.0064798125630328,|s_T − 1| > 0.02,False,
+pyb,DYN,nominal_idsia,drag (tắt trong plant),0.28410098151718144,thêm drag giảm MAE att_forced val > 10%,True,"c_fit x -0.020, y -0.024"
+pyb,DYN,nominal_idsia,mô-men quay trục x,0.21101577260456314,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -4.94
+pyb,DYN,nominal_idsia,mô-men quay trục y,0.09547297218596532,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -13.90
+pyb,DYN,nominal_idsia,mô-men quay trục z,0.7718193129663645,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -0.05
+pyb,DYN,nominal_idsia,"quán tính rotor (yaw, = 0 trong plant)",0.0012615146204036974,tăng R² ω̇_z val > 0.1,True,R² -0.05 → 0.46
+pyb,DYN,nominal_idsia,trễ RPM → ω̇,10.0,"|trễ| ≥ 20 ms ở trục nào, hoặc tối ưu ở mép",False,"{""x"": -10, ""y"": -10, ""z (có rotor)"": -10}"
+pyb,DYN,sens_cf21b,lực đẩy (kF),1.0064821729893294,|s_T − 1| > 0.02,False,
+pyb,DYN,sens_cf21b,drag (tắt trong plant),0.28410098151718144,thêm drag giảm MAE att_forced val > 10%,True,"c_fit x -0.021, y -0.024"
+pyb,DYN,sens_cf21b,mô-men quay trục x,0.22023610187687243,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -4.44
+pyb,DYN,sens_cf21b,mô-men quay trục y,0.1114783699031019,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -9.87
+pyb,DYN,sens_cf21b,mô-men quay trục z,0.38799228628231913,"gain ∉ [0.8, 1.25] hoặc R² val (gain 1) < 0",True,R² val gain1 -0.40
+pyb,DYN,sens_cf21b,"quán tính rotor (yaw, = 0 trong plant)",0.0013017326148685392,tăng R² ω̇_z val > 0.1,True,R² -0.40 → 0.17
+pyb,DYN,sens_cf21b,trễ RPM → ω̇,10.0,"|trễ| ≥ 20 ms ở trục nào, hoặc tối ưu ở mép",False,"{""x"": -10, ""y"": -10, ""z (có rotor)"": -10}"

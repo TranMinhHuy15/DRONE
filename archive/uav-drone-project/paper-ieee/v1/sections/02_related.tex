@@ -1,0 +1,34 @@
+\subsection{Reinforcement Learning for Low-Level Quadrotor Control}
+Hwangbo~et~al.~\cite{hwangbo2017control} showed that a neural policy trained in simulation can stabilize a quadrotor from
+rotor-level commands. Molchanov~et~al.~\cite{molchanov2019sim} trained a single low-level policy that transferred to several
+quadrotors of different size by randomizing their dynamics parameters during training. Kaufmann~et~al.~\cite{kaufmann2022benchmark} compared action
+abstractions and found collective thrust and body rates more robust to transfer than individual rotor commands, and RL policies
+have since reached champion-level drone racing~\cite{kaufmann2023champion}. For nano-quadrotors, Eschmann~et~al.~\cite{eschmann2024learning}
+trained RPM-level policies in seconds with an asymmetric actor-critic~\cite{pinto2018asymmetric}, a curriculum, and an action
+history, and deployed them on a Crazyflie. Chen~et~al.~\cite{chen2024simpleflight} identified five design factors for zero-shot
+transfer of PPO policies on the Crazyflie~2.1, including the actor inputs and action smoothness. These works establish that
+motor-level RL can fly real vehicles; they do not measure how the flyable range of actuators depends on what the policy observes.
+
+\subsection{History and Partial Observability}
+When part of the state is hidden, a policy can recover it from past observations and actions, either with a recurrent
+network~\cite{heess2015memory,ni2022recurrent} or with a finite window fed to a feed-forward network. Legged locomotion policies use
+proprioceptive histories to adapt to unobserved terrain and dynamics~\cite{lee2020learning,kumar2021rma}. For quadrotors, an action
+history was reported as important for RPM-level control under motor delay~\cite{eschmann2024learning}, whereas adding up to three
+past actions did not clearly help a racing policy across platforms~\cite{ferede2025onenet}. These two observations differ in task,
+action abstraction, and history length. Unlike them, we vary only the history while keeping vehicle, task, and training fixed, and
+we separate the information carried by the history from the input size with a matched control.
+
+\subsection{Domain Randomization and Simulator Fidelity}
+Domain randomization trains a policy on a distribution of simulators so that the real system looks like one more
+sample~\cite{tobin2017domain,peng2018sim}. Its success depends on the randomized range containing the real
+parameters~\cite{zhao2020sim}. Several open simulators exist for the Crazyflie: gym-pybullet-drones~\cite{panerati2021learning} on
+PyBullet~\cite{coumans2021pybullet}, MuJoCo-Drones-Gym~\cite{tayal2026mujocodrones} on MuJoCo~\cite{todorov2012mujoco}, and
+Crazyflow~\cite{schuck2026crazyflow}, whose dynamics are identified from flight data. Public nano-quadrotor flight datasets now
+allow such models to be checked against real logs~\cite{busetto2026nanodrone,ullah2026nanobench}. We use one of them to set the
+actuator range, then report how randomizing within that range trades coverage against precision.
+
+\subsection{Statistical Practice in Deep RL}
+Results in deep RL vary strongly across random seeds, and comparisons based on few runs or on the best run are
+unreliable~\cite{henderson2018matters}. Agarwal~et~al.~\cite{agarwal2021precipice} recommend interval estimates over runs instead of
+point estimates. We follow this advice with seed-level bootstrap intervals~\cite{efron1994bootstrap}, Holm-corrected
+tests~\cite{holm1979simple}, and test splits that are never used for any choice.

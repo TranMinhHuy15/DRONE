@@ -1,0 +1,13 @@
+split,source,axis,median,count
+calibration,IMU,x,0.389,18
+calibration,IMU,y,0.4,17
+calibration,Vicon,x,0.426,18
+calibration,Vicon,y,0.397,17
+test,IMU,x,0.378,48
+test,IMU,y,0.394,48
+test,Vicon,x,0.452,48
+test,Vicon,y,0.386,48
+validation,IMU,x,0.381,11
+validation,IMU,y,0.401,11
+validation,Vicon,x,0.398,11
+validation,Vicon,y,0.381,11

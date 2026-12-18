@@ -1,0 +1,4 @@
+,M1 p / ε_hover,M1 T/W,g,M2 d+τ lên (ms),M3 dấu r/p/y,M3 ρ,M3b quá độ yaw,M4 c_x (1/s),M6 f(3 cm)/f(1 m)
+conv/first_principles,2.17 / 2.13,1.49,9.783,0+154,✓✓✓,0.112,0.71,0.455,1.000
+THẬT: NanoBench (brushed),"ε_u 1,69 (theo điện áp)","≈1,47 @3,7 V",—,≈40 tổng,✓✓✓,0.034,chưa đo,0.38–0.44,+9% ở h/R<2 (định tính)
+THẬT: IDSIA (brushless),"1,93 / 1,92","≥1,60",—,10+30,✓✓✓,"0,30 (tin cậy thấp)","J_r/J_z 1,1e-3",0.35,N/A

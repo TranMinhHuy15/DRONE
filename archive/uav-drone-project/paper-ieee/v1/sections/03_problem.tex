@@ -1,0 +1,63 @@
+\subsection{Vehicle and Flight Data}
+The vehicle is a Crazyflie~2.1 Brushless (mass 45\,g, rotor offset 35.4\,mm along each body axis). We take its rigid-body parameters and thrust coefficient
+from the public system-identification benchmark of Busetto~et~al.~\cite{busetto2026nanodrone}, which provides 15 motion-capture
+flights at 100\,Hz. The raw logs of the benchmark's development branch additionally record the normalized motor commands and the
+electrical rotor speeds; dividing the latter by the six pole pairs gives the mechanical rotor speed. These two signals allow the
+command-to-rotor-speed path to be identified directly.
+
+\subsection{Actuator Model}\label{sec:actuator}
+Let $\mathbf{c}_t\in\mathbb{R}^4$ be the motor command at control step $t$ ($\Delta t = 10$\,ms) and $\bm{\omega}_t$ the rotor
+speed. We model each motor as a first-order lag followed by a pure delay of $d$ steps:
+\begin{equation}
+  \mathbf{y}_t = \alpha\,\mathbf{c}_t + (1-\alpha)\,\mathbf{y}_{t-1}, \qquad
+  \bm{\omega}_t = \mathbf{g}\odot\mathbf{y}_{t-d} + \mathbf{o},
+  \label{eq:actuator}
+\end{equation}
+where $\alpha=\Delta t/(\tau+\Delta t)$, $\tau$ is the time constant, $\odot$ is the element-wise product, and
+$\mathbf{g},\mathbf{o}\in\mathbb{R}^4$ are per-motor gains and offsets. Fitting \eqref{eq:actuator} to the raw logs gives $d=1$ step (10\,ms), $\tau=30$\,ms, and a coefficient of determination
+$R^2=0.93$. The rotor speed reached for a given command
+also increases with battery voltage between flights; this effect is not modelled. With the identified actuator, a linear drag
+term, and the rotor reaction torque, a first-principles model predicts the benchmark's test flights 50 steps ahead with a mean absolute position error of
+0.108\,m, compared with 0.127\,m for the benchmark's physics baseline and 0.112\,m for its hybrid physics-plus-residual
+model~\cite{busetto2026nanodrone}; our evaluation reimplements the published protocol and may differ in minor details.
+
+\subsection{Simulator Motor Models}
+Table~\ref{tab:actuator} compares the identified actuator with the default motor models of three open simulators.
+gym-pybullet-drones~\cite{panerati2021learning} and MuJoCo-Drones-Gym~\cite{tayal2026mujocodrones} set rotor speeds
+instantaneously, whereas the identified Crazyflow model of the same vehicle~\cite{schuck2026crazyflow} uses time constants of 57 and
+62\,ms for spin-up and spin-down, about twice the value we measure. A policy trained in one of these simulators therefore meets a
+different actuator when moved to another, or to the vehicle. Fig.~\ref{fig:step} shows the step responses of the actuators studied
+in this paper.
+
+\input{tables/tab_actuator}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_actuator_step}
+  \caption{Normalized rotor-speed response to a command step for the 24 actuators of the evaluation grid (grey) and the three
+  anchors: the actuator identified from flight data ($d{=}1$, $\tau{=}30$\,ms) and the Crazyflow-native actuator with one or two
+  steps of delay ($\tau{=}60$\,ms). One delay step is 10\,ms.}
+  \label{fig:step}
+\end{figure}
+
+\subsection{Problem Statement}\label{sec:statement}
+Let $\mathcal{A}(d,\tau)$ denote the plant obtained by inserting actuator \eqref{eq:actuator} with delay $d$ and time constant
+$\tau$ into the rigid-body model. The evaluation grid is
+\begin{equation}
+  \mathcal{G} = \{0,1,2,3\} \times \{0, 15, 30, 45, 60, 80\}\,\text{ms},
+  \label{eq:grid}
+\end{equation}
+which contains the identified actuator $(1,30)$ and the Crazyflow-native actuators $(1,60)$ and $(2,60)$. For a policy $\pi$ let
+$C(\pi; d,\tau)$ be the fraction of evaluation episodes it completes on $\mathcal{A}(d,\tau)$ without triggering a termination
+condition. The flyable region of $\pi$ is
+\begin{equation}
+  \Region(\pi) = \bigl|\{(d,\tau)\in\mathcal{G} : C(\pi;d,\tau)\geq 0.9\}\bigr| \in \{0,\dots,24\}.
+  \label{eq:region}
+\end{equation}
+We seek observation designs that increase $\Region$ for a policy trained on the identified actuator, and we report the price paid in
+tracking error at that actuator. We test two pre-registered hypotheses:
+\begin{itemize}
+  \item[\textbf{H1}] Adding the previous $\NH$ actions to the actor's observation increases $\Region$ relative to $\NH=1$.
+  \item[\textbf{H2}] The increase is caused by the information in the history, not by the larger input: a history of the same size
+        filled with the hover command does not reproduce it.
+\end{itemize}

@@ -1,0 +1,6 @@
+,R2_calibration,R2_test,RMSE_test,resid_slope_per_V
+PWM tuyến tính,0.374,0.225,0.328,0.9
+PWM bậc 2,0.38,0.251,0.322,0.916
+PWM bậc 2 + Vbat,0.648,0.515,0.259,0.395
+ū^ε (điện áp motor),0.502,0.578,0.242,-0.571
+"ū^ε, không hệ số tự do",0.224,0.453,0.275,-0.616

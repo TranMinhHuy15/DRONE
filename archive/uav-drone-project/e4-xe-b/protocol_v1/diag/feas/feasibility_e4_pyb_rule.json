@@ -1,0 +1,13 @@
+{
+ "rule_revised": {
+  "L2": true,
+  "L3": false
+ },
+ "rule_initial": {
+  "L2": false,
+  "L3": false
+ },
+ "note": "quy tắc ban đầu (sai số ≤0,15 m, bão hòa ≤1 %) không đạt ở mức nào; bão hòa 34 % ngay ở hover → tiêu chí không dùng được; sửa sau khi xem kết quả",
+ "sim": "pyb",
+ "n": 40
+}

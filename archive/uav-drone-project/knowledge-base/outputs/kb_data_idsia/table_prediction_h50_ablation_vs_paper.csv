@@ -1,0 +1,12 @@
+model,mae_pos_m,p95_pos_m,mae_rot_deg
+P2 + quay + drag,0.1083,0.2386,22.0873
+"P2-noquay: drag, ω̇ = 0",0.1108,0.2165,14.3842
+P3: drag + chỉ quay yaw (mô hình B),0.111,0.216,15.0907
+phys+res (paper),0.1119,,
+"P0 ≈ Physics IDSIA (ω̇ = 0, không drag)",0.1242,0.2377,14.3842
+physics (paper),0.1269,,
+P1 + quay,0.1436,0.2818,22.0873
+residual (paper),0.1712,,
+LSTM (paper),0.2572,,
+naive (giữ trạng thái),0.6756,0.9115,
+naive (paper),0.6797,,

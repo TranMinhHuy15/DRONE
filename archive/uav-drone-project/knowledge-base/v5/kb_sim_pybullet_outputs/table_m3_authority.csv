@@ -1,0 +1,7 @@
+config,sign_roll,sign_pitch,sign_yaw,rho,beta_x_mean,beta_z_mean,yaw_transient_ratio
+conv/PYB,True,True,True,0.5788,5.763e-05,3.336e-05,1.038
+phys/PYB,True,True,True,0.5788,5.765e-05,3.337e-05,1
+conv/DYN,True,True,True,0.5773,5.779e-05,3.337e-05,1
+conv/PYB_DRAG,True,True,True,0.5788,5.763e-05,3.336e-05,1.038
+conv/PYB_GND,True,True,True,0.5786,5.765e-05,3.336e-05,1.038
+conv/PYB_GND_DRAG_DW,True,True,True,0.5786,5.765e-05,3.336e-05,1.038

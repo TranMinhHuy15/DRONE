@@ -1,0 +1,18 @@
+traces: 12 (fit 9, val 3); chặn không mở: ['melon_20251017_run1', 'melon_20251017_run2', 'melon_20251017_run3']
+pybullet build time: Nov 22 2026 07:48:45
+/usr/local/lib/python3.13/site-packages/gymnasium/spaces/box.py:300: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/usr/local/lib/python3.13/site-packages/gymnasium/spaces/box.py:369: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+pyb PYB nominal_idsia: 118 s
+pyb PYB sens_cf21b: 116 s
+pyb DYN nominal_idsia: 306 s
+pyb DYN sens_cf21b: 307 s
+drag tham chiếu (dữ liệu FIT): c_x 0.3522, c_y 0.3275
+                  config  C1_acc_p99_abs_ms2  C1_acc_p99_rel_net_acc  C1_acc_p99_rel  C1_wd_p99_rel  C1_ok  C2_attforced_rel           C2_ref  C2_ok     C3_kF_eff    C3_rel  C3_ok    C4_c_x    C4_c_y  C4_ok
+0  pyb/PYB/nominal_idsia        5.426063e-02            2.879106e-02    5.040735e-03   6.183263e-03   True          0.019806  att_forced_drag   True  3.744085e-08  0.000065   True -0.016615 -0.019678   True
+1     pyb/PYB/sens_cf21b        5.452547e-02            2.892919e-02    5.065339e-03   8.839679e-03   True          0.020142  att_forced_drag   True  3.744093e-08  0.000063   True -0.017279 -0.019822   True
+2  pyb/DYN/nominal_idsia        8.695586e-10            6.797306e-10    8.078075e-11   4.853274e-10   True          0.023973  att_forced_drag   True  3.744105e-08  0.000060   True -0.020175 -0.024168   True
+3     pyb/DYN/sens_cf21b        8.695406e-10            6.797007e-10    8.077909e-11   4.758777e-10   True          0.024439  att_forced_drag   True  3.744114e-08  0.000058   True -0.021090 -0.024366   True
+GATE replay: ĐẠT 4/4, skip 0, lỗi 0, bộ replay nhất quán: True; phạm vi split {'fit': 9, 'val': 3} đúng: True
+rc=0

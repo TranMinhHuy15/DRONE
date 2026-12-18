@@ -1,0 +1,47 @@
+\subsection{Why the History Helps}
+Under actuator~\eqref{eq:actuator} the rotor speeds at time $t$ are a filtered, delayed function of earlier commands. A policy that
+observes only $\mathbf{a}_{t-1}$ must infer the rest from the vehicle's response, which reaches the observation one or more steps
+later. The results suggest that this inference is the bottleneck: giving the policy the eight previous commands extended the region
+mainly towards slower lags at one step of delay and towards longer delays at fast lags (Figs.~\ref{fig:grid_h1} and~\ref{fig:grid_h8}),
+while a history of identical size carrying no information changed nothing (Fig.~\ref{fig:regions}). The matched control rules out the
+alternative that a larger network input, or the associated change in initialization, explains the gain.
+
+The screening data are consistent with a dependence on history length relative to the actuator's memory. Four past actions, which
+cover 40\,ms, barely changed the region (9.0 versus 8.5 cells), whereas eight actions improved it by four cells and sixteen by eight
+(Fig.~\ref{fig:nh}). This may reconcile the two earlier reports: Eschmann~et~al.~\cite{eschmann2024learning} found an action history
+important for RPM-level control under motor delay, whereas Ferede~et~al.~\cite{ferede2025onenet} saw no clear benefit from one to
+three past actions in a racing setting with a different action abstraction. Our length evidence comes from two screening seeds only
+and should be confirmed before it is stated as a rule.
+
+\subsection{Robustness Has a Price}
+In every comparison, the arms that flew more actuators were less precise on the actuator they were trained for (Fig.~\ref{fig:tradeoff}).
+The history policy roughly doubled the nominal tracking error, and DR and the oracle, which cover the slow anchors, reached 8.8 to
+12.3\,cm. A possible explanation is that a policy that must remain stable when commands take effect later learns more conservative,
+lower-gain behaviour, which costs tracking accuracy on a fast actuator. The DR checkpoint history supports this reading: precision and
+slow-corner coverage moved in opposite directions during training (Figs.~\ref{fig:drm_comp} and~\ref{fig:drm_rmse}), and a selection
+rule that favours completion retained coverage. Which point on this curve is preferable depends on the application; we therefore
+report both axes instead of a single score.
+
+\subsection{Implications for Simulator Choice and Transfer}
+Because the actor's envelope at matched parameters was nearly identical in three engines (Table~\ref{tab:xsim}), the choice of physics
+engine appears less important than the actuator model it is given. A motor-level policy trained with $\NH=1$ on the identified actuator
+fails on the Crazyflow-native actuator, and a policy trained with that simulator's default motor model would face the reverse mismatch
+on the vehicle. Reporting the flyable region on an actuator grid makes this sensitivity explicit and could complement single-condition
+benchmarks when simulators or vehicles are compared.
+
+\subsection{Limitations}
+First, all results are in simulation. The actuator parameters come from real flight logs, but no policy was flown on hardware, so we
+make no claim about sim-to-real transfer. Second, the study uses one vehicle, one tracking task, one network size, and one
+training budget; the effect size may differ for other platforms, action abstractions, or recurrent policies. Third, confirmation used
+five training seeds. The registered $t$-based tests met their criterion, but the exact sign-flip test cannot go below 0.0625 with five
+seeds, so the evidence should be read as consistent across all seeds rather than as a small $p$-value under minimal assumptions.
+Fourth, the $\NH=1$ and $\NH=8$ actors were shared by G3 and G3b, so the replication of H1 on test$_5$ uses new episodes but not new
+training seeds. Fifth, the full grid was evaluated in Crazyflow only; PyBullet and MuJoCo were checked at three anchors. Sixth, no
+nominally trained arm flew the slowest Crazyflow anchor, and no arm flew any cell with three delay steps and $\tau\geq30$\,ms. Finally,
+the actuator model omits the dependence of rotor speed on battery voltage.
+
+\subsection{Future Work}
+The next steps follow from these limitations: hardware flights on the Crazyflie~2.1 Brushless with the identified actuator; a
+confirmatory test of the relation between history length and actuator memory over a wider range of delays; full-grid evaluation in
+additional simulators; and combinations of the action history with an asymmetric critic~\cite{pinto2018asymmetric} or with recurrent
+policies~\cite{ni2022recurrent}, which may reduce the precision cost.

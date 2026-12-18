@@ -1,0 +1,698 @@
+{
+ "summary": {
+  "rows": 36,
+  "passed": 34,
+  "as_expected": 36,
+  "not_as_expected": 0,
+  "missing_mandatory": [],
+  "sims": {
+   "pyb": true,
+   "mj": false,
+   "cf": false
+  },
+  "require_all": false,
+  "gate_G1": "PASS-PARTIAL"
+ },
+ "rows": [
+  {
+   "test": "motor_sign_roll_pitch",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "PYB",
+   "mods": "",
+   "value": [
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "threshold": [
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "motor_sign_yaw",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "PYB",
+   "mods": "",
+   "value": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "threshold": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "hover_rpm_vs_native",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "PYB",
+   "mods": "",
+   "value": 14468.43,
+   "threshold": 14468.43,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "hover_open_loop_1s_dz_mm",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "PYB",
+   "mods": "",
+   "value": 0.0,
+   "threshold": 2.0,
+   "passed": true,
+   "expected_pass": true,
+   "note": "RPM hover giải từ đúng mô hình lực đẩy + G của simulator",
+   "as_expected": true
+  },
+  {
+   "test": "freefall_err_pct",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "PYB",
+   "mods": "",
+   "value": 2.0306,
+   "threshold": 0.5,
+   "passed": false,
+   "expected_pass": false,
+   "note": "có lực cản (damping/fluid/drag) → lệch là đúng",
+   "as_expected": true
+  },
+  {
+   "test": "free_rotation_dL_pct",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "PYB",
+   "mods": "",
+   "value": 18.5429,
+   "threshold": 0.5,
+   "passed": false,
+   "expected_pass": false,
+   "note": "damping góc / nhớt chất lưu",
+   "as_expected": true
+  },
+  {
+   "test": "reset_roundtrip_maxerr",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "PYB",
+   "mods": "",
+   "value": 2.22e-16,
+   "threshold": 1e-06,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "timing",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "PYB",
+   "mods": "",
+   "value": {
+    "t": 0.074,
+    "ctrl_steps": 37,
+    "phys_per_ctrl": 2.0,
+    "expected_phys_per_ctrl": 2
+   },
+   "threshold": "t = n/ctrl_freq",
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "dt_convergence_ratio",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "PYB",
+   "mods": "",
+   "value": {
+    "e1000_mm": 10.8933,
+    "e2000_mm": 8.6286,
+    "ratio": 0.792
+   },
+   "threshold": "ratio<1",
+   "passed": true,
+   "expected_pass": true,
+   "note": "so với lời giải 4000 Hz, doublet 1 s",
+   "as_expected": true
+  },
+  {
+   "test": "motor_sign_roll_pitch",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "PYB",
+   "mods": "no_damping,g981",
+   "value": [
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "threshold": [
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "motor_sign_yaw",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "PYB",
+   "mods": "no_damping,g981",
+   "value": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "threshold": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "hover_rpm_vs_native",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "PYB",
+   "mods": "no_damping,g981",
+   "value": 14475.81,
+   "threshold": 14468.43,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "hover_open_loop_1s_dz_mm",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "PYB",
+   "mods": "no_damping,g981",
+   "value": 0.0,
+   "threshold": 2.0,
+   "passed": true,
+   "expected_pass": true,
+   "note": "RPM hover giải từ đúng mô hình lực đẩy + G của simulator",
+   "as_expected": true
+  },
+  {
+   "test": "freefall_err_pct",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "PYB",
+   "mods": "no_damping,g981",
+   "value": 0.2,
+   "threshold": 0.5,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "free_rotation_dL_pct",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "PYB",
+   "mods": "no_damping,g981",
+   "value": 0.0317,
+   "threshold": 0.5,
+   "passed": true,
+   "expected_pass": true,
+   "note": "bảo toàn mô-men động lượng (hệ thế giới)",
+   "as_expected": true
+  },
+  {
+   "test": "reset_roundtrip_maxerr",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "PYB",
+   "mods": "no_damping,g981",
+   "value": 2.22e-16,
+   "threshold": 1e-06,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "timing",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "PYB",
+   "mods": "no_damping,g981",
+   "value": {
+    "t": 0.074,
+    "ctrl_steps": 37,
+    "phys_per_ctrl": 2.0,
+    "expected_phys_per_ctrl": 2
+   },
+   "threshold": "t = n/ctrl_freq",
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "dt_convergence_ratio",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "PYB",
+   "mods": "no_damping,g981",
+   "value": {
+    "e1000_mm": 8.0456,
+    "e2000_mm": 5.3244,
+    "ratio": 0.662
+   },
+   "threshold": "ratio<1",
+   "passed": true,
+   "expected_pass": true,
+   "note": "so với lời giải 4000 Hz, doublet 1 s",
+   "as_expected": true
+  },
+  {
+   "test": "motor_sign_roll_pitch",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "DYN",
+   "mods": "",
+   "value": [
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "threshold": [
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "motor_sign_yaw",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "DYN",
+   "mods": "",
+   "value": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "threshold": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "hover_rpm_vs_native",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "DYN",
+   "mods": "",
+   "value": 14468.43,
+   "threshold": 14468.43,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "hover_open_loop_1s_dz_mm",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "DYN",
+   "mods": "",
+   "value": 0.0,
+   "threshold": 2.0,
+   "passed": true,
+   "expected_pass": true,
+   "note": "RPM hover giải từ đúng mô hình lực đẩy + G của simulator",
+   "as_expected": true
+  },
+  {
+   "test": "freefall_err_pct",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "DYN",
+   "mods": "",
+   "value": 0.2,
+   "threshold": 0.5,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "free_rotation_dL_pct",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "DYN",
+   "mods": "",
+   "value": 0.0317,
+   "threshold": 0.5,
+   "passed": true,
+   "expected_pass": true,
+   "note": "bảo toàn mô-men động lượng (hệ thế giới)",
+   "as_expected": true
+  },
+  {
+   "test": "reset_roundtrip_maxerr",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "DYN",
+   "mods": "",
+   "value": 2.78e-17,
+   "threshold": 1e-06,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "timing",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "DYN",
+   "mods": "",
+   "value": {
+    "t": 0.074,
+    "ctrl_steps": 37,
+    "phys_per_ctrl": 2.0,
+    "expected_phys_per_ctrl": 2
+   },
+   "threshold": "t = n/ctrl_freq",
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "dt_convergence_ratio",
+   "sim": "pyb",
+   "config": "conv",
+   "engine": "DYN",
+   "mods": "",
+   "value": {
+    "e1000_mm": 3.174,
+    "e2000_mm": 1.0582,
+    "ratio": 0.333
+   },
+   "threshold": "ratio<1",
+   "passed": true,
+   "expected_pass": true,
+   "note": "so với lời giải 4000 Hz, doublet 1 s",
+   "as_expected": true
+  },
+  {
+   "test": "motor_sign_roll_pitch",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "DYN",
+   "mods": "no_damping,g981",
+   "value": [
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "threshold": [
+    [
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "motor_sign_yaw",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "DYN",
+   "mods": "no_damping,g981",
+   "value": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "threshold": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "hover_rpm_vs_native",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "DYN",
+   "mods": "no_damping,g981",
+   "value": 14475.81,
+   "threshold": 14468.43,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "hover_open_loop_1s_dz_mm",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "DYN",
+   "mods": "no_damping,g981",
+   "value": 0.0,
+   "threshold": 2.0,
+   "passed": true,
+   "expected_pass": true,
+   "note": "RPM hover giải từ đúng mô hình lực đẩy + G của simulator",
+   "as_expected": true
+  },
+  {
+   "test": "freefall_err_pct",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "DYN",
+   "mods": "no_damping,g981",
+   "value": 0.2,
+   "threshold": 0.5,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "free_rotation_dL_pct",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "DYN",
+   "mods": "no_damping,g981",
+   "value": 0.0317,
+   "threshold": 0.5,
+   "passed": true,
+   "expected_pass": true,
+   "note": "bảo toàn mô-men động lượng (hệ thế giới)",
+   "as_expected": true
+  },
+  {
+   "test": "reset_roundtrip_maxerr",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "DYN",
+   "mods": "no_damping,g981",
+   "value": 2.78e-17,
+   "threshold": 1e-06,
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "timing",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "DYN",
+   "mods": "no_damping,g981",
+   "value": {
+    "t": 0.074,
+    "ctrl_steps": 37,
+    "phys_per_ctrl": 2.0,
+    "expected_phys_per_ctrl": 2
+   },
+   "threshold": "t = n/ctrl_freq",
+   "passed": true,
+   "expected_pass": true,
+   "note": "",
+   "as_expected": true
+  },
+  {
+   "test": "dt_convergence_ratio",
+   "sim": "pyb",
+   "config": "phys",
+   "engine": "DYN",
+   "mods": "no_damping,g981",
+   "value": {
+    "e1000_mm": 3.1779,
+    "e2000_mm": 1.0595,
+    "ratio": 0.333
+   },
+   "threshold": "ratio<1",
+   "passed": true,
+   "expected_pass": true,
+   "note": "so với lời giải 4000 Hz, doublet 1 s",
+   "as_expected": true
+  }
+ ]
+}

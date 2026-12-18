@@ -1,0 +1,426 @@
+{
+  "sim": "cf",
+  "episodes": 3,
+  "own_validation": {
+    "rpm": {
+      "aggregate": {
+        "n": 3,
+        "success": 1.0,
+        "crash": 0.0,
+        "rmse_median": 0.04064822188552997,
+        "smooth": 0.4684019346097455
+      },
+      "rows": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.04064822188552997,
+          "final_err": 0.04365683167946009,
+          "smooth": 0.46617612685323045
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.043314685822576034,
+          "final_err": 0.043582453101933906,
+          "smooth": 0.4805527902871197
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.0392114708572685,
+          "final_err": 0.04300254715438332,
+          "smooth": 0.4584768866888863
+        }
+      ],
+      "seconds": 2.093976999996812,
+      "max_rmse_difference": 0.0,
+      "saved_rows": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.04064822188552997,
+          "final_err": 0.04365683167946009,
+          "smooth": 0.46617612685323045
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.043314685822576034,
+          "final_err": 0.043582453101933906,
+          "smooth": 0.4805527902871197
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.0392114708572685,
+          "final_err": 0.04300254715438332,
+          "smooth": 0.4584768866888863
+        }
+      ]
+    },
+    "ctbr": {
+      "aggregate": {
+        "n": 3,
+        "success": 1.0,
+        "crash": 0.0,
+        "rmse_median": 0.025873114148530548,
+        "smooth": 0.3511760521076779
+      },
+      "rows": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.028475379786387055,
+          "final_err": 0.03040617379218249,
+          "smooth": 0.36146517808146345
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.025873114148530548,
+          "final_err": 0.017674783035660013,
+          "smooth": 0.3387250969146959
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.024775949988519168,
+          "final_err": 0.030301023642346665,
+          "smooth": 0.35333788132687427
+        }
+      ],
+      "seconds": 6.649390599995968,
+      "max_rmse_difference": 0.0,
+      "saved_rows": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.028475379786387055,
+          "final_err": 0.03040617379218249,
+          "smooth": 0.36146517808146345
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.025873114148530548,
+          "final_err": 0.017674783035660013,
+          "smooth": 0.3387250969146959
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.024775949988519168,
+          "final_err": 0.030301023642346665,
+          "smooth": 0.35333788132687427
+        }
+      ]
+    }
+  },
+  "g1": [
+    {
+      "test": "motor_sign_roll_pitch",
+      "sim": "cf",
+      "config": "conv",
+      "engine": "first_principles",
+      "mods": "",
+      "value": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "threshold": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "motor_sign_yaw",
+      "sim": "cf",
+      "config": "conv",
+      "engine": "first_principles",
+      "mods": "",
+      "value": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "threshold": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "hover_open_loop_1s_dz_mm",
+      "sim": "cf",
+      "config": "conv",
+      "engine": "first_principles",
+      "mods": "",
+      "value": 0.0,
+      "threshold": 2.0,
+      "passed": true,
+      "expected_pass": true,
+      "note": "RPM hover giải từ đúng mô hình lực đẩy + G của simulator",
+      "as_expected": true
+    },
+    {
+      "test": "freefall_err_pct",
+      "sim": "cf",
+      "config": "conv",
+      "engine": "first_principles",
+      "mods": "",
+      "value": 6.8652,
+      "threshold": 0.5,
+      "passed": false,
+      "expected_pass": false,
+      "note": "có lực cản (damping/fluid/drag) → lệch là đúng",
+      "as_expected": true
+    },
+    {
+      "test": "free_rotation_dL_pct",
+      "sim": "cf",
+      "config": "conv",
+      "engine": "first_principles",
+      "mods": "",
+      "value": 0.0533,
+      "threshold": 0.5,
+      "passed": true,
+      "expected_pass": true,
+      "note": "bảo toàn mô-men động lượng (hệ thế giới)",
+      "as_expected": true
+    },
+    {
+      "test": "reset_roundtrip_maxerr",
+      "sim": "cf",
+      "config": "conv",
+      "engine": "first_principles",
+      "mods": "",
+      "value": 4.72e-08,
+      "threshold": 1e-05,
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "timing",
+      "sim": "cf",
+      "config": "conv",
+      "engine": "first_principles",
+      "mods": "",
+      "value": {
+        "t": 0.074,
+        "ctrl_steps": 37,
+        "phys_per_ctrl": 2,
+        "expected_phys_per_ctrl": 2
+      },
+      "threshold": "t = n/ctrl_freq",
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "motor_sign_roll_pitch",
+      "sim": "cf",
+      "config": "phys",
+      "engine": "first_principles",
+      "mods": "",
+      "value": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "threshold": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "motor_sign_yaw",
+      "sim": "cf",
+      "config": "phys",
+      "engine": "first_principles",
+      "mods": "",
+      "value": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "threshold": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "hover_open_loop_1s_dz_mm",
+      "sim": "cf",
+      "config": "phys",
+      "engine": "first_principles",
+      "mods": "",
+      "value": 0.0,
+      "threshold": 2.0,
+      "passed": true,
+      "expected_pass": true,
+      "note": "RPM hover giải từ đúng mô hình lực đẩy + G của simulator",
+      "as_expected": true
+    },
+    {
+      "test": "freefall_err_pct",
+      "sim": "cf",
+      "config": "phys",
+      "engine": "first_principles",
+      "mods": "",
+      "value": 6.8652,
+      "threshold": 0.5,
+      "passed": false,
+      "expected_pass": false,
+      "note": "có lực cản (damping/fluid/drag) → lệch là đúng",
+      "as_expected": true
+    },
+    {
+      "test": "free_rotation_dL_pct",
+      "sim": "cf",
+      "config": "phys",
+      "engine": "first_principles",
+      "mods": "",
+      "value": 0.0533,
+      "threshold": 0.5,
+      "passed": true,
+      "expected_pass": true,
+      "note": "bảo toàn mô-men động lượng (hệ thế giới)",
+      "as_expected": true
+    },
+    {
+      "test": "reset_roundtrip_maxerr",
+      "sim": "cf",
+      "config": "phys",
+      "engine": "first_principles",
+      "mods": "",
+      "value": 4.72e-08,
+      "threshold": 1e-05,
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "timing",
+      "sim": "cf",
+      "config": "phys",
+      "engine": "first_principles",
+      "mods": "",
+      "value": {
+        "t": 0.074,
+        "ctrl_steps": 37,
+        "phys_per_ctrl": 2,
+        "expected_phys_per_ctrl": 2
+      },
+      "threshold": "t = n/ctrl_freq",
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    }
+  ]
+}

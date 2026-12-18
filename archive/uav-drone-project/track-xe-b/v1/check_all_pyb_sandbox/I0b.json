@@ -1,0 +1,137 @@
+{
+ "rows": [
+  {
+   "sim": "pyb",
+   "engine": "PYB",
+   "mutation": "none",
+   "k4_pass": true,
+   "as_expected": true,
+   "max_err_T": 8.631920620341965e-09,
+   "max_err_tau_per_axis": [
+    6.756073780540294e-07,
+    6.764639590769277e-07,
+    8.190578205115422e-10
+   ]
+  },
+  {
+   "sim": "pyb",
+   "engine": "PYB",
+   "mutation": "kM_x1_30",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 8.631920620341965e-09,
+   "max_err_tau_per_axis": [
+    8.784188808062568e-07,
+    8.792738575805646e-07,
+    0.29999999911735264
+   ]
+  },
+  {
+   "sim": "pyb",
+   "engine": "PYB",
+   "mutation": "kM_x1_05",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 8.631920620341965e-09,
+   "max_err_tau_per_axis": [
+    7.094092808501145e-07,
+    7.102656228896638e-07,
+    0.04999999928709276
+   ]
+  },
+  {
+   "sim": "pyb",
+   "engine": "PYB",
+   "mutation": "kF_x1_03",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 0.02999999214763025,
+   "max_err_tau_per_axis": [
+    0.030000695845333582,
+    0.030000635200412802,
+    8.701991412393206e-10
+   ]
+  },
+  {
+   "sim": "pyb",
+   "engine": "PYB",
+   "mutation": "yaw_flip",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 8.631920620341965e-09,
+   "max_err_tau_per_axis": [
+    6.764639593683707e-07,
+    6.756073781997509e-07,
+    1.99999999932104
+   ]
+  },
+  {
+   "sim": "pyb",
+   "engine": "DYN",
+   "mutation": "none",
+   "k4_pass": true,
+   "as_expected": true,
+   "max_err_T": 6.2194297607979055e-09,
+   "max_err_tau_per_axis": [
+    2.3692827266798408e-07,
+    2.370390329983582e-07,
+    2.070089579036711e-11
+   ]
+  },
+  {
+   "sim": "pyb",
+   "engine": "DYN",
+   "mutation": "kM_x1_30",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 6.2194297607979055e-09,
+   "max_err_tau_per_axis": [
+    3.08023290848347e-07,
+    3.081342063721764e-07,
+    0.3000000000269106
+   ]
+  },
+  {
+   "sim": "pyb",
+   "engine": "DYN",
+   "mutation": "kM_x1_05",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 6.2194297607979055e-09,
+   "max_err_tau_per_axis": [
+    2.4877744379763983e-07,
+    2.488882272977411e-07,
+    0.050000000021735665
+   ]
+  },
+  {
+   "sim": "pyb",
+   "engine": "DYN",
+   "mutation": "kF_x1_03",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 0.02999999434402126,
+   "max_err_tau_per_axis": [
+    0.030000222860402017,
+    0.030000244150204105,
+    2.070089579036711e-11
+   ]
+  },
+  {
+   "sim": "pyb",
+   "engine": "DYN",
+   "mutation": "yaw_flip",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 6.2194297607979055e-09,
+   "max_err_tau_per_axis": [
+    2.370390329983582e-07,
+    2.3692827266798408e-07,
+    2.0000000000207008
+   ]
+  }
+ ],
+ "skipped": [],
+ "n_expected": 10,
+ "all_ok": true
+}

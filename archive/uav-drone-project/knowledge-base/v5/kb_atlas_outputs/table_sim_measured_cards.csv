@@ -1,0 +1,15 @@
+simulator,cấu_hình,M1 p / ε_hover,M1 T/W,g,M2a lệnh→RPM d+τ lên (ms),M2b lệnh→f_z d+τ lên (ms),M3 dấu r/p/y,M3 ρ,M3b quá độ yaw,M4 c_x (1/s),M6 f(3 cm)/f(1 m)
+pybullet,conv/PYB,2.00 / 2.00,2.25,9.797,N/A (không có trạng thái rotor),0+0,✓✓✓,0.579,1.04,0.080,1.000
+pybullet,phys/PYB,2.00 / 2.00,2.25,9.810,N/A (không có trạng thái rotor),0+0,✓✓✓,0.579,1.00,0.000,1.000
+pybullet,conv/DYN,2.00 / 2.00,2.25,9.800,N/A (không có trạng thái rotor),0+0,✓✓✓,0.577,1.00,0.000,1.000
+pybullet,conv/PYB_DRAG,2.00 / 2.00,2.25,9.797,N/A (không có trạng thái rotor),0+0,✓✓✓,0.579,1.04,0.285,1.000
+pybullet,conv/PYB_GND,2.00 / 2.00,2.25,9.797,N/A (không có trạng thái rotor),0+0,✓✓✓,0.579,1.04,0.080,1.266
+pybullet,conv/PYB_GND_DRAG_DW,2.00 / 2.00,2.25,9.797,N/A (không có trạng thái rotor),0+0,✓✓✓,0.579,1.04,0.285,1.266
+mujoco,conv/MJC,2.00 / 2.00,2.25,9.809,N/A (không có trạng thái rotor),0+0,✓✓✗,0.578,1.00,0.059,1.000
+mujoco,phys/MJC,2.00 / 2.00,2.25,9.810,N/A (không có trạng thái rotor),0+0,✓✓✓,0.577,1.00,0.000,1.000
+mujoco,conv/DYN,2.00 / 2.00,2.25,9.810,N/A (không có trạng thái rotor),0+0,✓✓✗,0.578,1.00,0.000,1.000
+mujoco,phys/DYN,2.00 / 2.00,2.25,9.810,N/A (không có trạng thái rotor),0+0,✓✓✓,0.577,1.00,0.000,1.000
+mujoco,conv/MJC_DRAG,2.00 / 2.00,2.25,9.809,N/A (không có trạng thái rotor),0+0,✓✓✗,0.578,1.00,0.265,1.000
+mujoco,conv/MJC_GND,2.00 / 2.00,2.25,9.809,N/A (không có trạng thái rotor),0+0,✓✓✗,0.578,1.00,0.059,1.266
+mujoco,conv/MJC_GND_DRAG_DW,2.00 / 2.00,2.25,9.809,N/A (không có trạng thái rotor),0+0,✓✓✗,0.578,1.00,0.265,1.266
+crazyflow,conv/first_principles,2.17 / 2.13,1.49,9.783,0+136,0+154,✓✓✓,0.112,0.71,0.455,1.000

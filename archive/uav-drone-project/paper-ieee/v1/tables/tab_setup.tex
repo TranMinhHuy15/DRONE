@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Environment and training configuration shared by every arm.}
+\label{tab:setup}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.55cm}p{5.6cm}@{}}
+\toprule
+Item & Value \\
+\midrule
+Simulator / engine & Crazyflow, first-principles, 1\,kHz physics \\
+Policy rate, episode & 100\,Hz, 10\,s (1000 steps) \\
+Action & 4 normalised motor commands $\in[-1,1]$ \\
+Observation & $21 + 4N_H$ dims (Section~\ref{sec:obs}) \\
+Reward weights & $\sigma_p{=}0.3$, $w_{\mathrm{up}}{=}0.1$, $w_\omega{=}0.005$, $w_{\Delta a}{=}0.05$ \\
+Termination & $z<0.05$\,m, tilt $>80^\circ$, $\|\mathbf{e}_p\|>1$\,m \\
+Algorithm & PPO (Stable-Baselines3), MLP $64{\times}64$ (actor, critic) \\
+Rollout, batch, epochs & $4\times1024$ steps, 256, 10 \\
+$\gamma$, $\lambda_{\mathrm{GAE}}$, clip, target KL & 0.99, 0.95, 0.2, 0.02 \\
+Learning rate & $3{\times}10^{-4}$, linear decay over $2{\times}10^{6}$ steps \\
+Training budget & $10^6$ steps; checkpoints every $10^5$ \\
+Wall-clock per run & 0.81\,h (2-core CPU) \\
+\bottomrule
+\end{tabular}
+\end{table}

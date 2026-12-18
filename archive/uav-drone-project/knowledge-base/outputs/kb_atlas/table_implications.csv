@@ -1,0 +1,7 @@
+cơ_chế,bằng_chứng,dữ_liệu_nhận_dạng,can_thiệp_trong_sim,ưu_tiên
+M4 drag,"mạnh: hai drone thật, hai nguồn đo khớp; sim mặc định thấp 4–7 lần","NanoBench (mọi họ v ≥ 0,3 m/s), IDSIA chirp/random","thêm drag tuyến tính c ∈ [0,3; 0,5] 1/s (PyBullet: PYB_DRAG hoặc lực ngoài)",cao
+M2 actuator,mạnh: IDSIA đo trực tiếp d 10 ms + τ 30 ms; NanoBench ≈ 40 ms tổng,"IDSIA raw (lệnh + eRPM), NanoBench multisine",lọc bậc 1 + trễ trên lệnh RPM (PyBullet/MuJoCo); chỉnh rotor_dyn_coef (Crazyflow),cao
+M3b quán tính rotor,"mạnh ở IDSIA (yaw R² 0,43 → 0,84); có sẵn trong Crazyflow",IDSIA,thêm τ_z = Σ s_i J_r ω̇_i (PyBullet/MuJoCo),trung bình (ảnh hưởng chủ yếu yaw)
+M1 pin / điện áp,"mạnh, nhưng khác nhau giữa hai drone","NanoBench (PWM·Vbat), IDSIA raw (γ)",biên lực đẩy theo Vbat (T/W giảm khi pin yếu),trung bình
+M3 yaw k_M,yếu: ρ thật nhỏ hơn cf2x.urdf nhiều lần nhưng R² thấp,"IDSIA (với M3b), NanoBench multisine","quét κ trong khoảng [0,2; 1]× mặc định",trung bình
+M6 ground effect,định tính (NanoBench +9% ở h/R < 2),không đủ,chỉ quét độ nhạy (PYB_GND),thấp

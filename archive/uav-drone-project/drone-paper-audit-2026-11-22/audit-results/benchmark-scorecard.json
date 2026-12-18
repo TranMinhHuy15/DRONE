@@ -1,0 +1,308 @@
+{
+  "paper_baselines": {
+    "idsia": {
+      "Naive": {
+        "position_MAE_h50_m": 0.6797,
+        "velocity_MAE_h50_m_per_s": 1.4749,
+        "orientation_MAE_h50_rad": 0.3041,
+        "angular_velocity_MAE_h50_rad_per_s": 0.8837,
+        "position_cumulative_MAE_h1_to_50_m": 17.7878
+      },
+      "Physics": {
+        "position_MAE_h50_m": 0.1269,
+        "velocity_MAE_h50_m_per_s": 0.5781,
+        "orientation_MAE_h50_rad": 0.2544,
+        "angular_velocity_MAE_h50_rad_per_s": 0.8837,
+        "position_cumulative_MAE_h1_to_50_m": 2.3223
+      },
+      "Residual": {
+        "position_MAE_h50_m": 0.1712,
+        "velocity_MAE_h50_m_per_s": 0.572,
+        "orientation_MAE_h50_rad": 0.2268,
+        "angular_velocity_MAE_h50_rad_per_s": 0.9005,
+        "position_cumulative_MAE_h1_to_50_m": 4.0519
+      },
+      "Phys+Res": {
+        "position_MAE_h50_m": 0.1119,
+        "velocity_MAE_h50_m_per_s": 0.5556,
+        "orientation_MAE_h50_rad": 0.2306,
+        "angular_velocity_MAE_h50_rad_per_s": 0.5979,
+        "position_cumulative_MAE_h1_to_50_m": 2.3625
+      },
+      "LSTM": {
+        "position_MAE_h50_m": 0.2572,
+        "velocity_MAE_h50_m_per_s": 0.7407,
+        "orientation_MAE_h50_rad": 0.2325,
+        "angular_velocity_MAE_h50_rad_per_s": 1.2407,
+        "position_cumulative_MAE_h1_to_50_m": 5.9711
+      }
+    },
+    "nanobench": {
+      "Naive": {
+        "position_MAE_h50_m": 0.2866,
+        "velocity_MAE_h50_m_per_s": 0.3542,
+        "orientation_MAE_h50_rad": 0.0915,
+        "angular_velocity_MAE_h50_rad_per_s": 0.4524,
+        "position_cumulative_MAE_h1_to_50_m": 7.3866
+      },
+      "Physics": {
+        "position_MAE_h50_m": 0.6364,
+        "velocity_MAE_h50_m_per_s": 2.5673,
+        "orientation_MAE_h50_rad": 0.1425,
+        "angular_velocity_MAE_h50_rad_per_s": 0.4524,
+        "position_cumulative_MAE_h1_to_50_m": 10.9641
+      },
+      "Residual": {
+        "position_MAE_h50_m": 0.2282,
+        "velocity_MAE_h50_m_per_s": 0.6708,
+        "orientation_MAE_h50_rad": 0.1971,
+        "angular_velocity_MAE_h50_rad_per_s": 1.3046,
+        "position_cumulative_MAE_h1_to_50_m": 5.681
+      },
+      "Phys+Res": {
+        "position_MAE_h50_m": 0.2621,
+        "velocity_MAE_h50_m_per_s": 1.0771,
+        "orientation_MAE_h50_rad": 0.1825,
+        "angular_velocity_MAE_h50_rad_per_s": 1.1781,
+        "position_cumulative_MAE_h1_to_50_m": 4.4071
+      },
+      "LSTM": {
+        "position_MAE_h50_m": 0.2562,
+        "velocity_MAE_h50_m_per_s": 0.4782,
+        "orientation_MAE_h50_rad": 0.3059,
+        "angular_velocity_MAE_h50_rad_per_s": 5.1525,
+        "position_cumulative_MAE_h1_to_50_m": 5.9194
+      }
+    }
+  },
+  "p0_scorecard": [
+    {
+      "calibration": "src",
+      "target_config": "conv",
+      "action": "rpm",
+      "off_diagonal_cells": 6,
+      "episodes": 60,
+      "training_seeds": 1,
+      "split": "validation",
+      "transfer_score_percent": 0.0
+    },
+    {
+      "calibration": "src",
+      "target_config": "conv",
+      "action": "ctbr",
+      "off_diagonal_cells": 6,
+      "episodes": 60,
+      "training_seeds": 1,
+      "split": "validation",
+      "transfer_score_percent": 33.333333333333336
+    },
+    {
+      "calibration": "src",
+      "target_config": "phys",
+      "action": "rpm",
+      "off_diagonal_cells": 6,
+      "episodes": 60,
+      "training_seeds": 1,
+      "split": "validation",
+      "transfer_score_percent": 16.666666666666668
+    },
+    {
+      "calibration": "src",
+      "target_config": "phys",
+      "action": "ctbr",
+      "off_diagonal_cells": 6,
+      "episodes": 60,
+      "training_seeds": 1,
+      "split": "validation",
+      "transfer_score_percent": 33.333333333333336
+    },
+    {
+      "calibration": "tgt",
+      "target_config": "conv",
+      "action": "rpm",
+      "off_diagonal_cells": 6,
+      "episodes": 60,
+      "training_seeds": 1,
+      "split": "validation",
+      "transfer_score_percent": 16.666666666666668
+    },
+    {
+      "calibration": "tgt",
+      "target_config": "conv",
+      "action": "ctbr",
+      "off_diagonal_cells": 6,
+      "episodes": 60,
+      "training_seeds": 1,
+      "split": "validation",
+      "transfer_score_percent": 66.66666666666667
+    },
+    {
+      "calibration": "tgt",
+      "target_config": "phys",
+      "action": "rpm",
+      "off_diagonal_cells": 6,
+      "episodes": 60,
+      "training_seeds": 1,
+      "split": "validation",
+      "transfer_score_percent": 50.0
+    },
+    {
+      "calibration": "tgt",
+      "target_config": "phys",
+      "action": "ctbr",
+      "off_diagonal_cells": 6,
+      "episodes": 60,
+      "training_seeds": 1,
+      "split": "validation",
+      "transfer_score_percent": 66.66666666666667
+    }
+  ],
+  "p0_matrix_target_calibrated_conv": [
+    {
+      "source": "pyb",
+      "action": "rpm",
+      "target_success_percent": {
+        "pyb": 100.0,
+        "mj": 0.0,
+        "cf": 0.0
+      },
+      "transfer_score_percent": 0.0
+    },
+    {
+      "source": "pyb",
+      "action": "ctbr",
+      "target_success_percent": {
+        "pyb": 100.0,
+        "mj": 100.0,
+        "cf": 0.0
+      },
+      "transfer_score_percent": 50.0
+    },
+    {
+      "source": "mj",
+      "action": "rpm",
+      "target_success_percent": {
+        "pyb": 0.0,
+        "mj": 100.0,
+        "cf": 0.0
+      },
+      "transfer_score_percent": 0.0
+    },
+    {
+      "source": "mj",
+      "action": "ctbr",
+      "target_success_percent": {
+        "pyb": 100.0,
+        "mj": 100.0,
+        "cf": 0.0
+      },
+      "transfer_score_percent": 50.0
+    },
+    {
+      "source": "cf",
+      "action": "rpm",
+      "target_success_percent": {
+        "pyb": 100.0,
+        "mj": 0.0,
+        "cf": 100.0
+      },
+      "transfer_score_percent": 50.0
+    },
+    {
+      "source": "cf",
+      "action": "ctbr",
+      "target_success_percent": {
+        "pyb": 100.0,
+        "mj": 100.0,
+        "cf": 100.0
+      },
+      "transfer_score_percent": 100.0
+    }
+  ],
+  "common_protocol": {
+    "status": "PROPOSED common evaluation contract; not implemented by this script",
+    "primary": "Mean success percentage over the six off-diagonal source-target cells, fixed task/action/calibration/config",
+    "current_primary_condition": {
+      "task": "hover",
+      "action": [
+        "rpm",
+        "ctbr"
+      ],
+      "calibration": "tgt",
+      "target_config": "conv"
+    },
+    "future_confirmatory": {
+      "training_seeds": 5,
+      "episodes_per_cell_per_seed": 50,
+      "split": "held-out test",
+      "statistics": "Mean and confidence interval across training seeds; evaluation conditions paired across simulators"
+    },
+    "hover": {
+      "duration_s": 10,
+      "reference_m": [
+        0,
+        0,
+        1
+      ],
+      "success": "Complete episode without crash and all position errors <0.1 m in final 2 s",
+      "tracking_error_window_s": [
+        5,
+        10
+      ]
+    },
+    "figure8": {
+      "status": "PROPOSED extension based on blueprint; no current P0 result",
+      "period_s": 8,
+      "duration_s": 16,
+      "reference": "p(t)=[sin(2*pi*t/8),0.5*sin(4*pi*t/8),1] m",
+      "evaluation_window_s": [
+        8,
+        16
+      ],
+      "success": "Complete episode without crash and ADE in second cycle <0.2 m"
+    },
+    "crash": "z<0.05 m OR tilt>80 deg OR position error>2 m",
+    "rates_Hz": {
+      "policy": 100,
+      "controller": 500,
+      "physics": 1000
+    },
+    "ancillary_policy_metrics": [
+      "completed-episode 3D position RMSE",
+      "ADE",
+      "P95 position error",
+      "crash rate",
+      "time to failure"
+    ],
+    "prediction": {
+      "data_tracks": [
+        "IDSIA CF2.1 brushless",
+        "NanoBench brushed CF2.1"
+      ],
+      "sampling_Hz": 100,
+      "horizons": [
+        1,
+        10,
+        50
+      ],
+      "windows": "Main project score uses fixed 50-step windows wholly within each flight; paper-reproduction protocol is reported separately.",
+      "baselines": "Rerun baselines on the exact project test manifest. Published table values are references, not interchangeable with scores on a different released subset.",
+      "primary": "Position MAE at h=50",
+      "normalized": "MAE_p50(model)/MAE_p50(naive), evaluated on same dataset and protocol",
+      "secondary": [
+        "MAE_p(h)",
+        "MAE_v(h)",
+        "MAE_SO3(h)",
+        "MAE_omega(h)",
+        "cumulative MAE over horizons 1..50"
+      ]
+    },
+    "outputs": [
+      "per_episode_results",
+      "transfer_success_3x3 with confidence intervals",
+      "tracking_error_table",
+      "real_data_prediction_error_by_horizon",
+      "compute_table with hardware/batch/rates/JIT metadata"
+    ]
+  }
+}

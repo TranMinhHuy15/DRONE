@@ -1,0 +1,17 @@
+traces: 12 (fit 9, val 3); chặn không mở: ['melon_20251017_run1', 'melon_20251017_run2', 'melon_20251017_run3']
+pybullet build time: Nov 22 2026 07:48:45
+/usr/local/lib/python3.13/site-packages/gymnasium/spaces/box.py:300: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/usr/local/lib/python3.13/site-packages/gymnasium/spaces/box.py:369: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(
+pyb PYB nominal_idsia: 75 s
+pyb PYB sens_cf21b: 76 s
+pyb DYN nominal_idsia: 228 s
+pyb DYN sens_cf21b: 225 s
+                  config  C1_acc_p99_abs_ms2  C1_acc_p99_rel_net_acc  C1_acc_p99_rel  C1_wd_p99_rel  C1_ok  C2_attforced_rel  C2_ok     C3_kF_eff    C3_rel  C3_ok    C4_c_x    C4_c_y  C4_ok
+0  pyb/PYB/nominal_idsia        5.438055e-02            2.864495e-02    5.055832e-03   6.198628e-03   True          0.016547   True  3.740292e-08  0.001078   True  0.340512  0.312814   True
+1     pyb/PYB/sens_cf21b        5.460435e-02            2.876063e-02    5.076640e-03   8.921444e-03   True          0.016934   True  3.740292e-08  0.001078   True  0.339838  0.312668   True
+2  pyb/DYN/nominal_idsia        8.697506e-10            6.683836e-10    8.086188e-11   4.856349e-10   True          0.020131   True  3.740312e-08  0.001073   True  0.336939  0.308309   True
+3     pyb/DYN/sens_cf21b        8.697400e-10            6.683112e-10    8.086091e-11   4.763492e-10   True          0.020663   True  3.740313e-08  0.001073   True  0.336013  0.308110   True
+GATE replay: ĐẠT 4/4, skip 0, lỗi 0, bộ replay nhất quán: True; test bị chặn: True
+rc=0

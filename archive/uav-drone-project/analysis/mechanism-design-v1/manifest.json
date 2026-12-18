@@ -1,0 +1,37 @@
+[
+  {
+    "path": "build_mechanism_design.py",
+    "bytes": 8526,
+    "sha256": "0A52BF02A8A404FE82328DDB5411D5F05D9CDE766DC11B7AAA3B713388F6812E"
+  },
+  {
+    "path": "MECHANISM_DESIGN_V1.html",
+    "bytes": 16469,
+    "sha256": "224618F163007EAB4B84E962CCD1F9C6FE9B5F4F0C7A7DA45A184AE70E91DC96"
+  },
+  {
+    "path": "mechanism-registry.json",
+    "bytes": 12902,
+    "sha256": "1DBA9832BE5C15F816496695CEBECBE16FB84CC61B98919694EFDA327DF2027F"
+  },
+  {
+    "path": "README.txt",
+    "bytes": 2444,
+    "sha256": "529452B8EA9C731E3F146A63CE657CDB8F9581FA292397F630C0A9DB8885625E"
+  },
+  {
+    "path": "render_mechanism_design.py",
+    "bytes": 24139,
+    "sha256": "887586AAE970F5ACD7BC0A2BF07DD87010E0E129FD1E731F2C697C1C0FA71F9B"
+  },
+  {
+    "path": "trajectory-inventory.json",
+    "bytes": 361371,
+    "sha256": "7BBE5695108D7E52B9BF85AB4925EE7D6A41DD20592DE211081E65144C515A42"
+  },
+  {
+    "path": "raw-idsia-dev\\multisine_20251017_run1.parquet",
+    "bytes": 1201188,
+    "sha256": "D2530359EAB58A96A76C68F0B2BD3A1909871A102B1BB843D3954B672AF515D0"
+  }
+]

@@ -1,0 +1,11 @@
+sim,engine,variant,P0_omega_const,att_forced_drag,att_forced_nodrag,naive,sim_att_forced,sim_open,rot_open_deg
+cf,first_principles,nominal_idsia,0.1295,0.0667,0.0932,0.4346,0.0911,0.6109,101.9
+cf,first_principles,sens_cf21b,0.1295,0.0667,0.0932,0.4346,0.0911,0.5833,100.7
+mj,DYN,nominal_idsia,0.1295,0.0667,0.0932,0.4346,0.0913,0.6204,101.9
+mj,DYN,sens_cf21b,0.1295,0.0667,0.0932,0.4346,0.0913,0.5918,100.8
+mj,MJC,nominal_idsia,0.1295,0.0667,0.0932,0.4346,0.0912,0.6144,101.8
+mj,MJC,sens_cf21b,0.1295,0.0667,0.0932,0.4346,0.0912,0.5864,100.0
+pyb,DYN,nominal_idsia,0.1295,0.0667,0.0932,0.4346,0.0913,0.6204,101.9
+pyb,DYN,sens_cf21b,0.1295,0.0667,0.0932,0.4346,0.0913,0.5918,100.8
+pyb,PYB,nominal_idsia,0.1295,0.0667,0.0932,0.4346,0.0916,0.614,101.8
+pyb,PYB,sens_cf21b,0.1295,0.0667,0.0932,0.4346,0.0916,0.5863,100.2

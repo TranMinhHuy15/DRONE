@@ -1,0 +1,48 @@
+OK [PASS|exp PASS] motor_sign_roll_pitch  pyb/conv/PYB value=[[-1, -1], [-1, 1], [1, 1], [1, -1]] thr=[[-1, -1], [-1, 1], [1, 1], [1, -1]] 
+OK [PASS|exp PASS] motor_sign_yaw         pyb/conv/PYB value=[-1, 1, -1, 1] thr=[-1, 1, -1, 1] 
+OK [PASS|exp PASS] hover_rpm_vs_native    pyb/conv/PYB value=14468.43 thr=14468.43 
+OK [PASS|exp PASS] hover_open_loop_1s_dz_mm pyb/conv/PYB value=0.0 thr=2.0 RPM hover giải từ đúng mô hình lực đẩy + G của simulator
+OK [FAIL|exp FAIL] freefall_err_pct       pyb/conv/PYB value=2.0306 thr=0.5 có lực cản (damping/fluid/drag) → lệch là đúng
+OK [FAIL|exp FAIL] free_rotation_dL_pct   pyb/conv/PYB value=18.5429 thr=0.5 damping góc / nhớt chất lưu
+OK [PASS|exp PASS] reset_roundtrip_maxerr pyb/conv/PYB value=2.22e-16 thr=1e-06 
+OK [PASS|exp PASS] timing                 pyb/conv/PYB value={'t': 0.074, 'ctrl_steps': 37, 'phys_per_ctrl': 2.0, 'expected_phys_per_ctrl': 2} thr=t = n/ctrl_freq 
+OK [PASS|exp PASS] dt_convergence_ratio   pyb/conv/PYB value={'e1000_mm': 10.8933, 'e2000_mm': 8.6286, 'ratio': 0.792} thr=ratio<1 so với lời giải 4000 Hz, doublet 1 s
+   pyb/conv/PYB: 0.4s
+OK [PASS|exp PASS] motor_sign_roll_pitch  pyb/phys/PYB value=[[-1, -1], [-1, 1], [1, 1], [1, -1]] thr=[[-1, -1], [-1, 1], [1, 1], [1, -1]] 
+OK [PASS|exp PASS] motor_sign_yaw         pyb/phys/PYB value=[-1, 1, -1, 1] thr=[-1, 1, -1, 1] 
+OK [PASS|exp PASS] hover_rpm_vs_native    pyb/phys/PYB value=14475.81 thr=14468.43 
+OK [PASS|exp PASS] hover_open_loop_1s_dz_mm pyb/phys/PYB value=0.0 thr=2.0 RPM hover giải từ đúng mô hình lực đẩy + G của simulator
+OK [PASS|exp PASS] freefall_err_pct       pyb/phys/PYB value=0.2 thr=0.5 
+OK [PASS|exp PASS] free_rotation_dL_pct   pyb/phys/PYB value=0.0317 thr=0.5 bảo toàn mô-men động lượng (hệ thế giới)
+OK [PASS|exp PASS] reset_roundtrip_maxerr pyb/phys/PYB value=2.22e-16 thr=1e-06 
+OK [PASS|exp PASS] timing                 pyb/phys/PYB value={'t': 0.074, 'ctrl_steps': 37, 'phys_per_ctrl': 2.0, 'expected_phys_per_ctrl': 2} thr=t = n/ctrl_freq 
+OK [PASS|exp PASS] dt_convergence_ratio   pyb/phys/PYB value={'e1000_mm': 8.0456, 'e2000_mm': 5.3244, 'ratio': 0.662} thr=ratio<1 so với lời giải 4000 Hz, doublet 1 s
+   pyb/phys/PYB: 0.4s
+OK [PASS|exp PASS] motor_sign_roll_pitch  pyb/conv/DYN value=[[-1, -1], [-1, 1], [1, 1], [1, -1]] thr=[[-1, -1], [-1, 1], [1, 1], [1, -1]] 
+OK [PASS|exp PASS] motor_sign_yaw         pyb/conv/DYN value=[-1, 1, -1, 1] thr=[-1, 1, -1, 1] 
+OK [PASS|exp PASS] hover_rpm_vs_native    pyb/conv/DYN value=14468.43 thr=14468.43 
+OK [PASS|exp PASS] hover_open_loop_1s_dz_mm pyb/conv/DYN value=0.0 thr=2.0 RPM hover giải từ đúng mô hình lực đẩy + G của simulator
+OK [PASS|exp PASS] freefall_err_pct       pyb/conv/DYN value=0.2 thr=0.5 
+OK [PASS|exp PASS] free_rotation_dL_pct   pyb/conv/DYN value=0.0317 thr=0.5 bảo toàn mô-men động lượng (hệ thế giới)
+OK [PASS|exp PASS] reset_roundtrip_maxerr pyb/conv/DYN value=2.78e-17 thr=1e-06 
+OK [PASS|exp PASS] timing                 pyb/conv/DYN value={'t': 0.074, 'ctrl_steps': 37, 'phys_per_ctrl': 2.0, 'expected_phys_per_ctrl': 2} thr=t = n/ctrl_freq 
+OK [PASS|exp PASS] dt_convergence_ratio   pyb/conv/DYN value={'e1000_mm': 3.174, 'e2000_mm': 1.0582, 'ratio': 0.333} thr=ratio<1 so với lời giải 4000 Hz, doublet 1 s
+   pyb/conv/DYN: 0.9s
+OK [PASS|exp PASS] motor_sign_roll_pitch  pyb/phys/DYN value=[[-1, -1], [-1, 1], [1, 1], [1, -1]] thr=[[-1, -1], [-1, 1], [1, 1], [1, -1]] 
+OK [PASS|exp PASS] motor_sign_yaw         pyb/phys/DYN value=[-1, 1, -1, 1] thr=[-1, 1, -1, 1] 
+OK [PASS|exp PASS] hover_rpm_vs_native    pyb/phys/DYN value=14475.81 thr=14468.43 
+OK [PASS|exp PASS] hover_open_loop_1s_dz_mm pyb/phys/DYN value=0.0 thr=2.0 RPM hover giải từ đúng mô hình lực đẩy + G của simulator
+OK [PASS|exp PASS] freefall_err_pct       pyb/phys/DYN value=0.2 thr=0.5 
+OK [PASS|exp PASS] free_rotation_dL_pct   pyb/phys/DYN value=0.0317 thr=0.5 bảo toàn mô-men động lượng (hệ thế giới)
+OK [PASS|exp PASS] reset_roundtrip_maxerr pyb/phys/DYN value=2.78e-17 thr=1e-06 
+OK [PASS|exp PASS] timing                 pyb/phys/DYN value={'t': 0.074, 'ctrl_steps': 37, 'phys_per_ctrl': 2.0, 'expected_phys_per_ctrl': 2} thr=t = n/ctrl_freq 
+OK [PASS|exp PASS] dt_convergence_ratio   pyb/phys/DYN value={'e1000_mm': 3.1779, 'e2000_mm': 1.0595, 'ratio': 0.333} thr=ratio<1 so với lời giải 4000 Hz, doublet 1 s
+   pyb/phys/DYN: 0.9s
+{"rows": 36, "passed": 34, "as_expected": 36, "not_as_expected": 0, "missing_mandatory": [], "sims": {"pyb": true, "mj": false, "cf": false}, "require_all": false, "gate_G1": "PASS-PARTIAL"}
+
+--- stderr ---
+pybullet build time: Nov 22 2026 07:48:45
+/usr/local/lib/python3.13/site-packages/gymnasium/spaces/box.py:300: UserWarning: [33mWARN: Box low's precision lowered by casting to float32, current low.dtype=float64[0m
+  gym.logger.warn(
+/usr/local/lib/python3.13/site-packages/gymnasium/spaces/box.py:369: UserWarning: [33mWARN: Box high's precision lowered by casting to float32, current high.dtype=float64[0m
+  gym.logger.warn(

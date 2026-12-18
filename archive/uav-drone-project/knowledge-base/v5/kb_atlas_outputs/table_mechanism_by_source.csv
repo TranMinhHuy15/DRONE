@@ -1,0 +1,11 @@
+feature,NanoBench thật,IDSIA thật,PyBullet conv/PYB,PyBullet conv/PYB_DRAG,MuJoCo phys/MJC,MuJoCo conv/MJC_DRAG,Crazyflow first_principles
+M1a T/W tối đa,1.45,1.6,2.25,2.25,2.25,2.25,1.49
+M1b số mũ lực theo RPM,N/A (không có RPM),1.93,2,2,2,2,2.17
+M1c độ đàn hồi theo điện áp motor,1.67,N/A (không có điện áp motor),N/A (sim nhận RPM),N/A (sim nhận RPM),N/A (sim nhận RPM),N/A (sim nhận RPM),N/A (sim nhận RPM)
+"M2a lệnh → RPM (d+τ lên, ms)",N/A (không có RPM),10+30,N/A (không có trạng thái rotor),N/A (không có trạng thái rotor),N/A (không có trạng thái rotor),N/A (không có trạng thái rotor),0+136
+"M2b lệnh → f_z (d+τ lên, ms)",N/A (chưa đo cùng đầu ra),N/A (chưa đo cùng đầu ra),0+0.5,0+0.5,0+0.5,0+0.5,0+154.0
+"M2c lệnh → ω̇ (trễ tổng, ms)",40,N/A (chưa đo cùng đầu ra),N/A (chưa đo cùng đầu ra),N/A (chưa đo cùng đầu ra),N/A (chưa đo cùng đầu ra),N/A (chưa đo cùng đầu ra),N/A (chưa đo cùng đầu ra)
+M3 ρ = |β_z|/|β_x|,0.0336,0.344,0.579,0.579,0.577,0.578,0.112
+M3b J_r/J_z,N/A (không có RPM),0.00111,N/A (không có trạng thái rotor),N/A (không có trạng thái rotor),N/A (không có trạng thái rotor),N/A (không có trạng thái rotor),0.00116
+M4 c_x (1/s),0.389,0.353,0.0799,0.285,0,0.265,0.455
+M6 f(3 cm)/f(1 m),N/A (không có phép đo có kiểm soát),N/A (không bay sát đất),1,1,1,1,1

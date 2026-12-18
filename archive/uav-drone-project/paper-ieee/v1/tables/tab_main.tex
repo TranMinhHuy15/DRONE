@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Confirmation results on the locked test splits (seeds 100--104, 30 episodes per cell, 3600 episodes per arm).
+Values are mean\,$\pm$\,standard deviation over the five training seeds. Bold: largest region among arms trained on the nominal plant.
+Measured, CF $d{=}1$, CF $d{=}2$: completion rate at the three anchor actuators. RMSE at the measured actuator.
+The $N_H{=}1$ and $N_H{=}8$ actors on test$_5$ are the G3 actors re-evaluated on new episodes.}
+\label{tab:main}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Split & Arm & Region per seed & Region $\uparrow$ & Mean compl. $\uparrow$ & Measured & CF $d{=}1$ & CF $d{=}2$ & RMSE (cm) $\downarrow$ \\
+\midrule
+test$_4$ (G3) & $N_H{=}1$ (baseline) & 11;8;9;9;10 & 9.4\,$\pm$\,1.1 & 0.474\,$\pm$\,0.023 & 0.99 & 0.01 & 0.00 & 2.3\,$\pm$\,0.5 \\
+ & $N_H{=}8$ & 16;15;12;15;14 & \textbf{14.4\,$\pm$\,1.5} & 0.644\,$\pm$\,0.045 & 1.00 & 0.94 & 0.00 & 5.6\,$\pm$\,2.4 \\
+ & $N_H{=}8$ + measured DR & 20;19;19;19;19 & 19.2\,$\pm$\,0.4 & 0.826\,$\pm$\,0.022 & 1.00 & 1.00 & 0.99 & 12.3\,$\pm$\,5.3 \\
+ & $N_H{=}8$, slow-plant oracle & 18;18;19;19;19 & 18.6\,$\pm$\,0.5 & 0.816\,$\pm$\,0.015 & 1.00 & 1.00 & 0.99 & 8.8\,$\pm$\,4.1 \\
+\midrule
+test$_5$ (G3b) & $N_H{=}1$ (baseline) & 9;8;9;9;9 & 8.8\,$\pm$\,0.4 & 0.466\,$\pm$\,0.012 & 0.99 & 0.01 & 0.00 & 2.3\,$\pm$\,0.5 \\
+ & $N_H{=}8$, hover-filled & 9;8;8;10;8 & 8.6\,$\pm$\,0.9 & 0.456\,$\pm$\,0.030 & 0.99 & 0.03 & 0.00 & 2.4\,$\pm$\,0.3 \\
+ & $N_H{=}8$ & 16;13;12;13;15 & \textbf{13.8\,$\pm$\,1.6} & 0.635\,$\pm$\,0.048 & 0.99 & 0.91 & 0.00 & 6.0\,$\pm$\,2.6 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,164 @@
+{
+ "A1_step": {
+  "ok": true,
+  "max_err": 4.440892098500626e-16,
+  "t63_ms": 40.0,
+  "expect_t63_ms": "≈ d + τ = 40 ms (lưới 10 ms)",
+  "n_hold": 5
+ },
+ "A2_reproduce": {
+  "ok": true,
+  "r2": {
+   "fit": 0.8715600844552567,
+   "val": 0.7127987416197813,
+   "test": 0.8861500159977457
+  },
+  "kb": {
+   "fit": 0.8715600844552567,
+   "val": 0.7127987416197811,
+   "test": 0.8861500159977456
+  },
+  "abs_diff": {
+   "fit": 0.0,
+   "val": 2.220446049250313e-16,
+   "test": 1.1102230246251565e-16
+  },
+  "note": "so với r2_fixed_gains trong kb_summary (nếu không có: val 0,7128 làm tròn) → ngưỡng 5e-5"
+ },
+ "A3_clip": {
+  "ok": true,
+  "table": [
+   {
+    "run": "chirp_20251017_run1",
+    "split": "fit",
+    "meas_rpm_max": 23100.0,
+    "meas_over": 0,
+    "pred_rpm_max": 22864.663178534447,
+    "pred_over": 0
+   },
+   {
+    "run": "chirp_20251017_run2",
+    "split": "fit",
+    "meas_rpm_max": 23200.0,
+    "meas_over": 0,
+    "pred_rpm_max": 23041.800348576595,
+    "pred_over": 0
+   },
+   {
+    "run": "chirp_20251017_run3",
+    "split": "fit",
+    "meas_rpm_max": 23200.0,
+    "meas_over": 0,
+    "pred_rpm_max": 23347.795509351356,
+    "pred_over": 0
+   },
+   {
+    "run": "chirp_20251017_run4",
+    "split": "val",
+    "meas_rpm_max": 24633.333333333332,
+    "meas_over": 0,
+    "pred_rpm_max": 23132.381878302447,
+    "pred_over": 0
+   },
+   {
+    "run": "melon_20251017_run1",
+    "split": "test",
+    "meas_rpm_max": 23866.666666666668,
+    "meas_over": 0,
+    "pred_rpm_max": 23285.61019634899,
+    "pred_over": 0
+   },
+   {
+    "run": "melon_20251017_run2",
+    "split": "test",
+    "meas_rpm_max": 23866.666666666668,
+    "meas_over": 0,
+    "pred_rpm_max": 22691.54456364837,
+    "pred_over": 0
+   },
+   {
+    "run": "melon_20251017_run3",
+    "split": "test",
+    "meas_rpm_max": 23750.0,
+    "meas_over": 0,
+    "pred_rpm_max": 22813.834216442483,
+    "pred_over": 0
+   },
+   {
+    "run": "random_20251017_run1",
+    "split": "fit",
+    "meas_rpm_max": 23416.666666666668,
+    "meas_over": 0,
+    "pred_rpm_max": 22708.862667990168,
+    "pred_over": 0
+   },
+   {
+    "run": "random_20251017_run2",
+    "split": "fit",
+    "meas_rpm_max": 23100.0,
+    "meas_over": 0,
+    "pred_rpm_max": 22613.179451629778,
+    "pred_over": 0
+   },
+   {
+    "run": "random_20251017_run3",
+    "split": "fit",
+    "meas_rpm_max": 22783.333333333332,
+    "meas_over": 0,
+    "pred_rpm_max": 23025.356147309933,
+    "pred_over": 0
+   },
+   {
+    "run": "random_20251017_run4",
+    "split": "val",
+    "meas_rpm_max": 23366.666666666668,
+    "meas_over": 0,
+    "pred_rpm_max": 23124.575521769446,
+    "pred_over": 0
+   },
+   {
+    "run": "square_20251017_run1",
+    "split": "fit",
+    "meas_rpm_max": 23866.666666666668,
+    "meas_over": 0,
+    "pred_rpm_max": 22599.695997832307,
+    "pred_over": 0
+   },
+   {
+    "run": "square_20251017_run2",
+    "split": "fit",
+    "meas_rpm_max": 23700.0,
+    "meas_over": 0,
+    "pred_rpm_max": 22864.25112158495,
+    "pred_over": 0
+   },
+   {
+    "run": "square_20251017_run3",
+    "split": "fit",
+    "meas_rpm_max": 23100.0,
+    "meas_over": 0,
+    "pred_rpm_max": 22946.32590421171,
+    "pred_over": 0
+   },
+   {
+    "run": "square_20251017_run4",
+    "split": "val",
+    "meas_rpm_max": 22566.666666666668,
+    "meas_over": 0,
+    "pred_rpm_max": 22984.83413962329,
+    "pred_over": 0
+   },
+   {
+    "run": "square_20251017_run5",
+    "split": "raw_only_fit",
+    "meas_rpm_max": 22566.666666666668,
+    "meas_over": 0,
+    "pred_rpm_max": 22903.8833272009,
+    "pred_over": 0
+   }
+  ],
+  "meas_over_total": 0,
+  "pred_over_total": 0
+ },
+ "ok": true
+}

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Completion rate at the three anchor actuators when the same frozen actors (seeds 100--104) are executed in three simulators with matched vehicle and actuator parameters (test$_4$, 30 episodes per cell and seed). RMSE at the measured actuator.}
+\label{tab:xsim}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Arm & Sim. & Meas. & CF $d{=}1$ & CF $d{=}2$ & RMSE (cm) \\
+\midrule
+$N_H{=}1$ & Crazyflow & 0.99 & 0.01 & 0.00 & 2.3 \\
+ & PyBullet & 1.00 & 0.02 & 0.00 & 2.3 \\
+ & MuJoCo & 1.00 & 0.03 & 0.00 & 2.3 \\
+\midrule
+$N_H{=}8$ & Crazyflow & 1.00 & 0.94 & 0.00 & 5.6 \\
+ & PyBullet & 1.00 & 0.93 & 0.00 & 5.6 \\
+ & MuJoCo & 1.00 & 0.93 & 0.00 & 5.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

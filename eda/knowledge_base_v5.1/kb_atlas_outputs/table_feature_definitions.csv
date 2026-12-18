@@ -1,0 +1,11 @@
+feature,đầu_vào,đầu_ra,điểm_làm_việc
+M1a T/W tối đa,lệnh tối đa,f_z / g,"NanoBench: ngoại suy (V/u_h)^ε ở 3,7 V; IDSIA: cận dưới từ RPM p99,5; sim: RPM max"
+M1b số mũ lực theo RPM,RPM,f_z,quanh hover; NanoBench không có RPM
+M1c độ đàn hồi theo điện áp motor,PWM·Vbat,f_z,quanh hover; chỉ NanoBench (sim nhận RPM)
+"M2a lệnh → RPM (d+τ lên, ms)",lệnh motor,tốc độ rotor,"IDSIA: lệnh → eRPM, chuyến train; sim: bước ±10% từ hover, trạng thái rotor"
+"M2b lệnh → f_z (d+τ lên, ms)",lệnh motor,lực đẩy thân,sim: bước +10% từ hover; dữ liệu thật: chưa đo cùng đầu ra
+"M2c lệnh → ω̇ (trễ tổng, ms)",lệnh motor,gia tốc góc,NanoBench multisine; sim: chưa đo cùng đầu ra
+M3 ρ = |β_z|/|β_x|,Δ(ω_i²) hoặc proxy,ω̇,hover; thật: hồi quy (R² yaw thấp ở NanoBench)
+M3b J_r/J_z,ω̇_rotor,ω̇_z,IDSIA: ước lượng hiệu dụng từ hồi quy mô hình B (chưa xác nhận là J_r vật lý); Crazyflow: tham số; PyBullet/MuJoCo: không có trạng thái rotor
+M4 c_x (1/s),v ngang hệ thân,f_x hệ thân,"thật: fit tuyến tính mỗi chuyến, trung vị (calibration/train); sim: kick 1 m/s ở hover"
+M6 f(3 cm)/f(1 m),độ cao,f_z,"sim: z gốc thân, đo có kiểm soát; NanoBench: chỉ có quan sát định tính dưới 2R (ghi ở ghi chú), không tương đương f(3 cm)/f(1 m) → N/A"

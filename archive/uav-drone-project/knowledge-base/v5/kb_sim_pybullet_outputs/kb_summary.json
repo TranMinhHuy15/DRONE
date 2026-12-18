@@ -1,0 +1,425 @@
+{
+ "notebook": "kb_sim_pybullet",
+ "kb_version": "v4-2026-11-23",
+ "created_utc": "2026-11-23T06:26:24+00:00",
+ "python": "3.13.18",
+ "fit_policy": null,
+ "figures": [
+  "m1_thrust.png",
+  "m2_step_response.png",
+  "m3_yaw.png",
+  "m4_drag.png",
+  "m6_ground_effect.png"
+ ],
+ "tables": [
+  "source_params_cf2x_urdf",
+  "m1_thrust",
+  "m2_step_response",
+  "m3_authority",
+  "m4_drag",
+  "mechanism_card"
+ ],
+ "checks": {},
+ "asserts": {},
+ "asserts_failed": [],
+ "kb": {
+  "m1": [
+   {
+    "index": "conv/PYB",
+    "g_sim": "9.79725842530891",
+    "hover_rpm": "14468.429183500697",
+    "rpm_max": "21702.64377525105",
+    "TW": "2.2499938147412415",
+    "p_exp": "2.0000197994665223",
+    "eps_hover": "2.0000357842076264",
+    "kF_rad_eff": "2.880768335071997e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "phys/PYB",
+    "g_sim": "9.81",
+    "hover_rpm": "14475.809152959684",
+    "rpm_max": "21713.71372943953",
+    "TW": "2.2499999999999996",
+    "p_exp": "1.9999999999999967",
+    "eps_hover": "2.0000000000000044",
+    "kF_rad_eff": "2.881574462788086e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "conv/DYN",
+    "g_sim": "9.8",
+    "hover_rpm": "14468.429183500697",
+    "rpm_max": "21702.64377525105",
+    "TW": "2.250000000000001",
+    "p_exp": "1.9999999999999887",
+    "eps_hover": "2.0000000000000044",
+    "kF_rad_eff": "2.881574462788086e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "conv/PYB_DRAG",
+    "g_sim": "9.79725842530891",
+    "hover_rpm": "14468.429183500697",
+    "rpm_max": "21702.64377525105",
+    "TW": "2.247176477736351",
+    "p_exp": "1.996887749654364",
+    "eps_hover": "1.9970280929445419",
+    "kF_rad_eff": "2.880768335071997e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "conv/PYB_GND",
+    "g_sim": "9.79725842530891",
+    "hover_rpm": "14468.429183500697",
+    "rpm_max": "21702.64377525105",
+    "TW": "2.2508488507278686",
+    "p_exp": "2.0000194427770053",
+    "eps_hover": "2.0000353452550375",
+    "kF_rad_eff": "2.881863892015087e-08",
+    "rotor_state": "False"
+   },
+   {
+    "index": "conv/PYB_GND_DRAG_DW",
+    "g_sim": "9.79725842530891",
+    "hover_rpm": "14468.429183500697",
+    "rpm_max": "21702.64377525105",
+    "TW": "2.248029586292406",
+    "p_exp": "1.9968880780442946",
+    "eps_hover": "1.9970282256520582",
+    "kF_rad_eff": "2.8818622451784984e-08",
+    "rotor_state": "False"
+   }
+  ],
+  "m2": {
+   "conv/PYB": {
+    "M2b_delay_up_ms": 0.0,
+    "M2b_tau_up_ms": 0.5,
+    "M2b_delay_down_ms": 0.0,
+    "M2b_tau_down_ms": 0.5,
+    "M2a_delay_up_ms": null,
+    "M2a_tau_up_ms": null,
+    "M2a_delay_down_ms": null,
+    "M2a_tau_down_ms": null
+   },
+   "phys/PYB": {
+    "M2b_delay_up_ms": 0.0,
+    "M2b_tau_up_ms": 0.5,
+    "M2b_delay_down_ms": 0.0,
+    "M2b_tau_down_ms": 0.5,
+    "M2a_delay_up_ms": null,
+    "M2a_tau_up_ms": null,
+    "M2a_delay_down_ms": null,
+    "M2a_tau_down_ms": null
+   },
+   "conv/DYN": {
+    "M2b_delay_up_ms": 0.0,
+    "M2b_tau_up_ms": 0.5,
+    "M2b_delay_down_ms": 0.0,
+    "M2b_tau_down_ms": 0.5,
+    "M2a_delay_up_ms": null,
+    "M2a_tau_up_ms": null,
+    "M2a_delay_down_ms": null,
+    "M2a_tau_down_ms": null
+   },
+   "conv/PYB_DRAG": {
+    "M2b_delay_up_ms": 0.0,
+    "M2b_tau_up_ms": 0.5,
+    "M2b_delay_down_ms": 0.0,
+    "M2b_tau_down_ms": 0.5,
+    "M2a_delay_up_ms": null,
+    "M2a_tau_up_ms": null,
+    "M2a_delay_down_ms": null,
+    "M2a_tau_down_ms": null
+   },
+   "conv/PYB_GND": {
+    "M2b_delay_up_ms": 0.0,
+    "M2b_tau_up_ms": 0.5,
+    "M2b_delay_down_ms": 0.0,
+    "M2b_tau_down_ms": 0.5,
+    "M2a_delay_up_ms": null,
+    "M2a_tau_up_ms": null,
+    "M2a_delay_down_ms": null,
+    "M2a_tau_down_ms": null
+   },
+   "conv/PYB_GND_DRAG_DW": {
+    "M2b_delay_up_ms": 0.0,
+    "M2b_tau_up_ms": 0.5,
+    "M2b_delay_down_ms": 0.0,
+    "M2b_tau_down_ms": 0.5,
+    "M2a_delay_up_ms": null,
+    "M2a_tau_up_ms": null,
+    "M2a_delay_down_ms": null,
+    "M2a_tau_down_ms": null
+   }
+  },
+  "m3": [
+   {
+    "config": "conv/PYB",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "True",
+    "rho": "0.5787815691969276",
+    "beta_x_mean": "5.7631211720396224e-05",
+    "beta_z_mean": "3.335588315425129e-05",
+    "yaw_transient_ratio": "1.038025534393111"
+   },
+   {
+    "config": "phys/PYB",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "True",
+    "rho": "0.5787813739533091",
+    "beta_x_mean": "5.764862987418784e-05",
+    "beta_z_mean": "3.336595320510822e-05",
+    "yaw_transient_ratio": "0.9999999999999891"
+   },
+   {
+    "config": "conv/DYN",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "True",
+    "rho": "0.5773398415369136",
+    "beta_x_mean": "5.779256950049369e-05",
+    "beta_z_mean": "3.3365952917426095e-05",
+    "yaw_transient_ratio": "0.9999999999999927"
+   },
+   {
+    "config": "conv/PYB_DRAG",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "True",
+    "rho": "0.5787815691969276",
+    "beta_x_mean": "5.7631211720396224e-05",
+    "beta_z_mean": "3.335588315425129e-05",
+    "yaw_transient_ratio": "1.038025534393111"
+   },
+   {
+    "config": "conv/PYB_GND",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "True",
+    "rho": "0.5785617449099513",
+    "beta_x_mean": "5.7653107888968604e-05",
+    "beta_z_mean": "3.3355882699723355e-05",
+    "yaw_transient_ratio": "1.038025534393111"
+   },
+   {
+    "config": "conv/PYB_GND_DRAG_DW",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "True",
+    "rho": "0.5785617449080771",
+    "beta_x_mean": "5.765310788915536e-05",
+    "beta_z_mean": "3.335588269972335e-05",
+    "yaw_transient_ratio": "1.038025534393111"
+   }
+  ],
+  "m4": {
+   "conv/PYB": {
+    "c_x": 0.07994,
+    "c_y": 0.07994,
+    "c_z": 0.07994,
+    "ang_damp_x": 0.15971
+   },
+   "phys/PYB": {
+    "c_x": 0.0,
+    "c_y": 0.0,
+    "c_z": -0.0,
+    "ang_damp_x": -0.0
+   },
+   "conv/DYN": {
+    "c_x": 0.0,
+    "c_y": 0.0,
+    "c_z": -0.0,
+    "ang_damp_x": -0.0
+   },
+   "conv/PYB_DRAG": {
+    "c_x": 0.28549,
+    "c_y": 0.28549,
+    "c_z": 0.31082,
+    "ang_damp_x": 0.15971
+   },
+   "conv/PYB_GND": {
+    "c_x": 0.07994,
+    "c_y": 0.07994,
+    "c_z": 0.07999,
+    "ang_damp_x": 0.15978
+   },
+   "conv/PYB_GND_DRAG_DW": {
+    "c_x": 0.28549,
+    "c_y": 0.28549,
+    "c_z": 0.31087,
+    "ang_damp_x": 0.15978
+   }
+  },
+  "m6": {
+   "conv/PYB": {
+    "0.03": 1.0,
+    "0.04": 1.0,
+    "0.06": 1.0,
+    "0.08": 1.0,
+    "0.12": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0,
+    "1.0": 1.0
+   },
+   "phys/PYB": {
+    "0.03": 1.0,
+    "0.04": 1.0,
+    "0.06": 1.0,
+    "0.08": 1.0,
+    "0.12": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0,
+    "1.0": 1.0
+   },
+   "conv/DYN": {
+    "0.03": 1.0,
+    "0.04": 1.0,
+    "0.06": 1.0,
+    "0.08": 1.0,
+    "0.12": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0,
+    "1.0": 1.0
+   },
+   "conv/PYB_DRAG": {
+    "0.03": 1.0,
+    "0.04": 1.0,
+    "0.06": 1.0,
+    "0.08": 1.0,
+    "0.12": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0,
+    "1.0": 1.0
+   },
+   "conv/PYB_GND": {
+    "0.03": 1.2662,
+    "0.04": 1.2364,
+    "0.06": 1.1051,
+    "0.08": 1.059,
+    "0.12": 1.026,
+    "0.2": 1.0091,
+    "0.4": 1.002,
+    "1.0": 1.0
+   },
+   "conv/PYB_GND_DRAG_DW": {
+    "0.03": 1.2658,
+    "0.04": 1.2361,
+    "0.06": 1.105,
+    "0.08": 1.0589,
+    "0.12": 1.026,
+    "0.2": 1.0091,
+    "0.4": 1.002,
+    "1.0": 1.0
+   }
+  },
+  "card": [
+   {
+    "index": "conv/PYB",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.797",
+    "M2a lệnh→RPM d+τ lên (ms)": "N/A (không có trạng thái rotor)",
+    "M2b lệnh→f_z d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.579",
+    "M3b quá độ yaw": "1.04",
+    "M4 c_x (1/s)": "0.080",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "index": "phys/PYB",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.810",
+    "M2a lệnh→RPM d+τ lên (ms)": "N/A (không có trạng thái rotor)",
+    "M2b lệnh→f_z d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.579",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.000",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "index": "conv/DYN",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.800",
+    "M2a lệnh→RPM d+τ lên (ms)": "N/A (không có trạng thái rotor)",
+    "M2b lệnh→f_z d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.577",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.000",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "index": "conv/PYB_DRAG",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.797",
+    "M2a lệnh→RPM d+τ lên (ms)": "N/A (không có trạng thái rotor)",
+    "M2b lệnh→f_z d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.579",
+    "M3b quá độ yaw": "1.04",
+    "M4 c_x (1/s)": "0.285",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "index": "conv/PYB_GND",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.797",
+    "M2a lệnh→RPM d+τ lên (ms)": "N/A (không có trạng thái rotor)",
+    "M2b lệnh→f_z d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.579",
+    "M3b quá độ yaw": "1.04",
+    "M4 c_x (1/s)": "0.080",
+    "M6 f(3 cm)/f(1 m)": "1.266"
+   },
+   {
+    "index": "conv/PYB_GND_DRAG_DW",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.797",
+    "M2a lệnh→RPM d+τ lên (ms)": "N/A (không có trạng thái rotor)",
+    "M2b lệnh→f_z d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.579",
+    "M3b quá độ yaw": "1.04",
+    "M4 c_x (1/s)": "0.285",
+    "M6 f(3 cm)/f(1 m)": "1.266"
+   }
+  ],
+  "source": {
+   "mass": 0.027,
+   "J": [
+    1.4e-05,
+    1.4e-05,
+    2.17e-05
+   ],
+   "kF_rpm": 3.16e-10,
+   "kF_rad": 2.8815744627880866e-08,
+   "kappa_m": 0.025126582278481014,
+   "arm_xy": 0.028072139213105935,
+   "t2w": 2.25,
+   "Jr_over_Jz": 0.0,
+   "drag_coeff_xy": 9.1785e-07,
+   "gnd_eff_coeff": 11.36859,
+   "prop_radius": 0.0231348,
+   "physics": [
+    "PYB",
+    "DYN",
+    "PYB_GND",
+    "PYB_DRAG",
+    "PYB_DW",
+    "PYB_GND_DRAG_DW"
+   ],
+   "rho": 0.5774657257546326
+  }
+ }
+}

@@ -1,0 +1,739 @@
+{
+  "files": 107,
+  "unique": 87,
+  "duplicate_files": 20,
+  "duplicates": [
+    {
+      "file": "B9_trefoil_fast_rep3.csv",
+      "original": "B9_trefoil_fast_rep15.csv"
+    },
+    {
+      "file": "B9_trefoil_fast_rep5.csv",
+      "original": "B9_trefoil_fast_rep10.csv"
+    },
+    {
+      "file": "B9_trefoil_fast_rep6.csv",
+      "original": "B9_trefoil_fast_rep11.csv"
+    },
+    {
+      "file": "B9_trefoil_fast_rep7.csv",
+      "original": "B9_trefoil_fast_rep12.csv"
+    },
+    {
+      "file": "B9_trefoil_fast_rep8.csv",
+      "original": "B9_trefoil_fast_rep13.csv"
+    },
+    {
+      "file": "B9_trefoil_fast_rep9.csv",
+      "original": "B9_trefoil_fast_rep2.csv"
+    },
+    {
+      "file": "B9_trefoil_medium_rep16.csv",
+      "original": "B9_trefoil_medium_rep13.csv"
+    },
+    {
+      "file": "B9_trefoil_medium_rep3.csv",
+      "original": "B9_trefoil_medium_rep10.csv"
+    },
+    {
+      "file": "B9_trefoil_medium_rep4.csv",
+      "original": "B9_trefoil_medium_rep12.csv"
+    },
+    {
+      "file": "B9_trefoil_medium_rep5.csv",
+      "original": "B9_trefoil_medium_rep13.csv"
+    },
+    {
+      "file": "B9_trefoil_medium_rep6.csv",
+      "original": "B9_trefoil_medium_rep11.csv"
+    },
+    {
+      "file": "B9_trefoil_medium_rep7.csv",
+      "original": "B9_trefoil_medium_rep10.csv"
+    },
+    {
+      "file": "B9_trefoil_medium_rep8.csv",
+      "original": "B9_trefoil_medium_rep2.csv"
+    },
+    {
+      "file": "B9_trefoil_medium_rep9.csv",
+      "original": "B9_trefoil_medium_rep1.csv"
+    },
+    {
+      "file": "B9_trefoil_slow_rep3.csv",
+      "original": "B9_trefoil_slow_rep18.csv"
+    },
+    {
+      "file": "B9_trefoil_slow_rep4.csv",
+      "original": "B9_trefoil_slow_rep11.csv"
+    },
+    {
+      "file": "B9_trefoil_slow_rep5.csv",
+      "original": "B9_trefoil_slow_rep10.csv"
+    },
+    {
+      "file": "B9_trefoil_slow_rep7.csv",
+      "original": "B9_trefoil_slow_rep12.csv"
+    },
+    {
+      "file": "B9_trefoil_slow_rep8.csv",
+      "original": "B9_trefoil_slow_rep2.csv"
+    },
+    {
+      "file": "B9_trefoil_slow_rep9.csv",
+      "original": "B9_trefoil_slow_rep6.csv"
+    }
+  ],
+  "selected_by_current_rule": 76,
+  "excluded": [
+    {
+      "file": "B12_staircase_climb_rep1.csv",
+      "rows": 7225,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "voltage_range"
+      ]
+    },
+    {
+      "file": "B2_circle_medium_rep3.csv",
+      "rows": 4226,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "voltage_range"
+      ]
+    },
+    {
+      "file": "B6_linear_ramp_rep1.csv",
+      "rows": 3223,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "little_airborne_time"
+      ]
+    },
+    {
+      "file": "B6_linear_ramp_rep4.csv",
+      "rows": 3224,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range"
+      ]
+    },
+    {
+      "file": "B7_oval_slow_rep1.csv",
+      "rows": 211,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "little_airborne_time"
+      ]
+    },
+    {
+      "file": "B9_trefoil_fast_rep10.csv",
+      "rows": 4223,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "voltage_range",
+        "estimator_disagrees_with_vicon"
+      ]
+    },
+    {
+      "file": "B9_trefoil_fast_rep15.csv",
+      "rows": 4226,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "estimator_disagrees_with_vicon"
+      ]
+    },
+    {
+      "file": "B9_trefoil_fast_rep2.csv",
+      "rows": 4228,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "estimator_disagrees_with_vicon"
+      ]
+    },
+    {
+      "file": "B9_trefoil_medium_rep13.csv",
+      "rows": 4225,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "voltage_range"
+      ]
+    },
+    {
+      "file": "B9_trefoil_medium_rep15.csv",
+      "rows": 4229,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range"
+      ]
+    },
+    {
+      "file": "C4_battery_drain_rep1.csv",
+      "rows": 13433,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "voltage_range"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "file": "A1b_multisine_sysid_rep1.csv",
+      "rows": 7224,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "A1b_multisine_sysid_rep2.csv",
+      "rows": 7207,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B10_lissajous_fast_rep1.csv",
+      "rows": 4221,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B10_lissajous_slow_rep1.csv",
+      "rows": 4225,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B11_random_waypoints_rep1.csv",
+      "rows": 7226,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B11_random_waypoints_rep2.csv",
+      "rows": 7224,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B12_staircase_climb_rep1.csv",
+      "rows": 7225,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "voltage_range"
+      ]
+    },
+    {
+      "file": "B2_circle_fast_rep1.csv",
+      "rows": 2674,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B2_circle_fast_rep2.csv",
+      "rows": 4225,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B2_circle_fast_rep3.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B2_circle_medium_rep1.csv",
+      "rows": 2725,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B2_circle_medium_rep2.csv",
+      "rows": 4229,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B2_circle_medium_rep3.csv",
+      "rows": 4226,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "voltage_range"
+      ]
+    },
+    {
+      "file": "B2_circle_slow_rep1.csv",
+      "rows": 2728,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B2_circle_slow_rep2.csv",
+      "rows": 4226,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B2_circle_slow_rep3.csv",
+      "rows": 4228,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B3_figure8_fast_rep1.csv",
+      "rows": 2677,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B3_figure8_fast_rep2.csv",
+      "rows": 4226,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B3_figure8_medium_rep1.csv",
+      "rows": 2476,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B3_figure8_medium_rep2.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B3_figure8_medium_rep3.csv",
+      "rows": 4223,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B3_figure8_slow_rep1.csv",
+      "rows": 2674,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B3_figure8_slow_rep2.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B3_figure8_slow_rep3.csv",
+      "rows": 4229,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B5_helix_fast_mell_rep1.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B5_helix_fast_rep1.csv",
+      "rows": 4221,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B5_helix_fast_rep2.csv",
+      "rows": 4225,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B5_helix_fast_rep3.csv",
+      "rows": 4223,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B5_helix_medium_rep1.csv",
+      "rows": 4225,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B5_helix_medium_rep2.csv",
+      "rows": 4222,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B5_helix_medium_rep3.csv",
+      "rows": 4221,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B5_helix_rep1.csv",
+      "rows": 4214,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B5_helix_slow_rep1.csv",
+      "rows": 4222,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B5_helix_slow_rep2.csv",
+      "rows": 4226,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B6_linear_ramp_rep1.csv",
+      "rows": 3223,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "little_airborne_time"
+      ]
+    },
+    {
+      "file": "B6_linear_ramp_rep2.csv",
+      "rows": 3226,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B6_linear_ramp_rep3.csv",
+      "rows": 3220,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B6_linear_ramp_rep4.csv",
+      "rows": 3224,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range"
+      ]
+    },
+    {
+      "file": "B7_oval_fast_rep1.csv",
+      "rows": 4213,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B7_oval_fast_rep2.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B7_oval_fast_rep3.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B7_oval_medium_rep1.csv",
+      "rows": 4226,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B7_oval_medium_rep2.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B7_oval_medium_rep3.csv",
+      "rows": 4230,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B7_oval_slow_rep1.csv",
+      "rows": 211,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "little_airborne_time"
+      ]
+    },
+    {
+      "file": "B7_oval_slow_rep2.csv",
+      "rows": 4228,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B7_oval_slow_rep3.csv",
+      "rows": 4226,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B8_star_fast_rep1.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B8_star_fast_rep2.csv",
+      "rows": 4219,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B8_star_fast_rep3.csv",
+      "rows": 4228,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B8_star_medium_rep1.csv",
+      "rows": 4224,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B8_star_medium_rep2.csv",
+      "rows": 4225,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B8_star_medium_rep3.csv",
+      "rows": 4222,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B8_star_slow_rep1.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B8_star_slow_rep2.csv",
+      "rows": 4226,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B8_star_slow_rep3.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_fast_rep1.csv",
+      "rows": 2868,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_fast_rep10.csv",
+      "rows": 4223,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "voltage_range",
+        "estimator_disagrees_with_vicon"
+      ]
+    },
+    {
+      "file": "B9_trefoil_fast_rep11.csv",
+      "rows": 4222,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_fast_rep12.csv",
+      "rows": 4222,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_fast_rep13.csv",
+      "rows": 4225,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_fast_rep14.csv",
+      "rows": 4223,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_fast_rep15.csv",
+      "rows": 4226,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "estimator_disagrees_with_vicon"
+      ]
+    },
+    {
+      "file": "B9_trefoil_fast_rep2.csv",
+      "rows": 4228,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "estimator_disagrees_with_vicon"
+      ]
+    },
+    {
+      "file": "B9_trefoil_fast_rep4.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_medium_rep1.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_medium_rep10.csv",
+      "rows": 4222,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_medium_rep11.csv",
+      "rows": 4227,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_medium_rep12.csv",
+      "rows": 4224,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_medium_rep13.csv",
+      "rows": 4225,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range",
+        "voltage_range"
+      ]
+    },
+    {
+      "file": "B9_trefoil_medium_rep14.csv",
+      "rows": 4223,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_medium_rep15.csv",
+      "rows": 4229,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "pwm_out_of_range"
+      ]
+    },
+    {
+      "file": "B9_trefoil_medium_rep2.csv",
+      "rows": 4228,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep1.csv",
+      "rows": 2726,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep10.csv",
+      "rows": 2720,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep11.csv",
+      "rows": 2725,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep12.csv",
+      "rows": 2724,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep13.csv",
+      "rows": 2725,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep14.csv",
+      "rows": 2723,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep15.csv",
+      "rows": 2725,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep16.csv",
+      "rows": 2729,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep17.csv",
+      "rows": 2723,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep18.csv",
+      "rows": 2726,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep2.csv",
+      "rows": 2735,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "B9_trefoil_slow_rep6.csv",
+      "rows": 2725,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    },
+    {
+      "file": "C4_battery_drain_rep1.csv",
+      "rows": 13433,
+      "excluded_by_current_rule": true,
+      "reasons": [
+        "voltage_range"
+      ]
+    },
+    {
+      "file": "C4_battery_drain_rep2.csv",
+      "rows": 9127,
+      "excluded_by_current_rule": false,
+      "reasons": []
+    }
+  ],
+  "warning": "These flags reproduce the notebook selection rule; estimator disagreement alone does not establish corrupted plant/ground-truth data."
+}

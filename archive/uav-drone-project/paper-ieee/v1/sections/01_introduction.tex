@@ -1,0 +1,41 @@
+\IEEEPARstart{N}{ano-quadrotors} such as the Crazyflie are a standard platform for research on learned control because they are
+cheap, open, and safe to fly indoors~\cite{giernacki2017crazyflie}. Reinforcement learning (RL) can train policies that map the
+vehicle state directly to motor commands~\cite{hwangbo2017control,molchanov2019sim,eschmann2024learning}, removing the cascade of
+hand-tuned loops of classical controllers~\cite{mellinger2011minimum}. Such policies are trained in simulation, and their quality
+on the vehicle depends on how faithfully the simulator reproduces the parts of the dynamics the policy relies on~\cite{zhao2020sim}.
+
+For motor-level control the actuator is one of those parts. A motor command reaches the rotor through a communication delay and a
+spin-up lag of tens of milliseconds, a horizon comparable to the 10\,ms control period. Simulators disagree on this point: two
+popular environments set rotor speeds instantaneously~\cite{panerati2021learning,tayal2026mujocodrones}, while a recent
+identified simulator uses a first-order model with a time constant of about 60\,ms for the Crazyflie~2.1
+Brushless~\cite{schuck2026crazyflow}. Our identification from public flight logs~\cite{busetto2026nanodrone} gives a 10\,ms delay
+and a 30\,ms lag (Section~\ref{sec:problem}). In our preliminary experiments a policy trained on the identified actuator lost all
+completed episodes when the delay grew by a single 10\,ms step, whereas changing the physics engine at matched parameters changed
+tracking error by less than 0.6\,cm. Actuator mismatch, not the engine, was the dominant source of failure.
+
+A policy that sees only the current state and its last command cannot know which earlier commands are still travelling to the
+rotors: under actuator delay the task is partially observable. Feeding a history of past actions to the actor is a known remedy.
+Eschmann~et~al.~\cite{eschmann2024learning} used an action history to fly a Crazyflie with an RPM-level policy, and reported that
+removing it reduced reliability. Ferede~et~al.~\cite{ferede2025onenet}, in contrast, saw no clear improvement from adding the last
+one to three actions to a racing policy. It therefore remains unclear how much an action history helps, over which range of
+actuators, whether the gain comes from the information in the history or merely from a larger input, and what it costs.
+
+We answer these questions with a controlled study on a simulated Crazyflie~2.1 Brushless whose actuator parameters come from real
+flight data. Our contributions are:
+\begin{itemize}
+  \item an identified command-to-rotor-speed model of the vehicle and a comparison with the default motor models of three
+        simulators (Section~\ref{sec:problem}, Table~\ref{tab:actuator});
+  \item a flyable-region metric on a 24-cell grid of actuator delays and time constants, and a staged protocol in which
+        screening uses only validation data and each test split is opened once after the rules and actors are frozen
+        (Section~\ref{sec:protocol});
+  \item confirmatory evidence over five new training seeds that an 8-step action history widens the flyable region by
+        5.0 of 24 cells, and that a same-size history filled with the hover command gives no gain, so the benefit comes from
+        the history's content (Section~\ref{sec:results}, Table~\ref{tab:tests});
+  \item a quantified trade-off: the wider envelope raises nominal tracking error by about 3.4\,cm, and actuator randomization
+        widens the envelope further at a larger precision cost (Section~\ref{sec:results}, Fig.~\ref{fig:tradeoff}).
+\end{itemize}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:problem}
+presents the actuator identification and states the problem. Section~\ref{sec:method} describes the environment and policy, and
+Section~\ref{sec:protocol} the evaluation protocol. Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion}
+discusses them together with the limitations, and Section~\ref{sec:conclusion} concludes.

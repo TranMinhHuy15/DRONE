@@ -1,0 +1,52 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{url}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\graphicspath{{figures/}}
+\newcommand{\NH}{N_H}
+% bold section headings (numerals and titles); titles are typed in capitals
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{1.2ex plus 1ex minus 0.4ex}{0.6ex plus 0.6ex minus 0ex}{\normalfont\small\bfseries\centering}}
+\makeatother
+\renewcommand{\thesection}{\Roman{section}}
+% abstract: normal weight, only key phrases are bold
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\setcounter{dbltopnumber}{4}
+\setcounter{topnumber}{4}
+\begin{document}
+
+\title{History Length Moves Motor-Level RL Policies Along a Robustness--Precision Frontier:\\ A Cross-Simulator Study on a Nano-Quadrotor}
+
+\author{\IEEEauthorblockN{Minh Huy Tran}
+\IEEEauthorblockA{\footnotesize\textit{FPT University}\\ Ho Chi Minh City, Vietnam \\ minhhuyhc1502@gmail.com}
+\and
+\IEEEauthorblockN{Duy Loi Duong}
+\IEEEauthorblockA{\footnotesize\textit{FPT University}\\ Ho Chi Minh City, Vietnam \\ tanbaobadao123@gmail.com}
+\and
+\IEEEauthorblockN{Thanh Dat Tran}
+\IEEEauthorblockA{\footnotesize\textit{FPT University}\\ Ho Chi Minh City, Vietnam \\ takedo03377@gmail.com}
+\and
+\IEEEauthorblockN{Duy Luu Hoang}
+\IEEEauthorblockA{\footnotesize\textit{FPT University}\\ Ho Chi Minh City, Vietnam \\ luuhoang300506@gmail.com}
+}
+\maketitle
+
+\begin{abstract}
+\mdseries
+Policies that command the motors of a nano-quadrotor are sensitive to actuator speed. We identify the command-to-rotor dynamics of a Crazyflie~2.1 Brushless (one 10\,ms delay step, 30\,ms lag) and define the \textbf{flyable region} of a policy as the number of cells, on a $4\times6$ delay--lag grid, where it completes a 10\,s tracking task in at least 90\% of episodes. For a PPO policy, observing the last $\NH$ motor commands (\textbf{action history}) moves the policy along a \textbf{robustness--precision frontier}. Going from $\NH{=}1$ to 8 widens the region by 5.0 cells (95\% CI 3.8--6.2, 5/5 seeds, $p_\mathrm{Holm}{=}0.004$) and raises tracking error at the measured actuator from 2.3 to 5.6\,cm; a same-size history of hover commands gains nothing, so the benefit comes from the \textbf{content} of the history. The region grows with $\NH$ up to 17.2 cells at $\NH{=}16$ (error 10.9\,cm), and the \textbf{history length a cell needs grows with its latency}. Neither a \textbf{doubled training budget} nor a weight-shared \textbf{Conv1D history encoder} escapes the trade-off in the settings tested: the encoder reaches 2.0\,cm error but only 10.2 cells. The benefit reproduces when the same actors run in \textbf{three simulators}. All results are simulated; no flight is reported.
+\end{abstract}
+\vspace{2pt}
+\noindent\textit{\textbf{Keywords}}---nano-quadrotor, reinforcement learning, actuator delay, action history, robustness--precision trade-off, Conv1D encoder, cross-simulator evaluation.

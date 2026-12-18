@@ -1,0 +1,2 @@
+config,sign_roll,sign_pitch,sign_yaw,rho,beta_x_mean,beta_z_mean,yaw_transient_ratio
+conv/first_principles,True,True,True,0.1117,4.094e-05,4.575e-06,0.714

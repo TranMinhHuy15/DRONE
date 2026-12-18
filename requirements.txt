@@ -1,0 +1,14 @@
+# Versions logged by the G6 Colab run (Python 3.13). stable-baselines3 exact version was not logged.
+numpy==2.4.6
+scipy==1.18.1
+pandas
+matplotlib
+gymnasium==1.4.0
+stable-baselines3>=2.3
+torch
+jax==0.11.1
+mujoco==4.1.0
+pybullet==3.2.7
+transforms3d
+pyyaml
+# Crazyflow 0.4.0 is installed from source at commit aa54a0e (see README).

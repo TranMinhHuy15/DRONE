@@ -1,0 +1,89 @@
+sim,engine,variant,mechanism,fit,val_metric,val
+pyb,PYB,nominal_idsia,thrust scale s_T,1.0054547746756615,R² f_z val (s=1 → s_T),0.8961 → 0.8947
+pyb,PYB,nominal_idsia,drag c_x [vel_masked],0.3405117631015113,R² phần dư val,0.6017
+pyb,PYB,nominal_idsia,drag c_y [vel_masked],0.3128135326744997,R² phần dư val,0.4928
+pyb,PYB,nominal_idsia,drag c_x [vel_unmasked],0.35829956557068354,R² phần dư val,0.3995
+pyb,PYB,nominal_idsia,drag c_y [vel_unmasked],0.33180993692214744,R² phần dư val,0.3519
+pyb,PYB,nominal_idsia,drag c_x [pos_deriv],0.3511986903064981,R² phần dư val,0.3127
+pyb,PYB,nominal_idsia,drag c_y [pos_deriv],0.29417920589600904,R² phần dư val,0.2803
+pyb,PYB,nominal_idsia,ω̇_x gain,0.14323795753520235,R² val (gain 1 / gain fit / lag tốt nhất),-10.144 / 0.163 / 0.163 @ 0 ms
+pyb,PYB,nominal_idsia,ω̇_y gain,0.06746671929998622,R² val (gain 1 / gain fit / lag tốt nhất),-24.599 / 0.094 / 0.094 @ 0 ms
+pyb,PYB,nominal_idsia,ω̇_z gain,0.7002705979015448,R² val (gain 1 / gain fit / lag tốt nhất),-0.115 / -0.012 / 0.231 @ 40 ms
+pyb,PYB,nominal_idsia,chẩn đoán ω̇_x [raw],0.14292696972671617,R² val gain 1 / gain fit; std dự đoán/đo,-9.887 / 0.166; 3.50
+pyb,PYB,nominal_idsia,chẩn đoán ω̇_y [raw],0.06612072949213087,R² val gain 1 / gain fit; std dự đoán/đo,-24.329 / 0.098; 5.25
+pyb,PYB,nominal_idsia,chẩn đoán ω̇_x [sg_matched],0.14832288451147937,R² val gain 1 / gain fit; std dự đoán/đo,-9.238 / 0.169; 3.40
+pyb,PYB,nominal_idsia,chẩn đoán ω̇_y [sg_matched],0.06636418496581528,R² val gain 1 / gain fit; std dự đoán/đo,-23.778 / 0.097; 5.20
+pyb,PYB,nominal_idsia,chẩn đoán ω̇_x [rpm_sg5+sg_matched],0.1484198419096861,R² val gain 1 / gain fit; std dự đoán/đo,-9.217 / 0.169; 3.39
+pyb,PYB,nominal_idsia,chẩn đoán ω̇_y [rpm_sg5+sg_matched],0.06633605258046762,R² val gain 1 / gain fit; std dự đoán/đo,-23.758 / 0.097; 5.19
+pyb,PYB,nominal_idsia,chẩn đoán ω̇_x [rpm_sg9+sg_matched],0.14865532282599744,R² val gain 1 / gain fit; std dự đoán/đo,-9.040 / 0.168; 3.36
+pyb,PYB,nominal_idsia,chẩn đoán ω̇_y [rpm_sg9+sg_matched],0.06585134031950679,R² val gain 1 / gain fit; std dự đoán/đo,-23.594 / 0.096; 5.18
+pyb,PYB,nominal_idsia,chẩn đoán ω̇_x [rpm_sg15+sg_matched],0.14289525403966485,R² val gain 1 / gain fit; std dự đoán/đo,-8.717 / 0.156; 3.29
+pyb,PYB,nominal_idsia,chẩn đoán ω̇_y [rpm_sg15+sg_matched],0.06220069675942706,R² val gain 1 / gain fit; std dự đoán/đo,-23.316 / 0.089; 5.13
+pyb,PYB,nominal_idsia,"yaw: kM-term + Σ s·Ω̇, trễ chung",0.5570936094787362,R² val; hệ số rotor; trễ,0.606; 1.12e-03; -10 ms
+pyb,PYB,nominal_idsia,yaw: Σ s·Ω̇ (quán tính rotor),0.0010389809770199468,R² ω̇_z val trước → sau,-0.115 → 0.577
+pyb,PYB,sens_cf21b,thrust scale s_T,1.0054549316768318,R² f_z val (s=1 → s_T),0.8961 → 0.8947
+pyb,PYB,sens_cf21b,drag c_x [vel_masked],0.3398383326200979,R² phần dư val,0.6010
+pyb,PYB,sens_cf21b,drag c_y [vel_masked],0.3126683533395707,R² phần dư val,0.4926
+pyb,PYB,sens_cf21b,drag c_x [vel_unmasked],0.3576165339651894,R² phần dư val,0.3987
+pyb,PYB,sens_cf21b,drag c_y [vel_unmasked],0.33166478529885984,R² phần dư val,0.3518
+pyb,PYB,sens_cf21b,drag c_x [pos_deriv],0.3504678364973368,R² phần dư val,0.3120
+pyb,PYB,sens_cf21b,drag c_y [pos_deriv],0.29402624301245633,R² phần dư val,0.2801
+pyb,PYB,sens_cf21b,ω̇_x gain,0.14955043244319574,R² val (gain 1 / gain fit / lag tốt nhất),-9.168 / 0.163 / 0.163 @ 0 ms
+pyb,PYB,sens_cf21b,ω̇_y gain,0.07867240101302897,R² val (gain 1 / gain fit / lag tốt nhất),-17.581 / 0.094 / 0.094 @ 0 ms
+pyb,PYB,sens_cf21b,ω̇_z gain,0.35183736049709874,R² val (gain 1 / gain fit / lag tốt nhất),-0.882 / -0.018 / 0.228 @ 40 ms
+pyb,PYB,sens_cf21b,chẩn đoán ω̇_x [raw],0.14920265083831555,R² val gain 1 / gain fit; std dự đoán/đo,-8.935 / 0.166; 3.35
+pyb,PYB,sens_cf21b,chẩn đoán ω̇_y [raw],0.07708292404173546,R² val gain 1 / gain fit; std dự đoán/đo,-17.384 / 0.097; 4.49
+pyb,PYB,sens_cf21b,chẩn đoán ω̇_x [sg_matched],0.15483296845347977,R² val gain 1 / gain fit; std dự đoán/đo,-8.341 / 0.170; 3.25
+pyb,PYB,sens_cf21b,chẩn đoán ω̇_y [sg_matched],0.07736444754500568,R² val gain 1 / gain fit; std dự đoán/đo,-16.985 / 0.097; 4.44
+pyb,PYB,sens_cf21b,chẩn đoán ω̇_x [rpm_sg5+sg_matched],0.15493426088098308,R² val gain 1 / gain fit; std dự đoán/đo,-8.322 / 0.170; 3.25
+pyb,PYB,sens_cf21b,chẩn đoán ω̇_y [rpm_sg5+sg_matched],0.07733138691461107,R² val gain 1 / gain fit; std dự đoán/đo,-16.971 / 0.097; 4.44
+pyb,PYB,sens_cf21b,chẩn đoán ω̇_x [rpm_sg9+sg_matched],0.15517944072024967,R² val gain 1 / gain fit; std dự đoán/đo,-8.161 / 0.169; 3.22
+pyb,PYB,sens_cf21b,chẩn đoán ω̇_y [rpm_sg9+sg_matched],0.07676333651547422,R² val gain 1 / gain fit; std dự đoán/đo,-16.856 / 0.095; 4.43
+pyb,PYB,sens_cf21b,chẩn đoán ω̇_x [rpm_sg15+sg_matched],0.14915684065240217,R² val gain 1 / gain fit; std dự đoán/đo,-7.872 / 0.156; 3.14
+pyb,PYB,sens_cf21b,chẩn đoán ω̇_y [rpm_sg15+sg_matched],0.07249295884608498,R² val gain 1 / gain fit; std dự đoán/đo,-16.671 / 0.088; 4.39
+pyb,PYB,sens_cf21b,"yaw: kM-term + Σ s·Ω̇, trễ chung",0.2813245628644346,R² val; hệ số rotor; trễ,0.607; 1.12e-03; -10 ms
+pyb,PYB,sens_cf21b,yaw: Σ s·Ω̇ (quán tính rotor),0.001079570139885167,R² ω̇_z val trước → sau,-0.882 → -0.071
+pyb,DYN,nominal_idsia,thrust scale s_T,1.0054602846781666,R² f_z val (s=1 → s_T),0.8961 → 0.8947
+pyb,DYN,nominal_idsia,drag c_x [vel_masked],0.33693900043985797,R² phần dư val,0.5988
+pyb,DYN,nominal_idsia,drag c_y [vel_masked],0.30830947432563455,R² phần dư val,0.4865
+pyb,DYN,nominal_idsia,drag c_x [vel_unmasked],0.35406669580743616,R² phần dư val,0.3955
+pyb,DYN,nominal_idsia,drag c_y [vel_unmasked],0.3265832132962191,R² phần dư val,0.3458
+pyb,DYN,nominal_idsia,drag c_x [pos_deriv],0.3467083978351798,R² phần dư val,0.3089
+pyb,DYN,nominal_idsia,drag c_y [pos_deriv],0.28878971195890074,R² phần dư val,0.2747
+pyb,DYN,nominal_idsia,ω̇_x gain,0.14323885384132265,R² val (gain 1 / gain fit / lag tốt nhất),-10.144 / 0.163 / 0.163 @ 0 ms
+pyb,DYN,nominal_idsia,ω̇_y gain,0.0674680700896906,R² val (gain 1 / gain fit / lag tốt nhất),-24.599 / 0.094 / 0.094 @ 0 ms
+pyb,DYN,nominal_idsia,ω̇_z gain,0.6985552362742539,R² val (gain 1 / gain fit / lag tốt nhất),-0.122 / -0.018 / 0.231 @ 40 ms
+pyb,DYN,nominal_idsia,chẩn đoán ω̇_x [raw],0.14292696972671617,R² val gain 1 / gain fit; std dự đoán/đo,-9.887 / 0.166; 3.50
+pyb,DYN,nominal_idsia,chẩn đoán ω̇_y [raw],0.06612072949213087,R² val gain 1 / gain fit; std dự đoán/đo,-24.329 / 0.098; 5.25
+pyb,DYN,nominal_idsia,chẩn đoán ω̇_x [sg_matched],0.14832288451147937,R² val gain 1 / gain fit; std dự đoán/đo,-9.238 / 0.169; 3.40
+pyb,DYN,nominal_idsia,chẩn đoán ω̇_y [sg_matched],0.06636418496581528,R² val gain 1 / gain fit; std dự đoán/đo,-23.778 / 0.097; 5.20
+pyb,DYN,nominal_idsia,chẩn đoán ω̇_x [rpm_sg5+sg_matched],0.1484198419096861,R² val gain 1 / gain fit; std dự đoán/đo,-9.217 / 0.169; 3.39
+pyb,DYN,nominal_idsia,chẩn đoán ω̇_y [rpm_sg5+sg_matched],0.06633605258046762,R² val gain 1 / gain fit; std dự đoán/đo,-23.758 / 0.097; 5.19
+pyb,DYN,nominal_idsia,chẩn đoán ω̇_x [rpm_sg9+sg_matched],0.14865532282599744,R² val gain 1 / gain fit; std dự đoán/đo,-9.040 / 0.168; 3.36
+pyb,DYN,nominal_idsia,chẩn đoán ω̇_y [rpm_sg9+sg_matched],0.06585134031950679,R² val gain 1 / gain fit; std dự đoán/đo,-23.594 / 0.096; 5.18
+pyb,DYN,nominal_idsia,chẩn đoán ω̇_x [rpm_sg15+sg_matched],0.14289525403966485,R² val gain 1 / gain fit; std dự đoán/đo,-8.717 / 0.156; 3.29
+pyb,DYN,nominal_idsia,chẩn đoán ω̇_y [rpm_sg15+sg_matched],0.06220069675942706,R² val gain 1 / gain fit; std dự đoán/đo,-23.316 / 0.089; 5.13
+pyb,DYN,nominal_idsia,"yaw: kM-term + Σ s·Ω̇, trễ chung",0.5570936094787362,R² val; hệ số rotor; trễ,0.606; 1.12e-03; -10 ms
+pyb,DYN,nominal_idsia,yaw: Σ s·Ω̇ (quán tính rotor),0.0010401952026387624,R² ω̇_z val trước → sau,-0.122 → 0.581
+pyb,DYN,sens_cf21b,thrust scale s_T,1.0054605170486899,R² f_z val (s=1 → s_T),0.8961 → 0.8947
+pyb,DYN,sens_cf21b,drag c_x [vel_masked],0.3360130527496378,R² phần dư val,0.5978
+pyb,DYN,sens_cf21b,drag c_y [vel_masked],0.30810981811096294,R² phần dư val,0.4863
+pyb,DYN,sens_cf21b,drag c_x [vel_unmasked],0.35312754903862825,R² phần dư val,0.3944
+pyb,DYN,sens_cf21b,drag c_y [vel_unmasked],0.32638360056277366,R² phần dư val,0.3456
+pyb,DYN,sens_cf21b,drag c_x [pos_deriv],0.34570349267481437,R² phần dư val,0.3079
+pyb,DYN,sens_cf21b,drag c_y [pos_deriv],0.28857935301152626,R² phần dư val,0.2744
+pyb,DYN,sens_cf21b,ω̇_x gain,0.14955454573207305,R² val (gain 1 / gain fit / lag tốt nhất),-9.169 / 0.163 / 0.163 @ 0 ms
+pyb,DYN,sens_cf21b,ω̇_y gain,0.07867714529363594,R² val (gain 1 / gain fit / lag tốt nhất),-17.582 / 0.094 / 0.094 @ 0 ms
+pyb,DYN,sens_cf21b,ω̇_z gain,0.3514855979662469,R² val (gain 1 / gain fit / lag tốt nhất),-0.884 / -0.020 / 0.228 @ 40 ms
+pyb,DYN,sens_cf21b,chẩn đoán ω̇_x [raw],0.14920265083831555,R² val gain 1 / gain fit; std dự đoán/đo,-8.935 / 0.166; 3.35
+pyb,DYN,sens_cf21b,chẩn đoán ω̇_y [raw],0.07708292404173546,R² val gain 1 / gain fit; std dự đoán/đo,-17.384 / 0.097; 4.49
+pyb,DYN,sens_cf21b,chẩn đoán ω̇_x [sg_matched],0.15483296845347977,R² val gain 1 / gain fit; std dự đoán/đo,-8.341 / 0.170; 3.25
+pyb,DYN,sens_cf21b,chẩn đoán ω̇_y [sg_matched],0.07736444754500568,R² val gain 1 / gain fit; std dự đoán/đo,-16.985 / 0.097; 4.44
+pyb,DYN,sens_cf21b,chẩn đoán ω̇_x [rpm_sg5+sg_matched],0.15493426088098308,R² val gain 1 / gain fit; std dự đoán/đo,-8.322 / 0.170; 3.25
+pyb,DYN,sens_cf21b,chẩn đoán ω̇_y [rpm_sg5+sg_matched],0.07733138691461107,R² val gain 1 / gain fit; std dự đoán/đo,-16.971 / 0.097; 4.44
+pyb,DYN,sens_cf21b,chẩn đoán ω̇_x [rpm_sg9+sg_matched],0.15517944072024967,R² val gain 1 / gain fit; std dự đoán/đo,-8.161 / 0.169; 3.22
+pyb,DYN,sens_cf21b,chẩn đoán ω̇_y [rpm_sg9+sg_matched],0.07676333651547422,R² val gain 1 / gain fit; std dự đoán/đo,-16.856 / 0.095; 4.43
+pyb,DYN,sens_cf21b,chẩn đoán ω̇_x [rpm_sg15+sg_matched],0.14915684065240217,R² val gain 1 / gain fit; std dự đoán/đo,-7.872 / 0.156; 3.14
+pyb,DYN,sens_cf21b,chẩn đoán ω̇_y [rpm_sg15+sg_matched],0.07249295884608498,R² val gain 1 / gain fit; std dự đoán/đo,-16.671 / 0.088; 4.39
+pyb,DYN,sens_cf21b,"yaw: kM-term + Σ s·Ω̇, trễ chung",0.2813245628644346,R² val; hệ số rotor; trễ,0.607; 1.12e-03; -10 ms
+pyb,DYN,sens_cf21b,yaw: Σ s·Ω̇ (quán tính rotor),0.0010804134198916886,R² ω̇_z val trước → sau,-0.884 → -0.065

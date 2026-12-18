@@ -1,0 +1,7 @@
+mechanism,measured,data,confidence,sim_comparison
+M1 lực đẩy + điện áp,"ε = 1.67; u_hover = 2.95 V; T/W(3,7 V) ≈ 1.45; PWM đã bù pin (c = -1.00)",mọi chuyến bay được,cao (hai nguồn IMU/Vicon khớp),cần ánh xạ điện áp → RPM (IDSIA)
+M2 động học actuator,"trễ tổng ≈ 40 ms (d = 30 ms, τ ≈ 10 ms)",multisine,"trung bình (100 Hz, d và τ tách kém)",so với hằng số thời gian motor của từng sim
+M3 yaw k_M,ρ = 0.034; R² yaw = 0.23,multisine,thấp,cf2x.urdf ρ ≈ 0.58
+M4 drag,"c_x ≈ 0.39, c_y ≈ 0.40 1/s, tuyến tính","mọi họ có v ≥ 0,3 m/s",cao (hai nguồn khớp),"PyBullet 0,077; MuJoCo 0,056 (EDA)"
+M5 trễ lệnh,actuator ≈ 40 ms; EKF ≈ 34 ms; vòng góc ≈ 121 ms,mọi chuyến,trung bình,sim không có trễ truyền mặc định
+M6 ground effect,"dấu hiệu +9% ở h/R < 2 (8500 mẫu, chỉ lúc cất/hạ)",—,thấp (lẫn tiếp xúc đất),chỉ quét trong sim

@@ -1,0 +1,510 @@
+{
+  "type": "exploratory audit, not a confirmatory experiment",
+  "note": "First-order filter at 500 Hz; not a full reconstruction of Crazyflow nonlinear motor dynamics.",
+  "rows": [
+    {
+      "src": "pyb",
+      "action": "rpm",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.0,
+      "tau_down": 0.0,
+      "n": 3,
+      "success": 1.0,
+      "crash": 0.0,
+      "rmse_median": 0.011392109211309122,
+      "smooth": 0.3496815626575953,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.011392109211309122,
+          "final_err": 0.009230859925355293,
+          "smooth": 0.3517532624735121
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.011391974786624565,
+          "final_err": 0.009362832559660752,
+          "smooth": 0.3469577330800138
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.011396990180593893,
+          "final_err": 0.009223641400197288,
+          "smooth": 0.35033369241926
+        }
+      ]
+    },
+    {
+      "src": "pyb",
+      "action": "rpm",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.05,
+      "tau_down": 0.03676470588235294,
+      "n": 3,
+      "success": 0.0,
+      "crash": 1.0,
+      "rmse_median": NaN,
+      "smooth": 0.30473981350098517,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": true,
+          "steps": 93,
+          "success": false,
+          "rmse": NaN,
+          "final_err": 0.3735945424952456,
+          "smooth": 0.32156180673072854
+        },
+        {
+          "seed": 10001,
+          "crash": true,
+          "steps": 130,
+          "success": false,
+          "rmse": NaN,
+          "final_err": 0.335382899498313,
+          "smooth": 0.28404862441269785
+        },
+        {
+          "seed": 10002,
+          "crash": true,
+          "steps": 144,
+          "success": false,
+          "rmse": NaN,
+          "final_err": 0.5404934468919216,
+          "smooth": 0.3086090093595291
+        }
+      ]
+    },
+    {
+      "src": "pyb",
+      "action": "rpm",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.136,
+      "tau_down": 0.1,
+      "n": 3,
+      "success": 0.0,
+      "crash": 1.0,
+      "rmse_median": NaN,
+      "smooth": 0.23563555844441528,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": true,
+          "steps": 72,
+          "success": false,
+          "rmse": NaN,
+          "final_err": 0.4134179061515937,
+          "smooth": 0.24982226309611102
+        },
+        {
+          "seed": 10001,
+          "crash": true,
+          "steps": 93,
+          "success": false,
+          "rmse": NaN,
+          "final_err": 0.5079718569347058,
+          "smooth": 0.19780652149486994
+        },
+        {
+          "seed": 10002,
+          "crash": true,
+          "steps": 66,
+          "success": false,
+          "rmse": NaN,
+          "final_err": 0.16882753277639384,
+          "smooth": 0.2592778907422648
+        }
+      ]
+    },
+    {
+      "src": "pyb",
+      "action": "ctbr",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.0,
+      "tau_down": 0.0,
+      "n": 3,
+      "success": 1.0,
+      "crash": 0.0,
+      "rmse_median": 0.009223709791518122,
+      "smooth": 0.5784509433346958,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.009223709791518122,
+          "final_err": 0.00909613406028421,
+          "smooth": 0.5743416140158494
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.00831173844438899,
+          "final_err": 0.006949840495111156,
+          "smooth": 0.5946724693736354
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.009304347615801789,
+          "final_err": 0.009875708305429005,
+          "smooth": 0.5663387466146026
+        }
+      ]
+    },
+    {
+      "src": "pyb",
+      "action": "ctbr",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.05,
+      "tau_down": 0.03676470588235294,
+      "n": 3,
+      "success": 0.0,
+      "crash": 0.0,
+      "rmse_median": 0.16675930778435472,
+      "smooth": 0.29851477022018913,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": false,
+          "rmse": 0.17032903305986624,
+          "final_err": 0.14325113021371086,
+          "smooth": 0.302392811521896
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": false,
+          "rmse": 0.15940367796250252,
+          "final_err": 0.18873785890251002,
+          "smooth": 0.2968075641302642
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": false,
+          "rmse": 0.16675930778435472,
+          "final_err": 0.17514570018011363,
+          "smooth": 0.2963439350084071
+        }
+      ]
+    },
+    {
+      "src": "pyb",
+      "action": "ctbr",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.136,
+      "tau_down": 0.1,
+      "n": 3,
+      "success": 0.0,
+      "crash": 1.0,
+      "rmse_median": NaN,
+      "smooth": 0.1592150404019381,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": true,
+          "steps": 120,
+          "success": false,
+          "rmse": NaN,
+          "final_err": 1.5477193708170682,
+          "smooth": 0.15467955453265572
+        },
+        {
+          "seed": 10001,
+          "crash": true,
+          "steps": 122,
+          "success": false,
+          "rmse": NaN,
+          "final_err": 0.8045092783793159,
+          "smooth": 0.15833244532235408
+        },
+        {
+          "seed": 10002,
+          "crash": true,
+          "steps": 276,
+          "success": false,
+          "rmse": NaN,
+          "final_err": 1.4111954614155726,
+          "smooth": 0.1646331213508044
+        }
+      ]
+    },
+    {
+      "src": "cf",
+      "action": "rpm",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.0,
+      "tau_down": 0.0,
+      "n": 3,
+      "success": 1.0,
+      "crash": 0.0,
+      "rmse_median": 0.05171754769512565,
+      "smooth": 0.6861911316252662,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.05173651312523527,
+          "final_err": 0.05180170222675049,
+          "smooth": 0.7072193708764415
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.05171059093146474,
+          "final_err": 0.05167027725191409,
+          "smooth": 0.6686934903296511
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.05171754769512565,
+          "final_err": 0.05190601946894498,
+          "smooth": 0.6826605336697062
+        }
+      ]
+    },
+    {
+      "src": "cf",
+      "action": "rpm",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.05,
+      "tau_down": 0.03676470588235294,
+      "n": 3,
+      "success": 1.0,
+      "crash": 0.0,
+      "rmse_median": 0.03689981602551902,
+      "smooth": 0.7842974582179435,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.03689981602551902,
+          "final_err": 0.037542881182382484,
+          "smooth": 0.7921663319457992
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.0388533609365586,
+          "final_err": 0.03958436159791691,
+          "smooth": 0.779658341790791
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.0352945193450944,
+          "final_err": 0.03455451760354314,
+          "smooth": 0.7810677009172403
+        }
+      ]
+    },
+    {
+      "src": "cf",
+      "action": "rpm",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.136,
+      "tau_down": 0.1,
+      "n": 3,
+      "success": 1.0,
+      "crash": 0.0,
+      "rmse_median": 0.07038956735257272,
+      "smooth": 0.46476228974753503,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.07038956735257272,
+          "final_err": 0.06266161736864256,
+          "smooth": 0.47236998708738936
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.0625993531942107,
+          "final_err": 0.06158442710750394,
+          "smooth": 0.46111049419580963
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.07201041424219858,
+          "final_err": 0.0759383458528525,
+          "smooth": 0.46080638795940615
+        }
+      ]
+    },
+    {
+      "src": "cf",
+      "action": "ctbr",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.0,
+      "tau_down": 0.0,
+      "n": 3,
+      "success": 1.0,
+      "crash": 0.0,
+      "rmse_median": 0.033804749577783094,
+      "smooth": 0.42536455507828924,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.033804749577783094,
+          "final_err": 0.0343020625877339,
+          "smooth": 0.42749778322741555
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.0337483688327838,
+          "final_err": 0.03367276518983475,
+          "smooth": 0.42599805954553366
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.03386503760551466,
+          "final_err": 0.034174059348863556,
+          "smooth": 0.42259782246191857
+        }
+      ]
+    },
+    {
+      "src": "cf",
+      "action": "ctbr",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.05,
+      "tau_down": 0.03676470588235294,
+      "n": 3,
+      "success": 1.0,
+      "crash": 0.0,
+      "rmse_median": 0.04990292183138332,
+      "smooth": 0.6155076556629874,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.04990292183138332,
+          "final_err": 0.04979519740889693,
+          "smooth": 0.6210940324702181
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.04993380732319556,
+          "final_err": 0.049874358911940316,
+          "smooth": 0.605509862733013
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.04986521051572222,
+          "final_err": 0.04934457256721728,
+          "smooth": 0.6199190717857311
+        }
+      ]
+    },
+    {
+      "src": "cf",
+      "action": "ctbr",
+      "target": "mj/phys",
+      "calib": "target",
+      "tau_up": 0.136,
+      "tau_down": 0.1,
+      "n": 3,
+      "success": 1.0,
+      "crash": 0.0,
+      "rmse_median": 0.060187607264884355,
+      "smooth": 0.36778714212777697,
+      "episodes": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.06177827418993332,
+          "final_err": 0.05931978789396658,
+          "smooth": 0.35326460123295605
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.060187607264884355,
+          "final_err": 0.05917795610616249,
+          "smooth": 0.3703479712332202
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.0592446819111865,
+          "final_err": 0.06132812125291264,
+          "smooth": 0.3797488539171547
+        }
+      ]
+    }
+  ]
+}

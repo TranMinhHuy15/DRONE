@@ -1,0 +1,91 @@
+[
+  {
+    "name": "crazyflow",
+    "head": "aa54a0e8efc6fc8916cebbd737f3949d72b550fc",
+    "remote": "https://github.com/learnsyslab/crazyflow.git",
+    "status": [],
+    "lfs": [],
+    "submodules": []
+  },
+  {
+    "name": "crazyflow_experiments",
+    "head": "203ad4e31b9380fec985f17008bb7a68ad5cf768",
+    "remote": "https://github.com/learnsyslab/crazyflow_experiments.git",
+    "status": [],
+    "lfs": [],
+    "submodules": [
+      "-61993718d2589f09d706309155fc68f8e969f7c2 submodules/aerial_gym_simulator",
+      "-bedb189063ec9d112db2cf3721141a3f78b81299 submodules/crazyflie-firmware",
+      "-4034ed7e23d38c2eb0084120e0a0fdae85452001 submodules/diffaero",
+      "-4cdf25b6980bdd682b5bdf1a9bb66a9ba9150b01 submodules/drone-estimators",
+      "-d4218aedac18cbe9364a0a0df10ab992c4b65e4f submodules/flightmare",
+      "-24fccff4da746badb6eaa9f5055cd5d9b6613160 submodules/gym-pybullet-drones"
+    ]
+  },
+  {
+    "name": "gym-pybullet-drones",
+    "head": "781e4340fd1a83d643ae8f874b9ec0172d0a99d3",
+    "remote": "https://github.com/utiasDSL/gym-pybullet-drones.git",
+    "status": [],
+    "lfs": [],
+    "submodules": []
+  },
+  {
+    "name": "gym-pybullet-drones-paper2021",
+    "head": "fed404667e8e2a5915afce646a0352d1e31288b8",
+    "remote": "https://github.com/utiasDSL/gym-pybullet-drones.git",
+    "status": [],
+    "lfs": [],
+    "submodules": []
+  },
+  {
+    "name": "MuJoCo-drones-gym",
+    "head": "664e736a391a08cec1819961d70ab380934088f8",
+    "remote": "https://github.com/tau-intelligence/MuJoCo-drones-gym.git",
+    "status": [],
+    "lfs": [],
+    "submodules": []
+  },
+  {
+    "name": "nanobench-iros2026",
+    "head": "934a1ab92c458cad99c9278a5cb63bf68af6e56c",
+    "remote": "https://github.com/syediu/nanobench-iros2026.git",
+    "status": [],
+    "lfs": [],
+    "submodules": [
+      "MISSING .gitmodules: benchmarks/task1_sysid; code recovered manually as IDSIA worktree at 1038275426ba41135ac35afb1d8597c757b032b0. NanoBench wrapper is absent; LFS data for this historical worktree was not fetched."
+    ]
+  },
+  {
+    "name": "nanodrone-sysid-benchmark",
+    "head": "2d921b57d166fe2debe08a5d39bd07297c5abc39",
+    "remote": "https://github.com/idsia-robotics/nanodrone-sysid-benchmark.git",
+    "status": [],
+    "lfs": [
+      "41137fbe34 * data/test/melon_20251017_run1.csv",
+      "851771f39a * data/test/melon_20251017_run2.csv",
+      "f7bc4e3808 * data/test/melon_20251017_run3.csv",
+      "00e1973886 * data/train/chirp_20251017_run1.csv",
+      "6e5587da50 * data/train/chirp_20251017_run2.csv",
+      "f151f009f2 * data/train/chirp_20251017_run3.csv",
+      "f07baf341a * data/train/chirp_20251017_run4.csv",
+      "44b457f31a * data/train/random_20251017_run1.csv",
+      "64f382ee8c * data/train/random_20251017_run2.csv",
+      "716058325a * data/train/random_20251017_run3.csv",
+      "15445bf886 * data/train/random_20251017_run4.csv",
+      "9b458d207d * data/train/square_20251017_run1.csv",
+      "3b47b37129 * data/train/square_20251017_run2.csv",
+      "199f1de08d * data/train/square_20251017_run3.csv",
+      "76b6a2e240 * data/train/square_20251017_run4.csv",
+      "e10ab60a6c * out/export/benchmark-results.csv",
+      "52f356bab9 * out/predictions/baseline_model_multistep/melon_multistep.csv",
+      "6e79c51fb7 * out/predictions/hybrid_random_square_chirp_model_multistep/melon_multistep.csv",
+      "a7df4a4897 * out/predictions/lstm_random_square_chirp_model_multistep/melon_multistep.csv",
+      "044b3f91bc * out/predictions/mlp_random_square_chirp_model_multistep/melon_multistep.csv",
+      "873ef09d7a * out/predictions/physics_model_multistep/melon_multistep.csv"
+    ],
+    "submodules": [
+      " 4318c6b512b1083a46fb91cdae134bdb4dfffc11 nonlinear_benchmarks (heads/master)"
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+controller,rmse_raw_m,rmse_lag_comp_m
+"mellinger (dữ liệu, helix fast)",0.57,0.166
+"pid (dữ liệu, helix fast)",0.564,0.113
+PID (paper Task 2),0.29,
+Mellinger (paper Task 2),0.28,

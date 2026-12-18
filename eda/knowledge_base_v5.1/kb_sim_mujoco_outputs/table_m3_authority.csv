@@ -1,0 +1,8 @@
+config,sign_roll,sign_pitch,sign_yaw,rho,beta_x_mean,beta_z_mean,yaw_transient_ratio
+conv/MJC,True,True,False,0.5776,5.776e-05,3.337e-05,1.001
+phys/MJC,True,True,True,0.5773,5.78e-05,3.337e-05,1
+conv/DYN,True,True,False,0.5776,5.777e-05,3.337e-05,1
+phys/DYN,True,True,True,0.5773,5.779e-05,3.337e-05,1
+conv/MJC_DRAG,True,True,False,0.5776,5.776e-05,3.337e-05,1.001
+conv/MJC_GND,True,True,False,0.5776,5.776e-05,3.337e-05,1.001
+conv/MJC_GND_DRAG_DW,True,True,False,0.5776,5.776e-05,3.337e-05,1.001

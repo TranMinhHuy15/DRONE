@@ -1,0 +1,122 @@
+[
+ {
+  "test": "trace hợp lệ không có lỗi",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "test": "acc_b 4 chiều bị từ chối khi tạo trace",
+  "passed": true,
+  "detail": "trace sai schema: acc_b: shape (400, 4), cần 3 cột"
+ },
+ {
+  "test": "acc_b 4 chiều bị validate báo lỗi schema",
+  "passed": true,
+  "detail": "['schema (số cột theo SCHEMA, độ dài, mask bool)']"
+ },
+ {
+  "test": "mask kiểu int bị từ chối",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "gyro_b NaN trong mask imu bị phát hiện",
+  "passed": true,
+  "detail": "['gyro_b_hữu_hạn_trong_mask_imu']"
+ },
+ {
+  "test": "gyro_b NaN ngoài mask imu được phép",
+  "passed": true,
+  "detail": "[]"
+ },
+ {
+  "test": "cửa sổ 50 mẫu không vượt gap timestamp",
+  "passed": true,
+  "detail": "{'n': 252}"
+ },
+ {
+  "test": "cửa sổ 50 mẫu không chứa mẫu bị mask",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "cửa sổ sát gap vẫn được giữ (150..199, 200..249)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "resume bị chặn khi đổi engine",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "resume bị chặn khi đổi versions",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "resume bị chặn khi đổi n_envs",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "resume bị chặn khi đổi sim_source",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "cấu hình tương thích vẫn resume được",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "resume ghi metadata môi trường hiện tại (không trả fingerprint cũ)",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "fingerprint.json gốc không bị ghi đè",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "run P0 cũ (không fingerprint) không resume, thư mục giữ nguyên",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "G1 đủ 4 tầng parity → PASS",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "G1 thiếu tầng state2attitude → FAIL",
+  "passed": true,
+  "detail": "['mellinger_parity_state2attitude']"
+ },
+ {
+  "test": "G1 thiếu tầng attitude2force_torque → FAIL",
+  "passed": true,
+  "detail": "['mellinger_parity_attitude2force_torque']"
+ },
+ {
+  "test": "G1 thiếu tầng body_rate2force_torque → FAIL",
+  "passed": true,
+  "detail": "['mellinger_parity_body_rate2force_torque']"
+ },
+ {
+  "test": "G1 thiếu tầng force_torque2rotor_vel → FAIL",
+  "passed": true,
+  "detail": "['mellinger_parity_force_torque2rotor_vel']"
+ },
+ {
+  "test": "G1 không có sim nào chạy được → FAIL (kể cả chế độ dev)",
+  "passed": true,
+  "detail": "FAIL"
+ },
+ {
+  "test": "G1 parity lỗi chạy (chỉ dòng 'mellinger_parity') → FAIL",
+  "passed": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,63 @@
+# Hồ sơ xe B v0 — Crazyflie 2.1 Brushless theo IDSIA (arXiv 2512.14450v1 + repo main @2d921b5)
+# Trạng thái: BẢN NHÁP ĐỂ REVIEW. Chưa nạp vào plant nào.
+# Nhãn nguồn: measured = đo trực tiếp | fit = fit trên tập train | reported = paper ghi, không nói cách đo
+#             prior = mượn từ nguồn khác, chưa kiểm độc lập | derived = tính ra từ giá trị khác | open = chưa chốt
+# Quy ước: z lên, quaternion xyzw, ω hệ thân, motor chuẩn m1(+x,−y) m2(−x,−y) m3(−x,+y) m4(+x,+y)
+#          (= IDSIA Fig. 2; = mixing_matrix của Crazyflow).
+
+vehicle_id: cf21_brushless_idsia_v0
+dataset: idsia-nanodrone-sysid (main @2d921b5, raw dev @f17f6b3); split v5-2026-11-25 (fit 9 / val 3 / test 3)
+mass_kg: {value: 0.045, label: reported, source: "IDSIA §4.1 (gồm pin, Flow-deck v2, AI-deck)"}
+
+geometry:
+  L_xy_m: {value: 0.03535, label: reported, source: "IDSIA Fig. 2 (khoảng cách vuông góc tới trục); code arm_length=0.0353; Crazyflow cf21B L=0.035355 cùng định nghĩa (torque = mixing·f·L)"}
+  motor_radius_m: {value: 0.04999, label: derived, note: "L_xy·√2. PyBullet/MuJoCo URDF/XML dùng 'arm' = bán kính → đặt arm=0.05, KHÔNG đặt 0.03535"}
+
+thrust_law:
+  form: "f_i = kF·Ω_i², Ω tính bằng rad/s"
+  kF_rads: {value: 3.72e-8, unit: "N/(rad/s)^2", label: fit, source: "IDSIA §6.3 Eq.21, least-squares trên train"}
+  kF_rpm: {value: 4.0794e-10, unit: "N/RPM^2", label: derived}
+  cross_check: "Crazyflow cf21B_500 rpm2thrust lệch +1,6/+3,2/+4,2% ở 12k/16k/20k RPM — chỉ là đối chiếu lực đẩy, không xác nhận J/kM/rotor dynamics"
+  hover_rpm: {value: 16448, label: derived, note: "dữ liệu train: trung vị RPM 16.603"}
+
+rigid_body_and_yaw:
+  nominal:   # cặp đi cùng nhau: kM của paper được fit khi đã dùng J này (τ̂ = Jω̇ + ω×Jω)
+    J_diag: {value: [2.3951e-5, 2.3951e-5, 3.2347e-5], unit: "kg·m^2", label: prior, source: "IDSIA §4.1, ghi là lấy từ Crazyflow (bản cũ hơn @aa54a0e)"}
+    kM_rads: {value: 7.73e-11, unit: "N·m/(rad/s)^2", label: fit, source: "IDSIA §6.3 Eq.22; fit phụ thuộc Jz"}
+    note: "kM/Jz = 2.39e-6 — bằng đúng tỉ số của cặp trong code (Jz 3.2347e-6, Kc 7.74e-12); mâu thuẫn 10× là cùng một hệ số co, không đổi động lực yaw thuần nhưng đổi (Jx−Jz)/Jy trong số hạng ω×Jω"
+  sensitivity_alt:
+    J_diag: {value: [25e-6, 28e-6, 49e-6], label: prior, source: "Crazyflow first_principles/params.toml [cf21B_500] @aa54a0e"}
+    torque_law: {rpm2torque: [0.0, 1.65886356219615e-9, 2.4693477924534137e-12], unit: "N·m, đa thức theo RPM", label: prior, note: "≈3× mô-men của IDSIA ở 16k RPM; kM/Jz ≈ 4.6e-6 (≈2× nominal)"}
+  yaw_sign: {value: [-1, 1, -1, 1], label: measured, source: "IDSIA Eq.5; Crazyflow mixing; dữ liệu train cho hệ số ω̇z theo (Ω1²+Ω3²−Ω2²−Ω4²) ÂM. Code IDSIA models.py dùng dấu ngược (+,−,+,−) nhưng bị che vì ω̇≡0"}
+
+actuator:
+  rpm_observed_fit: {p50: 16596, p99: 21170, p999: 22613, max_main: 23761, max_raw_eRPM: 23867, label: measured, note: "9 chuyến fit (split v5); val max 24166/24450 chỉ báo"}
+  rpm_limit_for_replay: {value: 25000, thrust_per_motor_N: 0.255, t2w: 2.32, label: chosen, rule: "0 mẫu vượt ở fit/val/test (đã kiểm 25/11); ghi số mẫu clip vào log mỗi lần replay", note: "chỉ cho replay, không phải trần phần cứng"}
+  thrust_limit_rl: {value: null, label: open, note: "KHÔNG dùng 0,2 N của cf21B (0,35% mẫu train vượt). Chốt sau, giống nhau ở 3 sim"}
+  command_semantics: {value: "m*_thrust ∈ [0.1526, 1.0] (sàn = 10000/65535), per-motor sau mixer", label: measured, source: "raw dev"}
+  command_saturation_fit_pct: 0.324
+  cmd_to_rpm_lag_samples_100Hz: {value: 1, label: fit, note: "ước lượng thô ≈10 ms, giới hạn bởi lưới 100 Hz; chi tiết để H"}
+  rotor_dynamics:
+    measured_rpm_path: none   # RPM đo đã là trạng thái rotor; không chồng thêm lag
+    command_path: {model: "knowledge-base/v5 kb_data_idsia_outputs/kb_summary.json → kb.m2.model (cmd_to_rpm_v5)", form: "lọc bậc 1 rời rạc α = dt/(τ+dt), dt 0,01 s, τ 0,03 s, trễ 1 mẫu (hàng đợi, không vòng); ω_i = gain_i·y + offset_i (rad/s)", per_motor_gain_offset_rad_s: [[1903.87, 541.94], [1891.26, 574.98], [1902.36, 535.85], [1861.67, 542.52]], r2_val: 0.7128, validity: "lệnh 0,16–0,99", label: fit, fit_on: "9 chuyến fit + raw square_run5", note: "đối xứng lên/xuống; bất đối xứng chưa nhận dạng"}
+  rotor_inertia: {matched: 0.0, mechanism_probe: "38.93e-9 kg·m^2 (cf21B, prior)", idsia_regression_Jr_over_Jz: "1.11e-3 — ước lượng hiệu dụng, chưa xác nhận là J_r vật lý"}
+
+aero:
+  drag: {matched: off, mechanism_probe: "tuyến tính, fit trên train (KB v4 ~0.36 N/(m/s)/kg), label: fit"}
+  ground_effect: {matched: off, note: "Crazyflow không có; quỹ đạo IDSIA ở ~1 m"}
+  downwash: off
+
+battery:
+  vbat_range_fit_V: [3.26, 3.95]
+  vbat_range_val_V: [3.28, 4.07]
+  vbat_range_test_V: [3.39, 3.99]
+  use: "chỉ ghi lại; chưa đưa vào plant v0"
+
+sims_required_changes:
+  pybullet: "URDF/BaseAviary: m, J, arm=0.05, kf(RPM²), km(RPM²) dấu theo yaw_sign, THRUST2WEIGHT sao cho MAX_RPM ≥ rpm_limit_for_replay (≥2,31 với 25k RPM)"
+  mujoco: "DRONE_PARAMS/XML tương tự; giữ yaw_mirror_fix; MAX_RPM như trên vì step_rotor clip theo MAX_RPM"
+  crazyflow: "profile mới (không dùng cf2x_L250): mass, J, L, rpm2thrust=[0,0,kF_rpm], rpm2torque, thrust_max ≥ kF·25000²; prop_inertia=0 và drag=0 ở matched; bỏ assert drone=='cf2x_L250' ở adapters/cf.py:42"
+  all: "DroneParams/calibration/controller metadata đọc từ hồ sơ này, không hardcode"
+
+replay_notes:
+  velocity_mask: "giữ mask 'velocity' (4 chuyến square có vel lệch đạo hàm vị trí; trễ vel IDSIA trung vị 10 ms, max 20 ms) và báo ảnh hưởng khi replay"

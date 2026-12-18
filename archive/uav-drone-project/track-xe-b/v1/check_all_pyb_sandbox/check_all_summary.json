@@ -1,0 +1,126 @@
+{
+ "meta": {
+  "label": "sandbox pyb + dữ liệu",
+  "sims": [
+   "pyb"
+  ],
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "time": "2026-11-26T09:58:40",
+  "code_files": 49
+ },
+ "rows": [
+  {
+   "name": "D1_idsia_loader",
+   "cmd": "tests.test_idsia_loader --idsia /mnt/user-data/uploads/uav-drone-project/drone-paper-audit-2026-11-22/upstream/nanodrone-sysid-benchmark --raw /mnt/user-data/uploads/raw-idsia-dev --out results/check_all_pyb_sandbox/D1.json",
+   "exit": 0,
+   "ok": true,
+   "seconds": 6.8,
+   "last_line": "19/19 PASS",
+   "group": "D"
+  },
+  {
+   "name": "D2_g2",
+   "cmd": "tests.g2 --nanobench /mnt/user-data/uploads/uav-drone-project/drone-paper-audit-2026-11-22/upstream/nanobench-iros2026 --idsia /mnt/user-data/uploads/uav-drone-project/drone-paper-audit-2026-11-22/upstream/nanodrone-sysid-benchmark --idsia-raw /mnt/user-data/uploads/raw-idsia-dev --out results/check_all_pyb_sandbox/D2_g2.json --traces results/check_all_pyb_sandbox/D2_traces",
+   "exit": 0,
+   "ok": true,
+   "seconds": 25.6,
+   "last_line": "{\"gate_G2\": \"PASS\", \"mandatory_passed\": 11, \"mandatory_total\": 11, \"traces\": 102, \"raw_merged\": true}",
+   "group": "D"
+  },
+  {
+   "name": "D3_actuator",
+   "cmd": "tests.test_actuator --raw /mnt/user-data/uploads/raw-idsia-dev --kb-summary /home/claude/kbv5/kb_data_idsia_outputs/kb_summary.json --out results/check_all_pyb_sandbox/D3.json",
+   "exit": 0,
+   "ok": true,
+   "seconds": 1.0,
+   "last_line": "A3_clip PASS {'ok': True, 'gate_on': 'fit + val + raw_only_fit (đo VÀ dự đoán từ lệnh)', 'meas_over_dev': 0, 'pred_over_dev': 0, 'meas_over_test_report_only': 0, 'pred_over_test_report_only': 0, 'rpm_",
+   "group": "D"
+  },
+  {
+   "name": "R1_step1",
+   "cmd": "tests.test_step1 results/check_all_pyb_sandbox/R1.json",
+   "exit": 0,
+   "ok": true,
+   "seconds": 0.1,
+   "last_line": "18/18 PASS",
+   "group": "R"
+  },
+  {
+   "name": "R2_feedback",
+   "cmd": "tests.test_feedback results/check_all_pyb_sandbox/R2.json",
+   "exit": 0,
+   "ok": true,
+   "seconds": 0.6,
+   "last_line": "24/24 PASS",
+   "group": "R"
+  },
+  {
+   "name": "R3_trace_pyb",
+   "cmd": "tests.test_trace --sim pyb",
+   "exit": 0,
+   "ok": true,
+   "seconds": 0.9,
+   "last_line": "PASS trace từ pyb qua validate []",
+   "group": "R"
+  },
+  {
+   "name": "G1_adapter",
+   "cmd": "tests.g1 --sims pyb --partial-ok --out results/check_all_pyb_sandbox/G1.json",
+   "exit": 0,
+   "ok": true,
+   "seconds": 2.8,
+   "last_line": "{\"rows\": 36, \"passed\": 34, \"as_expected\": 36, \"not_as_expected\": 0, \"missing_mandatory\": [], \"sims\": {\"pyb\": true, \"mj\": false, \"cf\": false}, \"require_all\": false, \"gate_G1\": \"PASS-PARTIAL\"}",
+   "group": "G1"
+  },
+  {
+   "name": "I0a_plant_K1_K7_drag_both",
+   "cmd": "tests.test_i0_vehicle --sims pyb --drag both --out results/check_all_pyb_sandbox/I0a.json",
+   "exit": 0,
+   "ok": true,
+   "seconds": 1.1,
+   "last_line": "GATE: PASS  8/8 đạt, skip 0",
+   "group": "I0"
+  },
+  {
+   "name": "I0b_mutation",
+   "cmd": "tests.test_i0_mutation --sims pyb --out results/check_all_pyb_sandbox/I0b.json",
+   "exit": 0,
+   "ok": true,
+   "seconds": 0.4,
+   "last_line": "GATE mutation: PASS  10/10, skip 0",
+   "group": "I0"
+  },
+  {
+   "name": "RP1_replay_unit",
+   "cmd": "tests.test_replay_fingerprint /mnt/attach/outputs/e1_v5/traces_idsia",
+   "exit": 0,
+   "ok": true,
+   "seconds": 3.3,
+   "last_line": "R3_split_scope PASS {'counts_without_test': {'fit': 9, 'val': 3}, 'blocked_without_test': [], 'blocked_with_test': [{'flight': 'melon_20251017_run1', 'split': 'test'}]}",
+   "group": "RP"
+  },
+  {
+   "name": "T1_track_env",
+   "cmd": "tests.test_track_env --sims pyb --out results/check_all_pyb_sandbox/T1.json",
+   "exit": 0,
+   "ok": true,
+   "seconds": 6.7,
+   "last_line": "GATE track_env: PASS  8/8, skip 0",
+   "group": "T"
+  },
+  {
+   "name": "T2_track_baseline",
+   "cmd": "experiments.track_baseline --sims pyb --drag both --out results/check_all_pyb_sandbox/T2_baseline",
+   "exit": 0,
+   "ok": true,
+   "seconds": 86.6,
+   "last_line": "GATE baseline: ĐẠT 16/16, skip 0, lỗi 0, rơi ở chế độ bắt buộc: 0",
+   "group": "T"
+  }
+ ],
+ "n_ran": 12,
+ "n_pass": 12,
+ "n_not_run": 0,
+ "all_ran_ok": true
+}

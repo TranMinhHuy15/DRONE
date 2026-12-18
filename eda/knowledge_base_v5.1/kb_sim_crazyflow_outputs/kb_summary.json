@@ -1,0 +1,190 @@
+{
+ "notebook": "kb_sim_crazyflow",
+ "kb_version": "v4-2026-11-23",
+ "created_utc": "2026-11-23T06:26:52+00:00",
+ "python": "3.13.18",
+ "fit_policy": null,
+ "figures": [
+  "m1_thrust.png",
+  "m2_step_response.png",
+  "m3_yaw.png",
+  "m4_drag.png",
+  "m6_ground_effect.png"
+ ],
+ "tables": [
+  "source_params_all_drones",
+  "m1_thrust",
+  "m2_step_response",
+  "m3_authority",
+  "m4_drag",
+  "mechanism_card"
+ ],
+ "checks": {},
+ "asserts": {},
+ "asserts_failed": [],
+ "kb": {
+  "m1": [
+   {
+    "index": "conv/first_principles",
+    "g_sim": "9.783017635345459",
+    "hover_rpm": "19217.213862776993",
+    "rpm_max": "23215.77736490232",
+    "TW": "1.491757890990655",
+    "p_exp": "2.1671807135614025",
+    "eps_hover": "2.1288360679898295",
+    "kF_rad_eff": "1.9808362082788667e-08",
+    "rotor_state": "True"
+   }
+  ],
+  "m2": {
+   "conv/first_principles": {
+    "M2b_delay_up_ms": 0.0,
+    "M2b_tau_up_ms": 154.0,
+    "M2b_delay_down_ms": 0.0,
+    "M2b_tau_down_ms": 124.0,
+    "M2a_delay_up_ms": 0.0,
+    "M2a_tau_up_ms": 136.0,
+    "M2a_delay_down_ms": 0.0,
+    "M2a_tau_down_ms": 114.0
+   }
+  },
+  "m3": [
+   {
+    "config": "conv/first_principles",
+    "sign_roll": "True",
+    "sign_pitch": "True",
+    "sign_yaw": "True",
+    "rho": "0.11174274361206502",
+    "beta_x_mean": "4.0941745429286636e-05",
+    "beta_z_mean": "4.574942962535211e-06",
+    "yaw_transient_ratio": "0.7139606723298264"
+   }
+  ],
+  "m4": {
+   "conv/first_principles": {
+    "c_x": 0.45456,
+    "c_y": 0.45456,
+    "c_z": 0.42263,
+    "ang_damp_x": -0.0
+   }
+  },
+  "m6": {
+   "conv/first_principles": {
+    "0.03": 1.0,
+    "0.04": 1.0,
+    "0.06": 1.0,
+    "0.08": 1.0,
+    "0.12": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0,
+    "1.0": 1.0
+   }
+  },
+  "card": [
+   {
+    "index": "conv/first_principles",
+    "M1 p / ε_hover": "2.17 / 2.13",
+    "M1 T/W": "1.49",
+    "g": "9.783",
+    "M2a lệnh→RPM d+τ lên (ms)": "0+136",
+    "M2b lệnh→f_z d+τ lên (ms)": "0+154",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.112",
+    "M3b quá độ yaw": "0.71",
+    "M4 c_x (1/s)": "0.455",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   }
+  ],
+  "source": {
+   "mass": 0.0328,
+   "Jx": 1.68e-05,
+   "Jz": 2.98e-05,
+   "L": 0.03253,
+   "hover_rpm": 19217.213862776993,
+   "kF_eff_rad": 1.986299700903257e-08,
+   "eps_rpm_at_hover": 2.128578125491799,
+   "kappa_m": 0.007036262759505995,
+   "rho": 0.12194135135940672,
+   "tau_up_ms": 135.9504020990923,
+   "tau_down_ms": 106.44119481372944,
+   "drag_c_xy": 0.4559082388055206,
+   "drag_c_z": 0.4237832317172361,
+   "Jr_over_Jz": 0.0011583892617449665,
+   "TW": 1.4917580368464232,
+   "all_drones": [
+    {
+     "drone": "cf2x_L250",
+     "mass": 0.0328,
+     "Jx": 1.7e-05,
+     "Jz": 3e-05,
+     "L": 0.03253,
+     "hover_rpm": 19217.213863,
+     "kF_eff_rad": 0.0,
+     "eps_rpm_at_hover": 2.128578,
+     "kappa_m": 0.007036,
+     "rho": 0.121941,
+     "tau_up_ms": 135.950402,
+     "tau_down_ms": 106.441195,
+     "drag_c_xy": 0.455908,
+     "drag_c_z": 0.423783,
+     "Jr_over_Jz": 0.001158,
+     "TW": 1.491758
+    },
+    {
+     "drone": "cf2x_P250",
+     "mass": 0.0318,
+     "Jx": 1.7e-05,
+     "Jz": 3e-05,
+     "L": 0.03253,
+     "hover_rpm": 23191.766557,
+     "kF_eff_rad": 0.0,
+     "eps_rpm_at_hover": 2.107649,
+     "kappa_m": 0.007015,
+     "rho": 0.121578,
+     "tau_up_ms": 111.709284,
+     "tau_down_ms": 102.896263,
+     "drag_c_xy": 0.424995,
+     "drag_c_z": 0.527501,
+     "Jr_over_Jz": 0.000905,
+     "TW": 1.538669
+    },
+    {
+     "drone": "cf2x_T350",
+     "mass": 0.0379,
+     "Jx": 1.6e-05,
+     "Jz": 3e-05,
+     "L": 0.03253,
+     "hover_rpm": 19040.961297,
+     "kF_eff_rad": 0.0,
+     "eps_rpm_at_hover": 2.146822,
+     "kappa_m": 0.005314,
+     "rho": 0.08549,
+     "tau_up_ms": 87.913995,
+     "tau_down_ms": 69.344551,
+     "drag_c_xy": 0.401141,
+     "drag_c_z": 0.581683,
+     "Jr_over_Jz": 0.001298,
+     "TW": 1.93653
+    },
+    {
+     "drone": "cf21B_500",
+     "mass": 0.0434,
+     "Jx": 2.5e-05,
+     "Jz": 4.9e-05,
+     "L": 0.035355,
+     "hover_rpm": 15899.876687,
+     "kF_eff_rad": 0.0,
+     "eps_rpm_at_hover": 2.046807,
+     "kappa_m": 0.006113,
+     "rho": 0.088214,
+     "tau_up_ms": 57.065852,
+     "tau_down_ms": 62.136474,
+     "drag_c_xy": 0.498701,
+     "drag_c_z": 0.570769,
+     "Jr_over_Jz": 0.000794,
+     "TW": 1.879019
+    }
+   ]
+  }
+ }
+}

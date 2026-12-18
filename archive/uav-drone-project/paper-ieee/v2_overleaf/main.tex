@@ -1,0 +1,74 @@
+%% main.tex -- IEEEtran journal. Overleaf: Menu > Compiler = pdfLaTeX, Main document = main.tex
+\documentclass[journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+\graphicspath{{figures/}}
+\newcommand{\NH}{N_H}
+\newcommand{\Region}{\mathcal{R}}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\begin{document}
+
+\title{Action History Widens the Flyable Actuator Envelope of Motor-Level Reinforcement-Learning Policies for a Nano-Quadrotor}
+
+\author{Minh~Huy~Tran, Duy~Loi~Duong, Thanh~Dat~Tran, and~Duy~Luu~Hoang\\[1.2ex]
+{\normalsize FPT University, Ho Chi Minh City, Vietnam}\\[0.4ex]
+{\small\texttt{minhhuyhc1502@gmail.com}\quad\texttt{tanbaobadao123@gmail.com}}\\
+{\small\texttt{takedo03377@gmail.com}\quad\texttt{luuhoang300506@gmail.com}}}
+
+\markboth{Journal Name,~Vol.~XX, No.~X, Month~2026}%
+{Tran \MakeLowercase{\textit{et al.}}: Action History Widens the Flyable Actuator Envelope}
+
+\maketitle
+
+\input{sections/00_abstract}
+
+\section{Introduction}\label{sec:intro}
+\input{sections/01_introduction}
+
+\section{Related Work}\label{sec:related}
+\input{sections/02_related}
+
+\section{Actuator Identification and Problem Statement}\label{sec:problem}
+\input{sections/03_problem}
+
+\section{Method}\label{sec:method}
+\input{sections/04_method}
+
+\section{Experimental Protocol}\label{sec:protocol}
+\input{sections/05_protocol}
+
+\section{Results}\label{sec:results}
+\input{sections/06_results}
+
+\section{Discussion}\label{sec:discussion}
+\input{sections/07_discussion}
+
+\section{Conclusion}\label{sec:conclusion}
+\input{sections/08_conclusion}
+
+\section*{Data and Code Availability}
+Code, configuration files, frozen actor lists with SHA-256 hashes, per-episode evaluation logs, and the scripts that generate
+every figure and table of this article are available at \url{https://github.com/ANONYMIZED/drone-xsim} (link anonymized for review).
+The raw flight logs used for actuator identification belong to the public benchmark of~\cite{busetto2026nanodrone} and are not redistributed.
+
+\section*{Acknowledgment}
+The authors thank \textit{[to be completed]}. Generative AI tools were used for code assistance and language editing;
+all experiments, numbers, and references were checked by the authors.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

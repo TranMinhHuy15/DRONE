@@ -1,0 +1,37 @@
+signal,type,0.05–0.5 Hz,0.5–2 Hz,2–5 Hz,5–15 Hz,15–50 Hz
+gyro x,circle,0.026,0.44,0.406,0.108,0.002
+gyro x,figure_eight,0.207,0.38,0.355,0.07,0.002
+gyro x,helix,0.062,0.531,0.244,0.07,0.004
+gyro x,hover_until_landing,0.021,0.285,0.285,0.355,0.055
+gyro x,linear_ramp,0.04,0.52,0.152,0.26,0.025
+gyro x,lissajous,0.085,0.382,0.449,0.08,0.003
+gyro x,multisine_sysid,0.007,0.425,0.541,0.026,0.0
+gyro x,oval,0.04,0.418,0.416,0.107,0.003
+gyro x,random_waypoints,0.134,0.618,0.201,0.044,0.003
+gyro x,staircase_climb,0.021,0.455,0.251,0.232,0.042
+gyro x,star,0.156,0.565,0.185,0.066,0.002
+gyro x,trefoil,0.034,0.504,0.334,0.101,0.002
+roll vi sai,circle,0.424,0.057,0.245,0.255,0.029
+roll vi sai,figure_eight,0.649,0.042,0.139,0.126,0.023
+roll vi sai,helix,0.649,0.044,0.107,0.127,0.03
+roll vi sai,hover_until_landing,0.229,0.095,0.14,0.271,0.264
+roll vi sai,linear_ramp,0.398,0.069,0.097,0.224,0.186
+roll vi sai,lissajous,0.6,0.068,0.171,0.137,0.024
+roll vi sai,multisine_sysid,0.018,0.09,0.778,0.111,0.003
+roll vi sai,oval,0.531,0.077,0.192,0.153,0.034
+roll vi sai,random_waypoints,0.563,0.086,0.146,0.154,0.052
+roll vi sai,staircase_climb,0.4,0.118,0.12,0.172,0.19
+roll vi sai,star,0.524,0.073,0.148,0.21,0.037
+roll vi sai,trefoil,0.289,0.058,0.238,0.352,0.051
+thrust ū,circle,0.484,0.383,0.043,0.015,0.003
+thrust ū,figure_eight,0.605,0.364,0.024,0.01,0.002
+thrust ū,helix,0.598,0.371,0.02,0.006,0.003
+thrust ū,hover_until_landing,0.409,0.519,0.055,0.013,0.006
+thrust ū,linear_ramp,0.589,0.392,0.009,0.003,0.002
+thrust ū,lissajous,0.467,0.514,0.012,0.006,0.001
+thrust ū,multisine_sysid,0.271,0.432,0.197,0.097,0.003
+thrust ū,oval,0.516,0.467,0.011,0.007,0.002
+thrust ū,random_waypoints,0.513,0.317,0.039,0.06,0.071
+thrust ū,staircase_climb,0.532,0.458,0.009,0.001,0.0
+thrust ū,star,0.279,0.629,0.046,0.014,0.001
+thrust ū,trefoil,0.722,0.204,0.028,0.015,0.005

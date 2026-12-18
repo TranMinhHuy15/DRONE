@@ -1,0 +1,116 @@
+[
+  {
+    "name": "01_nanobench_eda.ipynb",
+    "bytes": 3105842,
+    "modified": "2026-11-22T05:27:56.1840817Z",
+    "sha256": "BB47C3B0011373B9207401DB97D08320ED32D93BA498F3E58A854B5E14D4F1F6"
+  },
+  {
+    "name": "02_idsia_sysid_eda.ipynb",
+    "bytes": 1778449,
+    "modified": "2026-11-22T05:27:52.3883822Z",
+    "sha256": "F273CCA96825CE2AFD27C0C67C9ED5061EA8748E2309B1B745F8BF1030B7481C"
+  },
+  {
+    "name": "03_gym_pybullet_drones.ipynb",
+    "bytes": 792423,
+    "modified": "2026-11-22T05:27:59.8203182Z",
+    "sha256": "6D744CABC72DE0DBEC5E263D1AED166B0D44D58AE9B4E8D4B02DD715E067C8FA"
+  },
+  {
+    "name": "04_mujoco_drones_gym.ipynb",
+    "bytes": 42397,
+    "modified": "2026-11-22T05:28:03.3338977Z",
+    "sha256": "75E47829E94D07F3729BB4AFCB54D7FE3683BD6616F371184E26F18F79255C88"
+  },
+  {
+    "name": "04_mujoco_drones_gym (1).ipynb",
+    "bytes": 963634,
+    "modified": "2026-11-22T06:10:57.3580884Z",
+    "sha256": "AD7DCFB21DFE6FBE2A167FDF697C3B1C815DF783CE9156F70C8D9805F9389239"
+  },
+  {
+    "name": "05_crazyflow.ipynb",
+    "bytes": 46554,
+    "modified": "2026-11-22T06:03:49.4054216Z",
+    "sha256": "6A187BB5EBDC16FD152E361D04B76FA2FFFB8561CA718DEDBE08F49C35FA2A2A"
+  },
+  {
+    "name": "05_crazyflow (1).ipynb",
+    "bytes": 900407,
+    "modified": "2026-11-22T06:10:47.3714692Z",
+    "sha256": "72BC15CE1DA502D4725DBFB1030BFF58C4E409C858B7ABC2C0BDBFB4E06CD84F"
+  },
+  {
+    "name": "06_xsim (2).ipynb",
+    "bytes": 593846,
+    "modified": "2026-11-22T08:43:02.0588084Z",
+    "sha256": "90B1253DF64452DD73A8DB68018F0058F59B18298858FDBB82CFB0B73B76FAB9"
+  },
+  {
+    "name": "06_xsim_imple.ipynb",
+    "bytes": 609857,
+    "modified": "2026-11-22T09:01:44.4299385Z",
+    "sha256": "E08EE037BF351FD22510A68FDD15F881C5017B3013B90DD3FCF21592E6240991"
+  },
+  {
+    "name": "07_p0_visualization.ipynb",
+    "bytes": 2056179,
+    "modified": "2026-11-22T11:31:12.3729602Z",
+    "sha256": "F2DC41A42BB046AC3F5DC11EFDB3052361A46E3AFD08F96F720CCA83F163592D"
+  },
+  {
+    "name": "smoke_test_5_materials.ipynb",
+    "bytes": 14585,
+    "modified": "2026-11-22T00:43:08.5640474Z",
+    "sha256": "64343601BA95B3B9F6D3552B64821F1388674746FE0AA771BF8B9040E37DBFAE"
+  },
+  {
+    "name": "drone-rl-ai-research-project-blueprint.md",
+    "bytes": 91438,
+    "modified": "2026-11-22T03:10:10.6617392Z",
+    "sha256": "E5434353A6B3653E806EF53A992C7F794B20EE3EE3E9B744E93B5B323B818EB6"
+  },
+  {
+    "name": "drone-xsim.zip",
+    "bytes": 36563,
+    "modified": "2026-11-22T06:29:19.5769546Z",
+    "sha256": "8E0F2F85A38686EC3EBEECA7C94E6E991EE6D3C406B87BF72E7E9B52BCF6ECD8"
+  },
+  {
+    "name": "drone-xsim_nb06_2026-11-22.zip",
+    "bytes": 4281998,
+    "modified": "2026-11-22T09:00:44.1922899Z",
+    "sha256": "2DEFAB704A770CE126F6CDF9EE9EA2A5EB47F8373EE0BC01F40EB27BD9ED5A7E"
+  },
+  {
+    "name": "nb04_outputs.zip",
+    "bytes": 628090,
+    "modified": "2026-11-22T05:50:28.2044364Z",
+    "sha256": "F6BF61AD32FD75B5C5262B4B6CF93F82BAD3CC2933E8348ED489DFAB4F91F0BD"
+  },
+  {
+    "name": "nb05_outputs.zip",
+    "bytes": 591739,
+    "modified": "2026-11-22T05:58:49.9341326Z",
+    "sha256": "DCF89FEF5A6357FE81ADB322DDBD66920AF0B8A95866EFCA3910E678BD882A7F"
+  },
+  {
+    "name": "nb05_outputs (1).zip",
+    "bytes": 604447,
+    "modified": "2026-11-22T06:08:19.7376846Z",
+    "sha256": "D4581B56E6BD2B6717D8E7F82694085EB9EBDAC7CC69021E25ABB607782D63B5"
+  },
+  {
+    "name": "nb06_outputs.zip",
+    "bytes": 1356600,
+    "modified": "2026-11-22T07:14:14.1587400Z",
+    "sha256": "D763DB02C27236FC4EBE11827F0E3A2DD3391030CF0130F142CF9F54D3C159D1"
+  },
+  {
+    "name": "nb06_outputs (1).zip",
+    "bytes": 1458203,
+    "modified": "2026-11-22T08:33:43.6995843Z",
+    "sha256": "2731FE67F1BECD618DDDA034E8C7A32803965F71B3FC0FEBFB2BF8A0E0704FCC"
+  }
+]

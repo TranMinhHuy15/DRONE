@@ -1,0 +1,14 @@
+,check,value,ok,mandatory,note
+0,manifest_nanobench_tất_định,af708c1f092b,True,True,
+1,manifest_idsia_tất_định,97098d56f6e8,True,True,
+2,idsia_test_mẫu,19497,True,True,
+3,idsia_test_cửa_sổ_h50,3 × [6449],True,True,
+4,idsia_train_mẫu (paper 55 999),55599,True,False,lệch -400 mẫu so với paper
+5,idsia_main↔raw_căn_khớp,0.9994139692105125,True,True,
+6,nanobench_không_trùng_giữa_split,1,True,True,
+7,nanobench_số_chuyến (file / khác nhau / dùng cho động học),107 / 87 / 85,True,False,
+8,trace_qua_validate (lỗi nghiêm trọng; trừ chuyến không cất cánh),102/102,True,True,
+9,"cảnh báo dữ liệu (ghi vào manifest, không chặn cổng)",5 trace,True,False,"C4_battery_drain_rep2: t_đều (≥ 99% bước = dt trung vị; khoảng trống log là cảnh báo); square_20251017_run1: tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s; square_20251017_run2: tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s; square_20251017_run3: tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s; square_20251017_run4: tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s"
+10,"idsia: vel trễ so với đạo hàm vị trí (ms, trung vị / max)",10 / 20,True,False,đặc tính xử lý dữ liệu của IDSIA; ảnh hưởng mô hình dùng vel làm trạng thái
+11,"motor_order_nanobench (roll, pitch, yaw)","{'roll': [-1, -1, 1, 1], 'pitch': [-1, 1, 1, -1], 'yaw': [-1, 1, -1, 1]}",True,True,"A1b_multisine_sysid_rep1; R² roll 0.84, pitch 0.70, yaw 0.19"
+12,"motor_order_idsia (roll, pitch: ω²; yaw: ω² + ω̇ rotor)","{'roll': [-1, -1, 1, 1], 'pitch': [-1, 1, 1, -1], 'yaw': [-1, 1, -1, 1]}",True,True,"gộp 12 chuyến train, lệch 10 ms; R² roll 0.20, pitch 0.12, yaw 0.84"

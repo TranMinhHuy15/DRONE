@@ -1,0 +1,49 @@
+% Staged evaluation protocol. Compile: pdflatex fig_protocol.tex -> ../fig_protocol.pdf  (single column, 3.5 in)
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\definecolor{oiOrange}{HTML}{E69F00}
+\definecolor{oiSky}{HTML}{56B4E9}
+\definecolor{oiVerm}{HTML}{D55E00}
+\begin{document}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  node distance=3.2mm and 3mm,
+  box/.style={draw=black!60, rounded corners=1.5pt, fill=black!4, minimum height=7.5mm, text width=31mm, align=center, inner sep=2pt},
+  lock/.style={box, fill=oiOrange!22, draw=oiOrange!85!black, line width=0.8pt},
+  split/.style={draw=oiSky!80!black, fill=oiSky!18, rounded corners=1.5pt, minimum height=7.5mm, text width=15mm, align=center, inner sep=2pt},
+  arr/.style={-{Stealth[length=1.5mm]}, semithick, black!75},
+  stage/.style={draw=black!35, dashed, rounded corners=3pt, fill=black!1.5, inner sep=2mm},
+  lab/.style={font=\scriptsize\bfseries, anchor=south west, inner sep=1pt, fill=white}
+]
+% screening
+\node[box] (g1) {G1: history length\\ $N_H\in\{1,4,8,16\}$};
+\node[box, below=of g1] (g2) {G2: hover-filled control,\\ rotor speed, measured DR};
+\node[split, left=of g1] (val) {val\\ 20 ep./cell};
+\node[split, left=of g2] (sd) {seeds\\ 0, 1};
+\draw[arr] (val) -- (g1); \draw[arr] (sd) -- (g2); \draw[arr] (g1) -- (g2);
+
+% decision
+\node[lock, below=5mm of g2] (rules) {Rules, arms and tests\\ fixed before testing};
+\node[lock, below=of rules] (freeze) {Actors frozen\\ (SHA-256 list)};
+\draw[arr] (g2) -- node[right, align=left] {selects $N_H{=}8$,\\ G3 arms} (rules);
+\draw[arr] (rules) -- (freeze);
+
+% confirmation
+\node[box, below=5mm of freeze] (g3) {G3: H1, $N_H{=}8$ vs $N_H{=}1$\\ (+ DR arm, slow-plant oracle)};
+\node[box, below=of g3] (g3b) {G3b: H2, history vs\\ hover-filled control};
+\node[split, left=of g3] (t4) {test$_4$\\ 30 ep./cell};
+\node[split, left=of g3b] (t5) {test$_5$\\ 30 ep./cell};
+\node[split, right=of g3, text width=12mm] (s5) {seeds\\ 100--104};
+\draw[arr] (freeze) -- (g3); \draw[arr] (g3) -- node[right] {reuse actors} (g3b);
+\draw[arr] (t4) -- (g3); \draw[arr] (t5) -- (g3b); \draw[arr] (s5) -- (g3);
+
+\begin{scope}[on background layer]
+  \node[stage, fit=(val)(g1)(g2)(sd)] (sa) {};
+  \node[stage, fit=(t4)(g3)(g3b)(t5)(s5)] (sc) {};
+\end{scope}
+\node[lab] at (sa.north west) {Screening (validation only)};
+\node[lab] at (sc.north west) {Confirmation (each test split opened once)};
+\end{tikzpicture}
+\end{document}

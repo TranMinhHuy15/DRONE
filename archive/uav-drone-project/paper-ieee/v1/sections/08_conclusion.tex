@@ -1,0 +1,7 @@
+We measured how robust motor-level reinforcement-learning policies for a nano-quadrotor are to the speed of their actuators, using
+an actuator model identified from real flight data and a flyable-region metric on a 24-cell grid of delays and time constants. With
+rules fixed in advance and each test split opened once, an 8-step action history widened the flyable region from 9.4 to 14.4 cells,
+consistently across five training seeds, and a same-size history without information gave no gain, which attributes the effect to the
+content of the history. The wider envelope reaches the Crazyflow-native actuator with one step of delay but costs about 3.4\,cm of
+tracking error at the identified actuator, and actuator randomization covers more of the grid at a larger cost. Future work will test
+these policies on hardware and confirm how the required history length scales with actuator delay.

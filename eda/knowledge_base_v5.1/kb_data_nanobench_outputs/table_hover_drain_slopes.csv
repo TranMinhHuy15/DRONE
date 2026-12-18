@@ -1,0 +1,3 @@
+flight,PWM,PWM·Vbat,cmd_thrust
+C4_battery_drain_rep1,-36.35,-6.36,-36.75
+C4_battery_drain_rep2,-29.2,-0.39,-0.73

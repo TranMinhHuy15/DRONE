@@ -1,0 +1,92 @@
+[
+ {
+  "test": "F01 bám hoàn hảo 50 Hz → success",
+  "passed": true,
+  "detail": "{'crash': False, 'steps': 500, 'completed': True, 'coverage': 1.0, 'time_to_failure_s': None, 'success': True, 'rmse': 0.0, 'rmse_failure_aware': 0.0, 'final_err': 0.0, 'smooth': 0.0}"
+ },
+ {
+  "test": "F01 bám hoàn hảo 100 Hz → success",
+  "passed": true,
+  "detail": "{'crash': False, 'steps': 1000, 'completed': True, 'coverage': 1.0, 'time_to_failure_s': None, 'success': True, 'rmse': 0.0, 'rmse_failure_aware': 0.0, 'final_err': 0.0, 'smooth': 0.0}"
+ },
+ {
+  "test": "F01 bám hoàn hảo 200 Hz → success",
+  "passed": true,
+  "detail": "{'crash': False, 'steps': 2000, 'completed': True, 'coverage': 1.0, 'time_to_failure_s': None, 'success': True, 'rmse': 0.0, 'rmse_failure_aware': 0.0, 'final_err': 0.0, 'smooth': 0.0}"
+ },
+ {
+  "test": "F05 crash: RMSE hoàn tất = NaN (không còn RMSE=0 cho episode crash)",
+  "passed": true,
+  "detail": "nan"
+ },
+ {
+  "test": "F05 crash: coverage 0,6 và time-to-failure 6 s",
+  "passed": true,
+  "detail": "{'crash': True, 'steps': 600, 'completed': False, 'coverage': 0.6, 'time_to_failure_s': 6.0, 'success': False, 'rmse': nan, 'rmse_failure_aware': 1.7870682064350811, 'final_err': 0.0, 'smooth': 0.0}"
+ },
+ {
+  "test": "F05 metric chịu thất bại > 0 và đúng định nghĩa",
+  "passed": true,
+  "detail": "(1.7870682064350811, 1.7870682064350811)"
+ },
+ {
+  "test": "F05 tổng hợp: RMSE chỉ trên episode hoàn tất, có coverage và TTF",
+  "passed": true,
+  "detail": "{'n': 2, 'success': 0.5, 'crash': 0.5, 'n_completed': 1, 'coverage_mean': 0.8, 'rmse_median_completed': 0.050000000000000044, 'rmse_failure_aware_median': 0.9185341032175406, 'time_to_failure_median_s': 6.0, 'smooth': 0.0, 'rmse_median': 0.050000000000000044}"
+ },
+ {
+  "test": "F02 pyb→cf src-calib RPM: T/W tối đa ≈ 0,805 → không hover được",
+  "passed": true,
+  "detail": "{'action': 'rpm', 'rpm_lo': 11580.647322367748, 'rpm_hi': 17370.97098355162, 'target_hover_rpm': 19217.213862776993, 'tw_min': 0.33235844300887796, 'tw_max': 0.805919158235531, 'hover_feasible': False}"
+ },
+ {
+  "test": "F02 cùng plant: hover khả thi",
+  "passed": true,
+  "detail": "{'action': 'rpm', 'rpm_lo': 15373.771090221595, 'rpm_hi': 23060.65663533239, 'target_hover_rpm': 19217.213862776993, 'tw_min': 0.6194274999213125, 'tw_max': 1.470858750118032, 'hover_feasible': True}"
+ },
+ {
+  "test": "F06 Σ steps_i/SPS_i",
+  "passed": true,
+  "detail": "34.72"
+ },
+ {
+  "test": "F06 công thức cũ (SPS trung bình cộng) cho số thấp hơn",
+  "passed": true,
+  "detail": "(30.86, 34.72)"
+ },
+ {
+  "test": "F07 đủ 3 sim + đủ test → PASS",
+  "passed": true,
+  "detail": "PASS"
+ },
+ {
+  "test": "F07 thiếu sim → FAIL khi require_all",
+  "passed": true,
+  "detail": "FAIL"
+ },
+ {
+  "test": "F07 thiếu sim, chế độ dev → PASS-PARTIAL (không phải PASS)",
+  "passed": true,
+  "detail": "PASS-PARTIAL"
+ },
+ {
+  "test": "F07 thiếu test bắt buộc → FAIL",
+  "passed": true,
+  "detail": "['freefall_err_pct:mj/conv/MJC', 'freefall_err_pct:mj/phys/MJC']"
+ },
+ {
+  "test": "F08 đổi engine rồi resume → bị chặn",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "F08 diff chỉ ra trường khác",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "F08 checkpoint cũ không có fingerprint → không resume",
+  "passed": true,
+  "detail": ""
+ }
+]

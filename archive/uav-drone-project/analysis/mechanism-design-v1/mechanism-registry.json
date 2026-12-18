@@ -1,0 +1,195 @@
+{
+  "status": "DESIGN DRAFT; no new parameter fits, fingerprints or tracking policies have been produced",
+  "objective": "Explain cross-simulator policy transfer by interventions on physical mechanisms, test observable consistency on held-out real data, then test targeted randomization.",
+  "materials": {
+    "pybullet": "Simulator A; optional aero modes need explicit run configuration",
+    "mujoco": "Simulator B; engine comparison only after matching vehicle, actuator, aerodynamic and timing assumptions",
+    "crazyflow": "Simulator C and a mechanism-rich intervention reference; not physical ground truth and not every possible effect is implemented",
+    "idsia": "Separate brushless identification/prediction track; raw dev is auxiliary and signal availability is checked per file",
+    "nanobench": "Brushed calibration and held-out prediction/replay track; controller metadata required for faithful closed-loop replay"
+  },
+  "hardware_scope": "One primary RL vehicle configuration. IDSIA brushless and NanoBench brushed are separate profiles; do not transfer fitted constants between them. Keep P0 native profiles as historical baselines.",
+  "interventions": [
+    {
+      "id": "M1",
+      "name": "Đường cong lực đẩy và điều kiện điện áp",
+      "group": "actuation_static",
+      "model": "f_i(Ω,V); với NanoBench dùng ánh xạ hiệu dụng f_i(PWM,V), không gọi hệ số này là k_F theo RPM.",
+      "signatures": [
+        "gain gia tốc riêng theo lệnh chuẩn hóa",
+        "đường cong thrust-per-weight",
+        "độ thay đổi gain theo Vbat"
+      ],
+      "inputs": [
+        "motor command",
+        "actual mechanical rotor speed when available",
+        "Vbat when available",
+        "state/IMU",
+        "mass prior"
+      ],
+      "evidence": "IDSIA main có actual rotor speed và gia tốc; NanoBench có PWM/Vbat/IMU/Vicon. k_F riêng cần mass và quy ước gia tốc đúng.",
+      "identifiability": "Có điều kiện; NanoBench không đo RPM nên không tách độc lập PWM→RPM khỏi RPM→force.",
+      "existing": "IDSIA chirp/random/square; NanoBench multisine, linear ramp, đoạn hover của C4.",
+      "gate": "Fit trên calibration flights; kiểm tra range kích thích, residuals và CI theo flight; kiểm tra ngoài flight dùng để fit."
+    },
+    {
+      "id": "M2",
+      "name": "Động học actuator lên/xuống",
+      "group": "actuation_dynamic",
+      "model": "Đáp ứng command→rotor đo được; cho phép nonlinear static map và động học bất đối xứng.",
+      "signatures": [
+        "rise/fall response",
+        "t63 hoặc bandwidth/phase trong dải được kích thích",
+        "residual command→rotor"
+      ],
+      "inputs": [
+        "normalized motor command",
+        "eRPM with verified conversion",
+        "timestamps and preprocessing provenance"
+      ],
+      "evidence": "IDSIA dev sample có m1_thrust..m4_thrust và m1_erpm..m4_erpm; main chỉ có actual rotor speed.",
+      "identifiability": "Chỉ gọi effective actuator dynamics cho đến khi tách được mapping, clock/filter và command delay.",
+      "existing": "Dev multisine/random1/random2/square; dùng các phần có lệnh thay đổi đủ mạnh.",
+      "gate": "Xác minh đơn vị, pole pairs, timestamp và resampling. Khi input là actual rotor speed trong replay, bypass actuator để tránh đếm lag hai lần."
+    },
+    {
+      "id": "M3",
+      "name": "Mô-men yaw / hệ số k_M",
+      "group": "yaw_dynamics",
+      "model": "τ_z(Ω); nếu J_z không được xác định độc lập thì chỉ nhận dạng gain hiệu dụng k_M/J_z hoặc sweep độ nhạy.",
+      "signatures": [
+        "yaw acceleration gain theo differential Ω²",
+        "yaw rate response",
+        "cross-axis residuals"
+      ],
+      "inputs": [
+        "actual rotor speed",
+        "body angular rate",
+        "inertia prior",
+        "canonical motor geometry/spin signs"
+      ],
+      "evidence": "IDSIA có các tín hiệu cần thiết nhưng EDA trước cho hồi quy mô-men yếu. Dev sample có kênh torch_yaw gần trùng thrust, phải audit.",
+      "identifiability": "Yếu/chưa chứng minh; không coi k_M là ground truth đã nhận dạng chỉ vì có RPM.",
+      "existing": "Các đoạn có differential rotor excitation và đủ yaw response; chưa có dedicated yaw sweep được xác minh.",
+      "gate": "Độ kích thích, condition number, CI, độ ổn định khi đổi preprocessing. Xác minh riêng J_z (paper/code đang có chênh lệch)."
+    },
+    {
+      "id": "M4",
+      "name": "Drag theo vận tốc",
+      "group": "aerodynamics",
+      "model": "Force residual theo relative airspeed; so linear/quadratic hoặc hệ số effective drag-per-mass.",
+      "signatures": [
+        "acceleration residual theo velocity bin",
+        "phase/amplitude tracking theo tốc độ",
+        "directional drag response"
+      ],
+      "inputs": [
+        "position/velocity/orientation",
+        "motor input and thrust model",
+        "wind context or explicit no-wind assumption"
+      ],
+      "evidence": "NanoBench có nhiều tốc độ/quỹ đạo; IDSIA cũng có excitation. Thrust-map error và gió chưa đo có thể lẫn vào drag.",
+      "identifiability": "Có điều kiện; cần thrust model trước và điều kiện bay đủ đa dạng.",
+      "existing": "NanoBench circle/oval/linear ramp để calibration; figure-eight/helix/trefoil làm held-out.",
+      "gate": "Fit trên calibration speed/runs; kiểm tra dự đoán ở hướng/tốc độ chưa fit; báo uncertainty và tương tác với M1."
+    },
+    {
+      "id": "M5",
+      "name": "Trễ lệnh và trễ quan sát",
+      "group": "actuation_dynamic",
+      "model": "Dead time d trong command→actuator; clock offset và sensor/resampling delay được ghi riêng.",
+      "signatures": [
+        "group delay theo frequency band",
+        "onset delay",
+        "command→rotor prediction residual"
+      ],
+      "inputs": [
+        "command and actuator timestamps",
+        "measured response",
+        "known filtering/clock alignment"
+      ],
+      "evidence": "Dev có lệnh và rotor response nhưng đã đưa về 100 Hz. Setpoint→position lag của NanoBench còn chứa controller và plant response.",
+      "identifiability": "Thường bị lẫn với M2; nếu không tách được thì báo một nhóm actuator dynamics hiệu dụng.",
+      "existing": "Dev multisine/command transitions; NanoBench dùng chủ yếu để kiểm tra composite closed-loop response.",
+      "gate": "Không dùng lag tracking 540 ms như trễ truyền lệnh. Không tối ưu clock offset trên từng test flight/variant. Merge M2/M5 nếu profile likelihood cho thấy không tách được."
+    },
+    {
+      "id": "M6",
+      "name": "Ground effect",
+      "group": "aerodynamics",
+      "model": "Tỷ lệ lift theo h/R ở cùng actual rotor speed và trạng thái gần tĩnh.",
+      "signatures": [
+        "lift ratio vs rotor-to-floor h/R",
+        "vertical acceleration residual",
+        "hover-command shift by height"
+      ],
+      "inputs": [
+        "calibrated propeller-to-ground height",
+        "rotor input",
+        "attitude/vertical velocity",
+        "contact state"
+      ],
+      "evidence": "Có các đoạn z thấp trong dữ liệu nhưng chưa có controlled height sweep. Metadata nominal altitude thấp nhất là 0.5 m; nhiều đoạn thấp thuộc takeoff/landing.",
+      "identifiability": "Chưa có cơ sở nhận dạng hệ số thật. Giữ thành sim-only sensitivity hoặc extension cho đến khi có dữ liệu đạt điều kiện.",
+      "existing": "Screen các đoạn thấp để kiểm tra dữ liệu; không tự coi chúng là thí nghiệm ground effect.",
+      "gate": "Cần nhiều h/R ở cùng actuator setting và không contact; tách tiêu chí landing khỏi crash. Nếu không đạt, ô dữ liệu thật là N/A, không phải 0."
+    }
+  ],
+  "fingerprint": {
+    "operator": "Same feature extractor, units, bandwidth, windows, input trace and valid-signal mask for simulated and measured outputs.",
+    "context_keys": [
+      "vehicle_profile",
+      "simulator_or_dataset",
+      "version",
+      "controller_if_closed_loop",
+      "input_interface",
+      "trajectory",
+      "speed",
+      "height",
+      "voltage",
+      "preprocessing"
+    ],
+    "discrepancy": "Compare (feature_sim-feature_real)/scale on mutually valid features; scale is frozen from calibration or a declared physical scale.",
+    "unavailable": "N/A with reason; never replace an unobservable mechanism with zero discrepancy.",
+    "limitations": "A signature is not guaranteed to uniquely identify one physical mechanism. Observational agreement is distinct from an in-simulator intervention effect."
+  },
+  "outputs": [
+    "trajectory-inventory.json",
+    "mechanism-registry.json",
+    "future: fingerprint-table with uncertainty/masks",
+    "future: per-episode 3x3 transfer results conditioned on mechanism",
+    "future: held-out real prediction errors",
+    "future: targeted-DR vs uniform-DR vs multi-sim vs no-DR comparison"
+  ],
+  "first_paper": {
+    "core": "3 simulators, 2 datasets in separate hardware tracks, one primary RL profile, fixed PPO, RPM/CTBR, tracking task family, 5-6 candidate mechanisms with identifiability gates",
+    "ground_effect": "Conditional extension, not a mandatory claim of real-data identification",
+    "existing_P0": "Preserve the six hover actors and all metadata; new tracking observations/tasks require new policies.",
+    "extension_warning": "Another single-drone simulator can reuse an adapter contract; multi-drone downwash adds joint state, geometry and evaluation logic, not just a scalar registry row."
+  },
+  "experiment_protocol": {
+    "phase1": "Validate schema/units/flight provenance; build calibration/validation/test manifests before fitting.",
+    "phase2": "Fit observable mechanisms with uncertainty; run identical excitation traces through simulator and data feature extractors.",
+    "phase3": "Pilot tracking, then baseline 3x3: 3 sources x2 actions x5 training seeds =30 tracking policies for one fixed task distribution.",
+    "phase4": "Freeze policies; paired mechanism sweeps and selected interactions; record source performance and the full target matrix.",
+    "phase5": "Targeted DR, uniform DR, multi-sim and no-DR with equal transition/tuning budgets; 3 leave-one-simulator-out folds; targets remain unmodified.",
+    "leakage": "No held-out target simulator parameters or final real test flights in fitting, scale selection, mechanism selection or DR ranges.",
+    "statistics": "Cluster uncertainty by original flight for data and training seed for policy; preserve paired evaluation initial conditions.",
+    "claims": "Causal effects are demonstrated within controlled simulator interventions. Real-data consistency supports plausibility, not proof of the real-world cause of a policy failure."
+  },
+  "proposed_split": {
+    "status": "Family-level recommendation only; exact flight IDs must be frozen after quality/provenance audit",
+    "idsia": "Main train chirp/random/square: fit/validation by original run. Melon is held out, including every dev export of Melon. Raw-to-processed run identities must be verified.",
+    "nano": "Calibration candidates: multisine and selected circle/linear-ramp runs. Validation: different flight groups. Test: held-out figure-eight/helix/trefoil and speed regimes.",
+    "battery": "Only 2 C4 logs exist in this snapshot. Retain valid powered segments with voltage masks; do not discard a whole flight because of invalid post-landing telemetry.",
+    "duplicate": "All byte duplicates share a split. Different Task3 exports are not assumed independent of the root recordings."
+  },
+  "implementation_next": [
+    "Keep the P0 code/results immutable and record relocated project root via CLI arguments.",
+    "Add vehicle profiles and explicit mechanism support/injection registry; current phys fixes are not a fully matched plant.",
+    "Implement canonical real/sim trace records and feature extractors with availability masks.",
+    "Audit dev command/eRPM units, yaw channel and clocks; implement calibration-only parameter fits.",
+    "Implement reference-conditioned tracking and action history; validate shared controller inputs and timing.",
+    "Run paired mechanism ablations before a large training campaign; add targeted DR after informative mechanisms survive validation."
+  ]
+}

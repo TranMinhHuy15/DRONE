@@ -1,0 +1,16 @@
+,cột,đơn vị,nguồn,ý nghĩa,dùng cho
+0,t,s (unix),Vicon host,Thời gian,—
+1,px py pz,m,Vicon,Vị trí thế giới (z lên),mọi cơ chế; M6 cần z
+2,qx qy qz qw,—,Vicon,Quaternion xyzw thân → thế giới,đổi sang hệ thân
+3,roll pitch yaw,rad (README ghi deg),Vicon,Euler,—
+4,vx vy vz,m/s,Vicon,Vận tốc thế giới,M4
+5,wx_vicon wy_vicon wz_vicon,rad/s,Vicon,Vận tốc góc (README: hệ thế giới; kiểm ở mục 11),M3
+6,imu_acc_x imu_acc_y imu_acc_z,g,IMU BMI088,Lực riêng hệ thân,"M1 (z), M4 (x, y)"
+7,imu_gyro_x imu_gyro_y imu_gyro_z,rad/s,IMU BMI088,Vận tốc góc hệ thân,"M3, M5"
+8,motor_motor_m1..m4,PWM 0–65535,Firmware,"PWM thật ra motor, **sau** mixer, bù điện áp và capping (mục 6)","M1, M2, M3"
+9,"est_stateEstimate_x/y/z, vx/vy/vz, ax/ay/az","m, m/s, m/s²",EKF,Trạng thái ước lượng onboard,M5 (trễ estimator)
+10,"att_stateEstimate_roll/pitch/yaw, qx..qw","deg, —",EKF,Attitude ước lượng,M5
+11,sp_ctrltarget_x/y/z/yaw,"m, deg",Commander,Setpoint vị trí,closed-loop
+12,pid_controller_roll/pitch/yaw,"deg (roll, pitch); yaw ≈ 0",PID vị trí,"**Setpoint góc** do PID vị trí sinh ra, kẹp ±20° (mục 6). Không phải lệnh mô-men",closed-loop
+13,pid_controller_cmd_thrust,0–65535,PID vị trí,Lệnh lực đẩy tổng **trước** bù điện áp; nhiều chuyến không log nhóm PID (toàn 0),M1
+14,pwr_pm_vbat,V,Power monitor (10 Hz),Điện áp pin,M1 (điện áp)

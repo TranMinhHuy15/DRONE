@@ -1,0 +1,18 @@
+{
+  "python": "3.13.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "mujoco": "4.0.1",
+    "gymnasium": "1.4.0",
+    "jax": "0.11.1",
+    "jaxlib": "0.11.1",
+    "crazyflow": "0.4.0",
+    "flax": "0.12.12",
+    "transforms3d": "0.4.2",
+    "pypdf": "7.1.1",
+    "pymupdf": "2.1"
+  },
+  "notes": "PyBullet engine not rerun in this Windows audit. Original Colab versions are in the user output summary."
+}

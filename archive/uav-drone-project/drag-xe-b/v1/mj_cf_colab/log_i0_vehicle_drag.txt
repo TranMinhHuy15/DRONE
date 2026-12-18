@@ -1,0 +1,15 @@
+mj  MJC              nominal_idsia  drag=off PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+mj  MJC              nominal_idsia  drag=on  PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+mj  MJC              sens_cf21b     drag=off PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+mj  MJC              sens_cf21b     drag=on  PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+mj  DYN              nominal_idsia  drag=off PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+mj  DYN              nominal_idsia  drag=on  PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+mj  DYN              sens_cf21b     drag=off PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+mj  DYN              sens_cf21b     drag=on  PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+cf  first_principles nominal_idsia  drag=off PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+cf  first_principles nominal_idsia  drag=on  PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+cf  first_principles sens_cf21b     drag=off PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+cf  first_principles sens_cf21b     drag=on  PASS  K1=✓ K2=✓ K3=✓ K4=✓ K5=✓ K6=✓ K7=✓  
+GATE: PASS  12/12 đạt, skip 0

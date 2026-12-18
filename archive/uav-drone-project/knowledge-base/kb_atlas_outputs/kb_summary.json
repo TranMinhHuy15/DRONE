@@ -1,0 +1,320 @@
+{
+ "notebook": "kb_atlas",
+ "python": "3.13.18",
+ "figures": [
+  "normalized_mechanisms.png"
+ ],
+ "tables": [
+  "materials",
+  "mechanism_by_source",
+  "sim_measured_cards",
+  "paper_baselines",
+  "implications"
+ ],
+ "checks": {},
+ "asserts": {},
+ "asserts_failed": [],
+ "kb": {
+  "sim_cards": [
+   {
+    "simulator": "pybullet",
+    "cấu_hình": "conv/PYB",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.797",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.579",
+    "M3b quá độ yaw": "1.04",
+    "M4 c_x (1/s)": "0.080",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "simulator": "pybullet",
+    "cấu_hình": "phys/PYB",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.810",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.579",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.000",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "simulator": "pybullet",
+    "cấu_hình": "conv/DYN",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.800",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.577",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.000",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "simulator": "pybullet",
+    "cấu_hình": "conv/PYB_DRAG",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.797",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.579",
+    "M3b quá độ yaw": "1.04",
+    "M4 c_x (1/s)": "0.285",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "simulator": "pybullet",
+    "cấu_hình": "conv/PYB_GND",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.797",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.579",
+    "M3b quá độ yaw": "1.04",
+    "M4 c_x (1/s)": "0.080",
+    "M6 f(3 cm)/f(1 m)": "1.266"
+   },
+   {
+    "simulator": "pybullet",
+    "cấu_hình": "conv/PYB_GND_DRAG_DW",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.797",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.579",
+    "M3b quá độ yaw": "1.04",
+    "M4 c_x (1/s)": "0.285",
+    "M6 f(3 cm)/f(1 m)": "1.266"
+   },
+   {
+    "simulator": "mujoco",
+    "cấu_hình": "conv/MJC",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.809",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✗",
+    "M3 ρ": "0.578",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.059",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "simulator": "mujoco",
+    "cấu_hình": "phys/MJC",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.810",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.577",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.000",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "simulator": "mujoco",
+    "cấu_hình": "conv/DYN",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.810",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✗",
+    "M3 ρ": "0.578",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.000",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "simulator": "mujoco",
+    "cấu_hình": "phys/DYN",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.810",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.577",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.000",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "simulator": "mujoco",
+    "cấu_hình": "conv/MJC_DRAG",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.809",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✗",
+    "M3 ρ": "0.578",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.265",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   },
+   {
+    "simulator": "mujoco",
+    "cấu_hình": "conv/MJC_GND",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.809",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✗",
+    "M3 ρ": "0.578",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.059",
+    "M6 f(3 cm)/f(1 m)": "1.266"
+   },
+   {
+    "simulator": "mujoco",
+    "cấu_hình": "conv/MJC_GND_DRAG_DW",
+    "M1 p / ε_hover": "2.00 / 2.00",
+    "M1 T/W": "2.25",
+    "g": "9.809",
+    "M2 d+τ lên (ms)": "0+0",
+    "M3 dấu r/p/y": "✓✓✗",
+    "M3 ρ": "0.578",
+    "M3b quá độ yaw": "1.00",
+    "M4 c_x (1/s)": "0.265",
+    "M6 f(3 cm)/f(1 m)": "1.266"
+   },
+   {
+    "simulator": "crazyflow",
+    "cấu_hình": "conv/first_principles",
+    "M1 p / ε_hover": "2.17 / 2.13",
+    "M1 T/W": "1.49",
+    "g": "9.783",
+    "M2 d+τ lên (ms)": "0+154",
+    "M3 dấu r/p/y": "✓✓✓",
+    "M3 ρ": "0.112",
+    "M3b quá độ yaw": "0.71",
+    "M4 c_x (1/s)": "0.455",
+    "M6 f(3 cm)/f(1 m)": "1.000"
+   }
+  ],
+  "matrix": [
+   {
+    "index": "M1 số mũ / độ đàn hồi lực đẩy",
+    "NanoBench thật [Đo]": "ε theo điện áp motor 1.69 (không có RPM; khác biến)",
+    "IDSIA thật [Đo]": "1.93",
+    "PyBullet cf2x [Nguồn+Đo]": "2",
+    "MuJoCo cf2x [Nguồn]": "2",
+    "Crazyflow [Nguồn]": "2,13 (L250) / 2,05 (21B)"
+   },
+   {
+    "index": "M1 T/W",
+    "NanoBench thật [Đo]": "1.47",
+    "IDSIA thật [Đo]": "1.6",
+    "PyBullet cf2x [Nguồn+Đo]": "2.25",
+    "MuJoCo cf2x [Nguồn]": "2.25",
+    "Crazyflow [Nguồn]": "1,49 (L250) / 1,88 (21B)"
+   },
+   {
+    "index": "M2/M5 động học + trễ actuator",
+    "NanoBench thật [Đo]": "≈40 ms tổng (lệnh → ω̇)",
+    "IDSIA thật [Đo]": "d 10 + τ 30.0 ms (lệnh → RPM)",
+    "PyBullet cf2x [Nguồn+Đo]": "0 (tức thời)",
+    "MuJoCo cf2x [Nguồn]": "0 (tức thời)",
+    "Crazyflow [Nguồn]": "τ↑/τ↓ 136/106 ms (L250); 57/62 ms (21B)"
+   },
+   {
+    "index": "M3 ρ (quyền yaw/roll)",
+    "NanoBench thật [Đo]": "0.0336",
+    "IDSIA thật [Đo]": "0.305",
+    "PyBullet cf2x [Nguồn+Đo]": "0.579",
+    "MuJoCo cf2x [Nguồn]": "0,579 (yaw ngược ở conv)",
+    "Crazyflow [Nguồn]": "0,122 (L250) / 0,088 (21B)"
+   },
+   {
+    "index": "M3b J_r/J_z (quán tính rotor)",
+    "NanoBench thật [Đo]": "chưa đo",
+    "IDSIA thật [Đo]": "0.00108",
+    "PyBullet cf2x [Nguồn+Đo]": "0",
+    "MuJoCo cf2x [Nguồn]": "0",
+    "Crazyflow [Nguồn]": "1,16e-3 (L250) / 7,9e-4 (21B)"
+   },
+   {
+    "index": "M4 drag c (1/s)",
+    "NanoBench thật [Đo]": "0.38",
+    "IDSIA thật [Đo]": "0.353",
+    "PyBullet cf2x [Nguồn+Đo]": "0,08 (damping Bullet); 0,265 với PYB_DRAG",
+    "MuJoCo cf2x [Nguồn]": "≈0,056 (chất lưu)",
+    "Crazyflow [Nguồn]": "0,46 (L250) / 0,50 (21B)"
+   },
+   {
+    "index": "M6 ground effect",
+    "NanoBench thật [Đo]": "+9% ở h/R < 2 (định tính)",
+    "IDSIA thật [Đo]": "N/A",
+    "PyBullet cf2x [Nguồn+Đo]": "+27% ở z = 3 cm với PYB_GND",
+    "MuJoCo cf2x [Nguồn]": "có với MJC_GND",
+    "Crazyflow [Nguồn]": "không"
+   },
+   {
+    "index": "M1 phụ thuộc pin",
+    "NanoBench thật [Đo]": "PWM đã bù pin (c = −1,00)",
+    "IDSIA thật [Đo]": "RPM ở cùng lệnh tăng theo Vbat (γ ≈ 0,7)",
+    "PyBullet cf2x [Nguồn+Đo]": "không",
+    "MuJoCo cf2x [Nguồn]": "không",
+    "Crazyflow [Nguồn]": "không"
+   }
+  ],
+  "implications": [
+   {
+    "cơ_chế": "M4 drag",
+    "bằng_chứng": "mạnh: hai drone thật, hai nguồn đo khớp; sim mặc định thấp 4–7 lần",
+    "dữ_liệu_nhận_dạng": "NanoBench (mọi họ v ≥ 0,3 m/s), IDSIA chirp/random",
+    "can_thiệp_trong_sim": "thêm drag tuyến tính c ∈ [0,3; 0,5] 1/s (PyBullet: PYB_DRAG hoặc lực ngoài)",
+    "ưu_tiên": "cao"
+   },
+   {
+    "cơ_chế": "M2 actuator",
+    "bằng_chứng": "mạnh: IDSIA đo trực tiếp d 10 ms + τ 30 ms; NanoBench ≈ 40 ms tổng",
+    "dữ_liệu_nhận_dạng": "IDSIA raw (lệnh + eRPM), NanoBench multisine",
+    "can_thiệp_trong_sim": "lọc bậc 1 + trễ trên lệnh RPM (PyBullet/MuJoCo); chỉnh rotor_dyn_coef (Crazyflow)",
+    "ưu_tiên": "cao"
+   },
+   {
+    "cơ_chế": "M3b quán tính rotor",
+    "bằng_chứng": "mạnh ở IDSIA (yaw R² 0,43 → 0,84); có sẵn trong Crazyflow",
+    "dữ_liệu_nhận_dạng": "IDSIA",
+    "can_thiệp_trong_sim": "thêm τ_z = Σ s_i J_r ω̇_i (PyBullet/MuJoCo)",
+    "ưu_tiên": "trung bình (ảnh hưởng chủ yếu yaw)"
+   },
+   {
+    "cơ_chế": "M1 pin / điện áp",
+    "bằng_chứng": "mạnh, nhưng khác nhau giữa hai drone",
+    "dữ_liệu_nhận_dạng": "NanoBench (PWM·Vbat), IDSIA raw (γ)",
+    "can_thiệp_trong_sim": "biên lực đẩy theo Vbat (T/W giảm khi pin yếu)",
+    "ưu_tiên": "trung bình"
+   },
+   {
+    "cơ_chế": "M3 yaw k_M",
+    "bằng_chứng": "yếu: ρ thật nhỏ hơn cf2x.urdf nhiều lần nhưng R² thấp",
+    "dữ_liệu_nhận_dạng": "IDSIA (với M3b), NanoBench multisine",
+    "can_thiệp_trong_sim": "quét κ trong khoảng [0,2; 1]× mặc định",
+    "ưu_tiên": "trung bình"
+   },
+   {
+    "cơ_chế": "M6 ground effect",
+    "bằng_chứng": "định tính (NanoBench +9% ở h/R < 2)",
+    "dữ_liệu_nhận_dạng": "không đủ",
+    "can_thiệp_trong_sim": "chỉ quét độ nhạy (PYB_GND)",
+    "ưu_tiên": "thấp"
+   }
+  ],
+  "loaded": [
+   "kb_data_nanobench",
+   "kb_data_idsia",
+   "kb_sim_pybullet",
+   "kb_sim_mujoco",
+   "kb_sim_crazyflow"
+  ]
+ }
+}

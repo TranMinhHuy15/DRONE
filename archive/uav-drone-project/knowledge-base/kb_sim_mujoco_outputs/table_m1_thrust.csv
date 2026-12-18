@@ -1,0 +1,8 @@
+,g_sim,hover_rpm,rpm_max,TW,p_exp,eps_hover,kF_rad_eff,rotor_state
+conv/MJC,9.809,1.448e+04,2.171e+04,2.25,2,2,2.881e-08,False
+phys/MJC,9.81,1.448e+04,2.171e+04,2.25,2,2,2.882e-08,False
+conv/DYN,9.81,1.448e+04,2.171e+04,2.25,2,2,2.882e-08,False
+phys/DYN,9.81,1.448e+04,2.171e+04,2.25,2,2,2.882e-08,False
+conv/MJC_DRAG,9.809,1.448e+04,2.171e+04,2.247,1.997,1.997,2.881e-08,False
+conv/MJC_GND,9.809,1.448e+04,2.171e+04,2.251,2,2,2.882e-08,False
+conv/MJC_GND_DRAG_DW,9.809,1.448e+04,2.171e+04,2.248,1.997,1.997,2.882e-08,False

@@ -1,0 +1,11 @@
+nhóm,số_cột,cột,NaN_pct
+trạng thái (mocap đã xử lý),17,"t, x, y, z, qx, qy, qz, qw, yaw, pitch, roll, vx, vy, vz, wx, wy, wz",0.0
+mocap thô,10,"x_poses, y_poses, z_poses, qx_poses, qy_poses, qz_poses, qw_poses, yaw_poses, pitch_poses, roll_poses",70.0
+lệnh motor (chuẩn hóa 0–1),4,"m1_thrust, m2_thrust, m3_thrust, m4_thrust",0.0
+eRPM đo,4,"m1_erpm, m2_erpm, m3_erpm, m4_erpm",0.1
+cột firmware,4,"thrust, torque_roll, torque_pitch, torch_yaw",0.0
+IMU onboard,3,"ax, ay, az",0.0
+setpoint,17,"x_setpoint, y_setpoint, z_setpoint, qx_setpoint, qy_setpoint, qz_setpoint, qw_setpoint, yaw_setpoint, pitch_setpoint, roll_setpoint, vx_setpoint, vy_setpoint, vz_setpoint, wx_setpoint, wy_setpoint, wz_setpoint, ros_timestamp_setpoint",0.0
+pin,1,Vbat,0.0
+cờ trạng thái,7,"can_be_armed, is_armed, auto_arm, can_fly, is_flying, is_tumbled, is_locked",0.0
+dấu thời gian ROS,4,"ros_timestamp, ros_timestamp_motors, ros_timestamp_image_accel, ros_timestamp_setpoint",0.0

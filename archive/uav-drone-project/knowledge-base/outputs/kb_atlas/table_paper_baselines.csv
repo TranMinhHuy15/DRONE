@@ -1,0 +1,6 @@
+nguồn,đại_lượng,giá_trị,tái_lập
+IDSIA (CEP 2026),"MAE vị trí h = 50 (m), test melon","naive 0,6797; physics 0,1269; residual 0,1712; phys+res 0,1119; LSTM 0,2572","naive 0,6756 (−0,6%); vật lý kiểu IDSIA 0,124; + drag 0,111; + drag + quay 0,108 [Đo]"
+NanoBench Task 2,RMSE vị trí tracking,"PID 0,29 m (divergence 4,20%); Mellinger 0,28 m (0,01%)","dữ liệu thật helix fast: PID 0,564 / Mellinger 0,570 m thô; 0,113 / 0,166 m sau bù trễ [Đo]"
+Crazyflow Bảng 1,sai số sim vs thật (mm),"GPD 47,1 / 122,0 / 19,4 / 40,1; Crazyflow CF2.1 18,3 / 60,0 / 10,5 / 20,6; CFB 30,9 / 82,5 / 17,2 / 33,6",chưa (cần dữ liệu riêng của paper)
+MuJoCo-Drones-Gym,"vòng tròn đứng R = 0,3 m","sai số trung bình 0,7 cm, đỉnh 3,5 cm",chưa
+Prediction scorecard (dự án),baseline dự đoán,"IDSIA naive 0,680 / phys+res 0,112; NanoBench naive 0,287 / physics 0,636",IDSIA naive khớp [Đo]

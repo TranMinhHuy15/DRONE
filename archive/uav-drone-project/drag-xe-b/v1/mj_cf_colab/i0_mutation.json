@@ -1,0 +1,202 @@
+{
+ "rows": [
+  {
+   "sim": "mj",
+   "engine": "MJC",
+   "mutation": "none",
+   "k4_pass": true,
+   "as_expected": true,
+   "max_err_T": 3.015613454405272e-09,
+   "max_err_tau_per_axis": [
+    3.554754200868057e-07,
+    3.5547553870415084e-07,
+    5.7400642692294214e-11
+   ]
+  },
+  {
+   "sim": "mj",
+   "engine": "MJC",
+   "mutation": "kM_x1_30",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 3.015613454405272e-09,
+   "max_err_tau_per_axis": [
+    4.6211802291397596e-07,
+    4.621182234268346e-07,
+    0.30000000007462096
+   ]
+  },
+  {
+   "sim": "mj",
+   "engine": "MJC",
+   "mutation": "kM_x1_05",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 3.015613454405272e-09,
+   "max_err_tau_per_axis": [
+    3.732491880747098e-07,
+    3.7324931864122236e-07,
+    0.05000000006027002
+   ]
+  },
+  {
+   "sim": "mj",
+   "engine": "MJC",
+   "mutation": "kF_x1_03",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 0.029999997254511274,
+   "max_err_tau_per_axis": [
+    0.0300003661396824,
+    0.03000033420501749,
+    6.08961886919834e-11
+   ]
+  },
+  {
+   "sim": "mj",
+   "engine": "MJC",
+   "mutation": "yaw_flip",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 3.015613454405272e-09,
+   "max_err_tau_per_axis": [
+    3.5547553870415084e-07,
+    3.554754200868057e-07,
+    2.0000000000574008
+   ]
+  },
+  {
+   "sim": "mj",
+   "engine": "DYN",
+   "mutation": "none",
+   "k4_pass": true,
+   "as_expected": true,
+   "max_err_T": 6.272476162799674e-09,
+   "max_err_tau_per_axis": [
+    2.3698354062757439e-07,
+    2.3698376518448943e-07,
+    0.0
+   ]
+  },
+  {
+   "sim": "mj",
+   "engine": "DYN",
+   "mutation": "kM_x1_30",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 6.272476162799674e-09,
+   "max_err_tau_per_axis": [
+    3.080785589536589e-07,
+    3.0807893870402917e-07,
+    0.3000000000000004
+   ]
+  },
+  {
+   "sim": "mj",
+   "engine": "DYN",
+   "mutation": "kM_x1_05",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 6.272476162799674e-09,
+   "max_err_tau_per_axis": [
+    2.4883271175723017e-07,
+    2.4883295933815077e-07,
+    0.04999999999999963
+   ]
+  },
+  {
+   "sim": "mj",
+   "engine": "DYN",
+   "mutation": "kF_x1_03",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 0.029999994289383776,
+   "max_err_tau_per_axis": [
+    0.03000022280347646,
+    0.030000244093278273,
+    0.0
+   ]
+  },
+  {
+   "sim": "mj",
+   "engine": "DYN",
+   "mutation": "yaw_flip",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 6.272476162799674e-09,
+   "max_err_tau_per_axis": [
+    2.3698376518448943e-07,
+    2.3698354062757439e-07,
+    2.0
+   ]
+  },
+  {
+   "sim": "cf",
+   "engine": "first_principles",
+   "mutation": "none",
+   "k4_pass": true,
+   "as_expected": true,
+   "max_err_T": 8.291358801453827e-08,
+   "max_err_tau_per_axis": [
+    1.194393867683735e-06,
+    7.889691332298809e-07,
+    5.191518213091234e-07
+   ]
+  },
+  {
+   "sim": "cf",
+   "engine": "first_principles",
+   "mutation": "kM_x1_30",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 8.291358801453827e-08,
+   "max_err_tau_per_axis": [
+    1.1928016104159668e-06,
+    7.248713196644874e-07,
+    0.30000054719067937
+   ]
+  },
+  {
+   "sim": "cf",
+   "engine": "first_principles",
+   "mutation": "kM_x1_05",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 8.291358801453827e-08,
+   "max_err_tau_per_axis": [
+    1.2160252535375785e-06,
+    7.673377644581434e-07,
+    0.05000045078059762
+   ]
+  },
+  {
+   "sim": "cf",
+   "engine": "first_principles",
+   "mutation": "kF_x1_03",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 0.029999982285220245,
+   "max_err_tau_per_axis": [
+    0.03000077761957352,
+    0.030000348738567707,
+    5.191518213091234e-07
+   ]
+  },
+  {
+   "sim": "cf",
+   "engine": "first_principles",
+   "mutation": "yaw_flip",
+   "k4_pass": false,
+   "as_expected": true,
+   "max_err_T": 8.291358801453827e-08,
+   "max_err_tau_per_axis": [
+    7.889689911450737e-07,
+    1.1943936971819662e-06,
+    2.000000519151821
+   ]
+  }
+ ],
+ "skipped": [],
+ "n_expected": 15,
+ "all_ok": true
+}

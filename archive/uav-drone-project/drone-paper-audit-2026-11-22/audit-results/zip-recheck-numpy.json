@@ -1,0 +1,316 @@
+{
+  "archive": "C:\\Users\\Admin\\Downloads\\drone-xsim_nb06_2026-11-22.zip",
+  "sha256": "2defab704a770ce126f6cdf9ee9ea2a5eb47f8373ee0bc01f40eb27bd9ed5a7e",
+  "zip_crc_ok": true,
+  "inventory": {
+    "pyb_conv_rpm_s0": {
+      "checkpoints": {
+        "ckpt_20000.zip": {
+          "timesteps": 20000,
+          "required_members_present": true,
+          "observation_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVUQIAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG",
+          "action_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVLgMAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG"
+        },
+        "ckpt_50000.zip": {
+          "timesteps": 50000,
+          "required_members_present": true,
+          "observation_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVUQIAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG",
+          "action_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVLgMAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG"
+        },
+        "ckpt_100000.zip": {
+          "timesteps": 100000,
+          "required_members_present": true,
+          "observation_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVUQIAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG",
+          "action_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVLgMAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG"
+        },
+        "ckpt_150000.zip": {
+          "timesteps": 150000,
+          "required_members_present": true,
+          "observation_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVUQIAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG",
+          "action_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVLgMAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG"
+        },
+        "final.zip": {
+          "timesteps": 151072,
+          "required_members_present": true,
+          "observation_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVUQIAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG",
+          "action_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVLgMAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG"
+        }
+      },
+      "normalizers": [
+        "vecnorm_100000.pkl",
+        "vecnorm_150000.pkl",
+        "vecnorm_20000.pkl",
+        "vecnorm_50000.pkl",
+        "vecnorm_final.pkl"
+      ],
+      "monitor_files": 8,
+      "monitor_episode_rows": {
+        "monitor/env5.monitor.csv": 58,
+        "monitor/env7.monitor.csv": 55,
+        "monitor/env6.monitor.csv": 56,
+        "monitor/env0.monitor.csv": 56,
+        "monitor/env3.monitor.csv": 54,
+        "monitor/env2.monitor.csv": 53,
+        "monitor/env4.monitor.csv": 54,
+        "monitor/env1.monitor.csv": 54
+      },
+      "logs": {
+        "logs/seg1/progress.csv": {
+          "rows": 64,
+          "last_timesteps": "151072"
+        },
+        "logs/seg0/progress.csv": {
+          "rows": 9,
+          "last_timesteps": "18432"
+        }
+      },
+      "report": {
+        "sim": "pyb",
+        "config": "conv",
+        "engine": "PYB",
+        "action": "rpm",
+        "seed": 0,
+        "steps": 151072,
+        "export_parity_max_abs": 4.218545532896911e-07,
+        "export_parity_ok": true,
+        "val": {
+          "n": 20,
+          "success": 1.0,
+          "crash": 0.0,
+          "rmse_median": 0.01125174386273313,
+          "smooth": 0.3476176683053151
+        },
+        "train_seconds": 272.0097963809967,
+        "steps_per_s_overall": 555.3917616569867
+      }
+    },
+    "pyb_conv_ctbr_s0": {
+      "checkpoints": {
+        "ckpt_50000.zip": {
+          "timesteps": 50000,
+          "required_members_present": true,
+          "observation_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVUQIAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG",
+          "action_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVLgMAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG"
+        },
+        "ckpt_100000.zip": {
+          "timesteps": 100000,
+          "required_members_present": true,
+          "observation_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVUQIAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG",
+          "action_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVLgMAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG"
+        },
+        "ckpt_150000.zip": {
+          "timesteps": 150000,
+          "required_members_present": true,
+          "observation_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVUQIAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG",
+          "action_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVLgMAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG"
+        },
+        "final.zip": {
+          "timesteps": 151552,
+          "required_members_present": true,
+          "observation_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVUQIAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG",
+          "action_shape": "{':type:': \"<class 'gymnasium.spaces.box.Box'>\", ':serialized:': 'gAWVLgMAAAAAAACMFGd5bW5hc2l1bS5zcGFjZXMuYm94lIwDQm94lJOUKYGUfZQojAVkdHlwZZSMBW51bXB5lIwFZHR5cG"
+        }
+      },
+      "normalizers": [
+        "vecnorm_100000.pkl",
+        "vecnorm_150000.pkl",
+        "vecnorm_50000.pkl",
+        "vecnorm_final.pkl"
+      ],
+      "monitor_files": 8,
+      "monitor_episode_rows": {
+        "monitor/env5.monitor.csv": 40,
+        "monitor/env7.monitor.csv": 41,
+        "monitor/env6.monitor.csv": 36,
+        "monitor/env0.monitor.csv": 39,
+        "monitor/env3.monitor.csv": 40,
+        "monitor/env2.monitor.csv": 39,
+        "monitor/env4.monitor.csv": 38,
+        "monitor/env1.monitor.csv": 38
+      },
+      "logs": {
+        "logs/seg0/progress.csv": {
+          "rows": 74,
+          "last_timesteps": "151552"
+        }
+      },
+      "report": {
+        "sim": "pyb",
+        "config": "conv",
+        "engine": "PYB",
+        "action": "ctbr",
+        "seed": 0,
+        "steps": 151552,
+        "export_parity_max_abs": 5.393325061553433e-07,
+        "export_parity_ok": true,
+        "val": {
+          "n": 20,
+          "success": 1.0,
+          "crash": 0.0,
+          "rmse_median": 0.008395797665239058,
+          "smooth": 0.5806581137020935
+        },
+        "train_seconds": 332.9678301811218,
+        "steps_per_s_overall": 455.1550818514854
+      }
+    }
+  },
+  "numpy_only": {
+    "pyb_conv_rpm_s0": {
+      "shapes": [
+        [
+          64,
+          22
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          4,
+          64
+        ]
+      ],
+      "obs_mean_shape": [
+        22
+      ],
+      "obs_var_shape": [
+        22
+      ],
+      "test_actions_shape": [
+        2048,
+        4
+      ],
+      "finite": true,
+      "within_action_bounds": true,
+      "torch_imported": false,
+      "sb3_imported": false,
+      "meta": {
+        "sim": "pyb",
+        "config": "conv",
+        "engine": "PYB",
+        "action": "rpm",
+        "seed": 0,
+        "steps": 151072,
+        "calib": {
+          "name": "cf2x_pyb",
+          "mass": 0.027,
+          "J": [
+            [
+              1.4e-05,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.4e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2.17e-05
+            ]
+          ],
+          "L_xy": 0.028072139213105935,
+          "rpm2thrust": [
+            0.0,
+            0.0,
+            3.16e-10
+          ],
+          "thrust2torque": 0.025126582278481014,
+          "rpm_max": 21702.64377525105,
+          "rpm_min": 0.0,
+          "tau_up": null,
+          "tau_down": null,
+          "g": 9.8,
+          "yaw_sign": 1.0,
+          "notes": {
+            "kf": 3.16e-10,
+            "km": 7.94e-12,
+            "arm": 0.0397,
+            "t2w": 2.25
+          }
+        }
+      }
+    },
+    "pyb_conv_ctbr_s0": {
+      "shapes": [
+        [
+          64,
+          22
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          4,
+          64
+        ]
+      ],
+      "obs_mean_shape": [
+        22
+      ],
+      "obs_var_shape": [
+        22
+      ],
+      "test_actions_shape": [
+        2048,
+        4
+      ],
+      "finite": true,
+      "within_action_bounds": true,
+      "torch_imported": false,
+      "sb3_imported": false,
+      "meta": {
+        "sim": "pyb",
+        "config": "conv",
+        "engine": "PYB",
+        "action": "ctbr",
+        "seed": 0,
+        "steps": 151552,
+        "calib": {
+          "name": "cf2x_pyb",
+          "mass": 0.027,
+          "J": [
+            [
+              1.4e-05,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.4e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              2.17e-05
+            ]
+          ],
+          "L_xy": 0.028072139213105935,
+          "rpm2thrust": [
+            0.0,
+            0.0,
+            3.16e-10
+          ],
+          "thrust2torque": 0.025126582278481014,
+          "rpm_max": 21702.64377525105,
+          "rpm_min": 0.0,
+          "tau_up": null,
+          "tau_down": null,
+          "g": 9.8,
+          "yaw_sign": 1.0,
+          "notes": {
+            "kf": 3.16e-10,
+            "km": 7.94e-12,
+            "arm": 0.0397,
+            "t2w": 2.25
+          }
+        }
+      }
+    }
+  }
+}

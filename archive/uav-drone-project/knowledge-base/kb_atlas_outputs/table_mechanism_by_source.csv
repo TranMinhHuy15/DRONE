@@ -1,0 +1,9 @@
+,NanoBench thật [Đo],IDSIA thật [Đo],PyBullet cf2x [Nguồn+Đo],MuJoCo cf2x [Nguồn],Crazyflow [Nguồn]
+M1 số mũ / độ đàn hồi lực đẩy,ε theo điện áp motor 1.69 (không có RPM; khác biến),1.93,2,2,"2,13 (L250) / 2,05 (21B)"
+M1 T/W,1.47,1.6,2.25,2.25,"1,49 (L250) / 1,88 (21B)"
+M2/M5 động học + trễ actuator,≈40 ms tổng (lệnh → ω̇),d 10 + τ 30.0 ms (lệnh → RPM),0 (tức thời),0 (tức thời),τ↑/τ↓ 136/106 ms (L250); 57/62 ms (21B)
+M3 ρ (quyền yaw/roll),0.0336,0.305,0.579,"0,579 (yaw ngược ở conv)","0,122 (L250) / 0,088 (21B)"
+M3b J_r/J_z (quán tính rotor),chưa đo,0.00108,0,0,"1,16e-3 (L250) / 7,9e-4 (21B)"
+M4 drag c (1/s),0.38,0.353,"0,08 (damping Bullet); 0,265 với PYB_DRAG","≈0,056 (chất lưu)","0,46 (L250) / 0,50 (21B)"
+M6 ground effect,+9% ở h/R < 2 (định tính),N/A,+27% ở z = 3 cm với PYB_GND,có với MJC_GND,không
+M1 phụ thuộc pin,"PWM đã bù pin (c = −1,00)","RPM ở cùng lệnh tăng theo Vbat (γ ≈ 0,7)",không,không,không

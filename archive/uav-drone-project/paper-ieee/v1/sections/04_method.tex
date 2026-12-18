@@ -1,0 +1,78 @@
+Fig.~\ref{fig:pipeline} summarizes the approach: the actuator identified from flight data is inserted into a simulated plant, a
+policy is trained with a given observation design, and the frozen policy is evaluated on the actuator grid.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_pipeline}
+  \caption{Overview. (a) The command-to-rotor-speed path is identified from real flight logs. (b) A PPO actor is trained on the
+  Crazyflow rigid-body model with the identified actuator; the studied variable is the action history appended to its observation
+  (orange). (c) The frozen actor is evaluated on 24 actuator settings and summarized by its flyable region. Dashed arrows are used
+  only during training.}
+  \label{fig:pipeline}
+\end{figure*}
+
+\subsection{Simulation Environment}
+The plant is the first-principles rigid-body model of Crazyflow~\cite{schuck2026crazyflow} with the vehicle parameters of
+Section~\ref{sec:problem}, a body-frame linear drag term, a physics rate of 1\,kHz, and a motor-command rate of 500\,Hz. The
+policy acts at 100\,Hz; each action is held for five substeps. The policy outputs normalized commands
+$\mathbf{a}_t\in[-1,1]^4$, mapped affinely to motor commands $\mathbf{c}_t$ and passed through actuator~\eqref{eq:actuator}.
+An episode lasts 10\,s (1000 steps).
+
+The task is to track a reference position $\mathbf{p}^{\mathrm{ref}}(t)$ drawn at each reset from a mixture of three trajectory
+families: sums of three sinusoids per axis (probability 0.4), chains of seventh-order rest-to-rest segments (0.4), and ellipses with
+vertical oscillation (0.2). All references stay within $|x|,|y|\leq0.7$\,m and $|z-1|\leq0.3$\,m, with per-axis limits on velocity
+(1.5/0.8\,m/s horizontal/vertical), acceleration (5.0/2.5\,m/s$^2$), and jerk (40/20\,m/s$^3$), and frequencies up to 1\,Hz.
+The initial position, velocity, and attitude are perturbed uniformly by up to 5\,cm, 5\,cm/s, and $5^\circ$.
+Training, validation, and test episodes are generated from disjoint random streams (Section~\ref{sec:splits}).
+
+\subsection{Reward and Termination}
+With position error $\mathbf{e}_p=\mathbf{p}-\mathbf{p}^{\mathrm{ref}}$, body $z$-axis component $u=R_{33}$ of the rotation matrix,
+body rate $\bm{\omega}_b$, and action change $\Delta\mathbf{a}_t=\mathbf{a}_t-\mathbf{a}_{t-1}$, the reward is
+\begin{equation}
+  r_t = \exp\!\left(-\frac{\|\mathbf{e}_p\|}{\sigma_p}\right) + w_{\mathrm{up}}\,u
+        - w_{\omega}\,\|\bm{\omega}_b\|^2 - w_{\Delta a}\,\|\Delta\mathbf{a}_t\|^2,
+  \label{eq:reward}
+\end{equation}
+with the weights of Table~\ref{tab:setup}. An episode terminates with reward $-10$ if the altitude falls below 5\,cm, the tilt
+exceeds $80^\circ$, or $\|\mathbf{e}_p\|$ exceeds 1\,m. An episode is \emph{completed} if it reaches 1000 steps without termination.
+
+\subsection{Observation and Action History}\label{sec:obs}
+The base observation contains the position and velocity errors, the reference acceleration, the flattened rotation matrix, and
+the body rates, $\mathbf{s}_t=[\mathbf{e}_p,\mathbf{e}_v,\ddot{\mathbf{p}}^{\mathrm{ref}},\mathrm{vec}(R),\bm{\omega}_b]\in\mathbb{R}^{21}$.
+The actor and critic receive
+\begin{equation}
+  \mathbf{o}_t = \bigl[\mathbf{s}_t,\ \mathbf{a}_{t-1},\ \mathbf{a}_{t-2},\ \dots,\ \mathbf{a}_{t-\NH}\bigr]\in\mathbb{R}^{21+4\NH},
+  \label{eq:obs}
+\end{equation}
+so $\NH=1$ is the common design that includes only the last action. At reset the history is filled with the hover action.
+With actuator~\eqref{eq:actuator}, the command currently acting on the rotors depends on commands issued up to $d$ steps earlier and
+decays with $\tau$; for the slowest grid actuator, $(3,80)$, about $d+3\tau/\Delta t\approx 27$ steps of past commands affect the
+present rotor speed. A history of length $\NH$ exposes part of this hidden state.
+
+\emph{Hover-filled control.} To separate the information carried by the history from the size of the input, the control arm uses
+\eqref{eq:obs} with $\NH=8$ but replaces $\mathbf{a}_{t-2},\dots,\mathbf{a}_{t-8}$ by the constant hover action. Its network has the
+same shape as the history arm, and its last action $\mathbf{a}_{t-1}$ is real, as in the baseline.
+
+\emph{Rotor-speed control.} A second screening arm appends the normalized rotor speeds currently applied by the simulator,
+$\bm{\omega}_t/\omega_{\mathrm{hover}}-1$, to the $\NH=1$ observation, following the use of rotor speeds as policy inputs
+in~\cite{eschmann2024learning}.
+
+\subsection{Training Arms}
+All arms use the same PPO~\cite{schulman2017ppo} implementation (Stable-Baselines3~\cite{raffin2021sb3}), network, and budget
+(Table~\ref{tab:setup}); only the observation and the training plant differ.
+\begin{itemize}
+  \item \emph{Nominal}: trained on the identified actuator $(1,30)$ with $\NH\in\{1,4,8,16\}$ or the hover-filled control.
+  \item \emph{Measured-range domain randomization (DR)}: $\NH=8$, delay drawn uniformly from $\{1,2\}$ and $\tau$ from
+        $\mathcal{U}[30,60]$\,ms at each reset, i.e., the box spanned by the identified and the Crazyflow-native actuators.
+  \item \emph{Slow-plant oracle}: $\NH=8$, trained on the slowest anchor $(2,60)$. It tests whether that actuator can be flown at
+        all by this policy class, and serves as a feasibility reference.
+\end{itemize}
+
+\input{tables/tab_setup}
+
+\subsection{Checkpoint Selection}
+Checkpoints are saved every $10^5$ steps. For each run, the checkpoints at $2\times10^5,4\times10^5,\dots,10^6$ steps and the final
+one are evaluated on 30 validation episodes on the training actuator (for DR, on the four corners of the randomization box). The
+rule, fixed before any run, selects the checkpoints with the highest validation completion, keeps those whose padded RMSE is within
+2\,\% of the lowest, and returns the latest of them. A run is flagged as not learned if the selected completion is below 0.95;
+flagged runs are kept in all statistics. Test data are never used for selection.

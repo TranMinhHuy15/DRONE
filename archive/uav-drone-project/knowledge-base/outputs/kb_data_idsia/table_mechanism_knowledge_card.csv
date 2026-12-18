@@ -1,0 +1,7 @@
+mechanism,measured,confidence,sim_comparison
+M1 lực đẩy,"k_F = 3.739e-08 N·s²/rad² (code 3.72e-08); p = 1.93; hover 16,618 RPM; T/W ≥ 1.60",cao,đổi đơn vị rồi so trực tiếp với k_F của từng sim
+M2 động học motor,"d = 10 ms, τ = 30 ms (lệnh → RPM đo); ω ∝ c^0.69",cao (đo trực tiếp),PyBullet/MuJoCo: tức thời; Crazyflow: có τ
+M3 yaw + M3b quán tính rotor,"J_r/J_z ≈ 1.08e-03 (yaw R² 0,43 → 0.84); ρ = 0.305 (tin cậy thấp); dấu yaw khớp quy ước; R² yaw test 0.66","cao cho M3b, thấp cho ρ","cf2x.urdf ρ ≈ 0,58; NanoBench ρ ≈ 0,034; J_r: PyBullet/MuJoCo không có, Crazyflow cf21B_500 ≈ 7,9e-4"
+M4 drag,c ≈ 0.353 / 0.317 1/s; rotor-drag k_d ≈ 5.2e-05,cao,"PyBullet 0,077; MuJoCo 0,056; code IDSIA 0"
+M5 trễ,lệnh → RPM 10 ms + τ; setpoint → vị trí 37 ms,cao,sim không có trễ truyền
+M6 ground effect,N/A (z ≥ 0.46 m trong main),—,chỉ quét trong sim

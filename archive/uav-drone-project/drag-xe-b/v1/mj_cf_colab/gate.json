@@ -1,0 +1,10 @@
+{
+ "vehicle_exit0": true,
+ "vehicle_n": "12/12",
+ "vehicle_n_req_ok": true,
+ "no_skip": true,
+ "mutation_exit0": true,
+ "mutation_ok": true,
+ "replay_drag": "không chạy",
+ "DRAG_GATE": true
+}

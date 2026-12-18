@@ -1,0 +1,18 @@
+mj  MJC              none       K4=PASS  đúng dự đoán  errT=3.0e-09 errτ=[0.0, 0.0, 0.0] 
+mj  MJC              kM_x1_30   K4=FAIL  đúng dự đoán  errT=3.0e-09 errτ=[0.0, 0.0, 0.3] 
+mj  MJC              kM_x1_05   K4=FAIL  đúng dự đoán  errT=3.0e-09 errτ=[0.0, 0.0, 0.05] 
+mj  MJC              kF_x1_03   K4=FAIL  đúng dự đoán  errT=3.0e-02 errτ=[0.03, 0.03, 0.0] 
+mj  MJC              yaw_flip   K4=FAIL  đúng dự đoán  errT=3.0e-09 errτ=[0.0, 0.0, 2.0] 
+mj  DYN              none       K4=PASS  đúng dự đoán  errT=6.3e-09 errτ=[0.0, 0.0, 0.0] 
+mj  DYN              kM_x1_30   K4=FAIL  đúng dự đoán  errT=6.3e-09 errτ=[0.0, 0.0, 0.3] 
+mj  DYN              kM_x1_05   K4=FAIL  đúng dự đoán  errT=6.3e-09 errτ=[0.0, 0.0, 0.05] 
+mj  DYN              kF_x1_03   K4=FAIL  đúng dự đoán  errT=3.0e-02 errτ=[0.03, 0.03, 0.0] 
+mj  DYN              yaw_flip   K4=FAIL  đúng dự đoán  errT=6.3e-09 errτ=[0.0, 0.0, 2.0] 
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+cf  first_principles none       K4=PASS  đúng dự đoán  errT=8.3e-08 errτ=[0.0, 0.0, 0.0] 
+cf  first_principles kM_x1_30   K4=FAIL  đúng dự đoán  errT=8.3e-08 errτ=[0.0, 0.0, 0.3] 
+cf  first_principles kM_x1_05   K4=FAIL  đúng dự đoán  errT=8.3e-08 errτ=[0.0, 0.0, 0.05] 
+cf  first_principles kF_x1_03   K4=FAIL  đúng dự đoán  errT=3.0e-02 errτ=[0.03, 0.03, 0.0] 
+cf  first_principles yaw_flip   K4=FAIL  đúng dự đoán  errT=8.3e-08 errτ=[0.0, 0.0, 2.0] 
+GATE mutation: PASS  15/15, skip 0

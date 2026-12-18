@@ -1,0 +1,7 @@
+,dataset,flight,failed,warnings,vel_lag_ms,vel_corr_all,time_gaps
+44,nanobench,B7_oval_slow_rep1,vel≈dpos/dt trong mask velocity (độ trễ của vel),,0.0,0.8168881163290703,0
+86,nanobench,C4_battery_drain_rep2,,t_đều (≥ 99% bước = dt trung vị; khoảng trống log là cảnh báo),0.0,0.998490555601264,797
+98,idsia,square_20251017_run1,,"tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s",19.99999999999602,0.9703257368114981,0
+99,idsia,square_20251017_run2,,"tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s",19.999999999999574,0.9422298714025977,0
+100,idsia,square_20251017_run3,,"tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s",19.999999999999574,0.9706139918419346,0
+101,idsia,square_20251017_run4,,"tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s",19.999999999999574,0.9763681616792759,0

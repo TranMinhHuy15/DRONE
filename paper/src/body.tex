@@ -1,0 +1,251 @@
+\section{INTRODUCTION}
+Reinforcement-learning (RL) controllers that output motor commands have been shown to fly quadrotors~\cite{hwangbo2017control}, to match or beat model-based baselines in agile flight~\cite{kaufmann2022benchmark,mellinger2011minimum} and to win against human racing champions~\cite{kaufmann2023champion}, and recent pipelines train them in seconds~\cite{eschmann2024learning}. Systematic studies of zero-shot transfer list the actuator model among the design choices that matter~\cite{chen2024simpleflight,zhao2020sim}, yet the actuator seen in deployment differs from the simulated one in delay and lag. Domain randomization (DR)~\cite{tobin2017domain,peng2018sim,ferede2025onenet} covers this gap at the price of conservative behaviour. A lighter alternative is to append recent actions or observations to the input, as in Atari agents~\cite{mnih2015human}, low-level quadrotor policies~\cite{molchanov2019sim}, legged locomotion~\cite{lee2020learning,kumar2021rma} and memory-based control~\cite{heess2015memory,ni2022recurrent}. Two questions are rarely quantified: how much actuator mismatch such a history buys, and what it costs.
+
+We study this on the Crazyflie~2.1 Brushless~\cite{giernacki2017crazyflie}, whose motor-to-state dynamics are available as public flight logs~\cite{busetto2026nanodrone,ullah2026nanobench}. We make four contributions. We define a flyable-region metric over a delay--lag grid and evaluate it with pre-specified (frozen in code), paired-by-seed tests on test splits that are opened once, across six stages (G1--G6). We show that the benefit comes from the \emph{content} of the history, using a same-size control and a linear probe, and that it reproduces when the actors run in three simulators. We measure the frontier along history length and find that the window a cell needs grows with its latency. Finally, we report two negative results: a larger training budget and a Conv1D encoder do not remove the precision cost. We claim neither that long history ``flies better'' nor anything about real flight. Code, notebooks and all run outputs are available at \url{https://github.com/TranMinhHuy15/DRONE}.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,
+ box/.style={draw,rounded corners=2pt,align=center,text width=2.95cm,minimum height=1.2cm,inner sep=3pt},
+ a/.style={box,fill=blue!18}, b/.style={box,fill=orange!25}, c/.style={box,fill=green!22}, d/.style={box,fill=purple!15}]
+\node[a] (n1) {\textbf{1. Identify actuator}\\ public flight logs\\ $\Rightarrow (d,\tau)=(1,\,30\,\mathrm{ms})$};
+\node[b,right=0.42cm of n1] (n2) {\textbf{2. Simulate}\\ Crazyflow (train, test)\\ PyBullet, MuJoCo (checks)\\ $y_t=\lambda c_{t-d}+(1-\lambda)y_{t-1}$};
+\node[b,right=0.42cm of n2] (n3) {\textbf{3. Observe}\\ $s_t$ plus last $N_H$ motor\\ commands, $N_H\in\{1,\dots,16\}$\\ control: hover-filled history};
+\node[c,right=0.42cm of n3] (n4) {\textbf{4. Train}\\ PPO, MLP or Conv1D head\\ 1M steps, seeds 100--104\\ checkpoint chosen on validation};
+\node[d,right=0.42cm of n4] (n5) {\textbf{5. Evaluate once}\\ $4\times6$ grid of $(d,\tau)$\\ 30 episodes per cell\\ flyable region, RMSE};
+\draw[->] (n1)--(n2); \draw[->] (n2)--(n3); \draw[->] (n3)--(n4); \draw[->] (n4)--(n5);
+\node[draw,rounded corners=2pt,fill=yellow!25,align=center,text width=16.2cm,inner sep=3pt,below=0.35cm of n3,xshift=-0.2cm] {\textbf{Validation protocol, repeated for each stage G1--G6:} rules frozen in code $\rightarrow$ actors frozen by SHA-256 $\rightarrow$ fresh test split opened once $\rightarrow$ paired-by-seed tests (bootstrap CI, Holm)};
+\end{tikzpicture}
+\caption{Study pipeline. The actuator is identified once and fixed; the observation (history length and content), the head (MLP, Conv1D) and the training budget are varied; every comparison uses the same delay--lag grid and is tested paired by seed.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{RELATED WORK}
+\textbf{Learned quadrotor control and transfer.} Motor-level RL has progressed from stabilization~\cite{hwangbo2017control} to racing~\cite{kaufmann2023champion} and fast training~\cite{eschmann2024learning}; benchmark comparisons place such policies against classical control~\cite{kaufmann2022benchmark,mellinger2011minimum}. Surveys and ablations of zero-shot transfer~\cite{zhao2020sim,chen2024simpleflight} stress dynamics mismatch; randomization trades nominal performance for coverage~\cite{tobin2017domain,peng2018sim}, which our DR arm also shows (19.2 cells, 12.3\,cm), and a single randomized network can serve several platforms~\cite{ferede2025onenet}. Molchanov \textit{et al.}~\cite{molchanov2019sim} train low-level policies that transfer to several quadrotors; we ask instead which part of the observation buys actuator robustness and at what accuracy cost.
+
+\textbf{History and memory.} Recurrent and history-based policies are standard remedies for partial observability~\cite{heess2015memory,ni2022recurrent}. In legged locomotion, histories of states and actions are encoded by temporal convolutions~\cite{lee2020learning} or 1D convolutional adaptation modules~\cite{kumar2021rma}, and privileged information is used at training time~\cite{pinto2018asymmetric}; our Conv1D arm tests whether such an encoder helps in a latency-limited quadrotor, and our slow-plant oracle plays the role of a privileged reference. Temporal convolutions are a common alternative to recurrence for sequences~\cite{bai2018empirical}. Memoryless algorithms exploit a known control delay~\cite{schuitema2010control}; our policy instead sees its past commands. Here the history holds only the policy's own motor commands.
+
+\textbf{Platform, data and simulators.} The Crazyflie family is a standard research platform~\cite{giernacki2017crazyflie}. Public flight logs~\cite{busetto2026nanodrone,ullah2026nanobench} let us fix the actuator of a specific vehicle. Crazyflow~\cite{schuck2026crazyflow} is the primary simulator; PyBullet~\cite{panerati2021learning,coumans2021pybullet} and MuJoCo~\cite{todorov2012mujoco,tayal2026mujocodrones} serve as cross-engine checks. Our statistics follow recommendations for few-seed RL evaluation~\cite{henderson2018matters,agarwal2021precipice}.
+
+\section{SETUP AND METHOD}
+\textbf{Task and actuator.} The 100\,Hz policy tracks a reference for 10\,s in Crazyflow~\cite{schuck2026crazyflow}; only the command-to-rotor path is changed: $y_t=\lambda\,c_{t-d}+(1-\lambda)\,y_{t-1}$ with $d$ delay steps of 10\,ms and a first-order lag $\tau$ that sets $\lambda$. The identified vehicle has $(d,\tau)=(1,30\,\mathrm{ms})$, while Crazyflow's native motor is about twice as slow (57/62\,ms rise/fall). The grid is $d\in\{0..3\}\times\tau\in\{0,15,30,45,60,80\}$\,ms (24 cells), containing the measured cell $(1,30)$ and the two native anchors $(1,60)$, $(2,60)$ (Fig.~\ref{fig:actuator}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_actuator}
+\caption{Illustrative response of the actuator model to a command step in four grid cells (first-order lag, $\lambda=1-e^{-\Delta t/\tau}$, $\Delta t=10$\,ms). Larger $d$ and $\tau$ postpone the effect of a command by several control steps, which a history of past commands can help to infer.}
+\label{fig:actuator}
+\end{figure}
+
+\textbf{Metrics.} The \emph{flyable region} $\mathcal R$ counts cells with completion $\ge0.9$. The \emph{precise region} also requires tracking RMSE $\le10$\,cm (post-hoc threshold, fixed before its first use on a new split). RMSE is taken over completed episodes at the measured cell; grid-mean completion is a threshold-free companion.
+
+\textbf{Policy.} The observation is $o_t=[s_t,\,a_{t-1},\dots,a_{t-\NH}]$ with $s_t\in\mathbb R^{21}$ and four motor commands per past step, newest first ($21+4\NH$ inputs); no rotor-speed measurement is given. Controls separate content from size: a hover-filled history of equal length (G3b) and $\NH{=}1$ plus rotor speed (G2). PPO~\cite{schulman2017ppo,raffin2021sb3}, MLP head $64{\times}64$, 1M steps on the identified actuator unless stated (a DR arm and a slow-plant oracle are references), seeds 100--104.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,>=Stealth,scale=0.92,transform shape,
+ bx/.style={draw,rounded corners=1.5pt,align=center,minimum height=0.5cm,inner sep=2pt}]
+\node[bx,fill=blue!6,text width=1.2cm] (s1) at (-0.9,0) {$s_t$ (21)};
+\node[bx,fill=orange!12,text width=1.6cm] (h1) at (0.9,0) {$a_{t-1..t-N_H}$\\($4N_H$)};
+\node[bx,fill=gray!10,text width=2.4cm] (m1) at (0,-1.9) {concat $\rightarrow$ 64 $\rightarrow$ 64};
+\node[bx,fill=green!8,text width=1.2cm] (o1) at (0,-2.7) {4 motors};
+\draw[->] (s1.south)--(m1.north west); \draw[->] (h1.south)--(m1.north east); \draw[->] (m1)--(o1);
+\node[font=\scriptsize\bfseries] at (0,0.75) {MLP (flat)};
+\node[bx,fill=blue!6,text width=1.2cm] (s2) at (4.0,0) {$s_t$ (21)};
+\node[bx,fill=orange!12,text width=1.6cm] (h2) at (5.9,0) {$a_{t-1..t-N_H}$\\$4\times N_H$};
+\node[bx,fill=red!10,text width=1.8cm] (cv) at (5.9,-0.95) {Conv1d (k=4)\\tanh, flatten};
+\node[bx,fill=gray!10,text width=2.4cm] (m2) at (4.95,-1.9) {concat $\rightarrow$ 64 $\rightarrow$ 64};
+\node[bx,fill=green!8,text width=1.2cm] (o2) at (4.95,-2.7) {4 motors};
+\draw[->] (h2)--(cv); \draw[->] (cv.south)--(5.6,-1.65); \draw[->] (s2.south)--(4.4,-1.65); \draw[->] (m2)--(o2);
+\node[font=\scriptsize\bfseries] at (4.95,0.75) {Conv1D (G6)};
+\end{tikzpicture}
+\caption{Policy input stage. Left: flat concatenation of the history (MLP). Right: Conv1D encoder on the $4\times\NH$ history tensor; $s_t$ bypasses it. The head and PPO setup are identical.}
+\label{fig:arch}
+\end{figure}
+
+\textbf{Conv1D encoder (G6).} One Conv1d layer (kernel 4, no padding, tanh) acts on the history tensor, the flattened output is concatenated with $s_t$, and the same head follows (Fig.~\ref{fig:arch}); actor and critic have separate encoders. Channels are fixed by matching the MLP parameter count within 5\% (Conv-16: 5 channels, 19\,955 vs.\ 19\,657 parameters; Conv-8: 6 channels, 15\,509 vs.\ 15\,561), with no architecture search. At $\NH{=}16$ it yields 65 features from 64 history values: a weight-shared special case of the first MLP layer, not a compression, so any effect is an inductive-bias effect.
+
+\textbf{Protocol.} Each stage was designed after seeing the previous one. Hypotheses, tests and reading rules were frozen in code before each stage; actors were frozen by SHA-256 before a new test split (test$_4$--test$_8$, 30 episodes per cell and seed, 3600 per arm) was opened once; checkpoints are selected on validation only. Tests are paired by seed (5 seeds): bootstrap CI~\cite{efron1994bootstrap} ($10^4$ resamples), one-sample $t$-test, Holm correction~\cite{holm1979simple} within a family. A result is \emph{confirmed} only if the CI excludes 0, at least 4/5 seeds agree and $p_\mathrm{Holm}<0.05$. With five seeds no sign-flip $p$ falls below 0.0625, so it is not used for confirmation.
+
+\section{RESULTS}
+Tables~\ref{tab:g3}--\ref{tab:g6} give the results of every stage G1--G6, and Table~\ref{tab:ledger} lists the tests.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Primary tests of every stage, paired by seed. $\Delta$ is the mean seed-wise difference and $+/n$ the number of seeds with a positive difference. N/A: no Holm-adjusted $p$ (tolerance rule) or no per-seed count (rank correlation). G4 used validation data only; G1 and G2 selected $\NH{=}8$ and are not tests.}
+\label{tab:ledger}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llp{4.0cm}lcccl@{}}
+\toprule
+Stage & Split & Test & $\Delta$ & 95\% CI & $+/n$ & $p_\mathrm{Holm}$ & Result \\
+\midrule
+G3  & test$_4$ & Region, $\NH{=}8-\NH{=}1$ & $+5.0$ cells & [3.8, 6.2] & 5/5 & 0.004 & Confirmed \\
+G3b & test$_5$ & Region, $\NH{=}8-$hover-filled & $+5.2$ cells & [3.8, 6.6] & 5/5 & 0.006 & Confirmed \\
+G4  & val$_4$ & Probe $R^2$, $\NH{=}8-\NH{=}1$ / hover-filled & $+0.101$ / $+0.134$ & [0.083, 0.120] / [0.097, 0.166] & 5/5 & 0.002 & Confirmed \\
+G4  & val$_4$ & Region, PyBullet / MuJoCo & $+5.6$ / $+5.2$ & [4.8, 6.4] / [4.0, 6.2] & 5/5 & 0.001 & Confirmed \\
+G4c & test$_6$ & RMSE cost, 1M$-$2M & $+2.70$ cm & [1.40, 3.90] & 5/5 & 0.039 & Confirmed \\
+G4c & test$_6$ & Region, $\NH{=}8-\NH{=}1$ at 2M & $+1.4$ cells & [0.2, 2.8] & 3/5 & 0.135 & Not confirmed \\
+G5  & test$_7$ & $\rho(T_\mathrm{eff},W^\star)$ & $+0.61$ & [0.52, 0.71] & N/A & $<$0.001 & Confirmed \\
+G5  & test$_7$ & Completion slope per $\log_2\NH$ & $+0.076$ & [0.064, 0.086] & 5/5 & $<$0.001 & Confirmed \\
+G6  & test$_8$ & RMSE, MLP-16$-$Conv-16 & $+7.5$ cm & [5.6, 9.7] & 5/5 & 0.005 & Confirmed \\
+G6  & test$_8$ & Precise region, Conv-16$-$MLP-16 & $+4.4$ cells & [0.2, 8.6] & 3/5 & 0.135 & Not confirmed \\
+G6  & test$_8$ & Region, Conv-16$-$MLP-16 (tolerance $-2$) & $-7.6$ cells & [$-$9.6, $-$5.6] & 0/5 & N/A & Fails \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_heat}
+\caption{Completion rate on the delay--lag grid, test$_8$, mean of five seeds (orange outline: flyable cell; green circle: measured actuator). The 16-step MLP history flies the slow-lag cells that $\NH{=}1$ and the Conv1D encoder lose.}
+\label{fig:heat}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig_frontier}
+\caption{(a) Flyable region against RMSE at the measured actuator (test$_8$; large markers: seed mean, small: seeds; labels: $\NH$, C: Conv1D). (b) Smallest history length that flies each cell against $T_\mathrm{eff}$ (test$_7$, MLP; triangles: no $\NH\le16$ flies the cell).}
+\label{fig:frontier}
+\end{figure*}
+
+
+
+
+
+\textbf{Screening (G1--G2).} In Table~\ref{tab:g3}, the region grows with $\NH$ (8.5, 9.0, 12.5, 16.5 cells for $\NH=1,4,8,16$), but $\NH{=}16$ raised the error to 10.9\,cm, beyond the 1\,cm tolerance preset for G1, so the rule selected $\NH{=}8$. The hover-filled control (9.5 cells) and rotor-speed input (9.5) did not widen the region; DR covered 19.5 cells at 9.4\,cm and was kept as a reference arm.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Main results of stages G1--G4c. G1--G2 are validation screening (seeds 0 and 1, 20 episodes per cell); G3, G3b and G4c are confirmation splits (seeds 100--104, 30 episodes per cell). Values are means over seeds; RMSE is at the measured actuator.}
+\label{tab:g3}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Stage & Arm & Region & RMSE (cm) \\
+\midrule
+G1 & $\NH{=}1$ & 8.5 & 3.2 \\
+G1 & $\NH{=}4$ & 9.0 & 2.8 \\
+G1 & $\NH{=}8$ & 12.5 & 3.5 \\
+G1 & $\NH{=}16$ & 16.5 & 10.9 \\
+G1 & $\NH{=}8$, slow-plant oracle & 17.0 & 7.3 \\
+G2 & $\NH{=}8$, hover-filled & 9.5 & 2.8 \\
+G2 & $\NH{=}1$ + rotor speed & 9.5 & 2.4 \\
+G2 & $\NH{=}8$ + measured DR & 19.5 & 9.4 \\
+\midrule
+G3 (test$_4$) & $\NH{=}1$ & 9.4 & 2.3 \\
+ & $\NH{=}8$ & 14.4 & 5.6 \\
+ & $\NH{=}8$ + measured DR & 19.2 & 12.3 \\
+ & $\NH{=}8$, slow-plant oracle & 18.6 & 8.8 \\
+G3b (test$_5$) & $\NH{=}1$ & 8.8 & 2.3 \\
+ & $\NH{=}8$, hover-filled & 8.6 & 2.4 \\
+ & $\NH{=}8$ & 13.8 & 6.0 \\
+G4c (test$_6$) & $\NH{=}1$, 1M steps & 8.6 & 2.6 \\
+ & $\NH{=}8$, 1M steps & 12.8 & 6.3 \\
+ & $\NH{=}1$, 2M steps & 8.6 & 2.3 \\
+ & $\NH{=}8$, 2M steps & 10.0 & 3.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\textbf{Content of the history (G3, G3b).} On test$_4$, $\NH{=}8$ flies 14.4 cells against 9.4 for $\NH{=}1$ ($+5.0$, CI 3.8--6.2, 5/5, $p_\mathrm{Holm}{=}0.004$) at 5.6 vs.\ 2.3\,cm error ($+3.3$\,cm, $p_\mathrm{Holm}{=}0.031$). On test$_5$ the hover-filled control, same input size, flies 8.6 cells: $5.2$ fewer than the real history (CI 3.8--6.6, $p_\mathrm{Holm}{=}0.006$) and equal to $\NH{=}1$ ($-0.2$). The DR and slow-plant arms in Table~\ref{tab:g3} are references, not nominal-plant competitors.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{G4 (validation): linear-probe $R^2$ of the applied motor state from the last hidden layer, and flyable region when the same Crazyflow-trained actors run in each simulator (mean of 5 seeds). \textemdash: arm not run in the other simulators.}
+\label{tab:g4}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm & Probe $R^2$ & Crazyflow & PyBullet & MuJoCo \\
+\midrule
+$\NH{=}1$ & 0.53 & 8.8 & 8.4 & 8.6 \\
+$\NH{=}8$, hover-filled & 0.49 & \textemdash & \textemdash & \textemdash \\
+$\NH{=}8$ & 0.63 & 13.8 & 14.0 & 13.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Mechanism and engines (G4).} The probe reads the applied motor state better for $\NH{=}8$ than for $\NH{=}1$ ($R^2$ gain $+0.10$, CI 0.08--0.12) and than for the hover-filled control ($+0.13$), both 5/5 (Table~\ref{tab:g4}). The region gain is $+5.6$ cells in PyBullet and $+5.2$ in MuJoCo (5/5). These are re-executions of actors trained in one simulator, not independent trainings.
+
+\textbf{Training budget (G4c).} Continuing to 2M steps cuts the $\NH{=}8$ RMSE cost over $\NH{=}1$ by 2.70\,cm (confirmed; exact seed means, so it differs slightly from the rounded Table II values; CI 1.40--3.90, $p_\mathrm{Holm}{=}0.039$) but shrinks the region from 12.8 to 10.0 cells; the region advantage over $\NH{=}1$ at 2M is not confirmed ($+1.4$, CI 0.2--2.8, 3/5, $p_\mathrm{Holm}{=}0.135$). Later stages therefore use one fixed 1M budget.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{G5 (test$_7$): dose--response in history length (1M steps, MLP; $\NH{=}1,8$ are G3 actors re-evaluated).}
+\label{tab:g5}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\NH$ & Region & Compl. & RMSE (cm) \\
+\midrule
+1 & 9.4 & 0.478 & 2.5 \\
+2 & 9.8 & 0.481 & 2.9 \\
+4 & 10.2 & 0.502 & 3.5 \\
+8 & 14.4 & 0.641 & 6.4 \\
+12 & 15.0 & 0.673 & 15.8 \\
+16 & 17.2 & 0.794 & 10.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Window law (G5).} Region rises from 9.4 to 17.2 cells as $\NH$ goes 1$\to$16 while RMSE rises from 2.5 to 10.9\,cm (Table~\ref{tab:g5}, Fig.~\ref{fig:frontier}a); $\NH{=}12$ is non-monotone. The slope of grid-mean completion per doubling of $\NH$ is $+0.076$ (CI 0.064--0.086, 5/5, confirmed). For each cell we took the smallest $\NH$ that flies it ($W^\star$; 16 of 24 cells informative, eight not flown by any $\NH\le16$). With $T_\mathrm{eff}=10\,d+\tau$, Spearman $\rho(T_\mathrm{eff},W^\star)=+0.61$ (CI 0.52--0.71, confirmed; Fig.~\ref{fig:frontier}b).
+
+
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{G6 (test$_8$): MLP and Conv1D arms, mean of seeds 100--104, 1M steps. Precise: flyable cells with RMSE $\le10$\,cm. Conv-$k$ is the convolutional encoder with $\NH{=}k$.}
+\label{tab:g6}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm & Region & Precise & RMSE (cm) & Compl. \\
+\midrule
+MLP $\NH{=}1$ & 9.2 & 9.2 & 2.3 & 0.48 \\
+MLP $\NH{=}2$ & 9.8 & 9.8 & 2.7 & 0.48 \\
+MLP $\NH{=}4$ & 10.4 & 10.0 & 3.2 & 0.51 \\
+MLP $\NH{=}8$ & 14.6 & 12.0 & 5.4 & 0.64 \\
+MLP $\NH{=}12$ & 14.8 & 0.0 & 13.6 & 0.68 \\
+MLP $\NH{=}16$ & 17.8 & 5.8 & 9.5 & 0.80 \\
+\midrule
+Conv-8 & 11.0 & 10.0 & 3.1 & 0.54 \\
+Conv-16 & 10.2 & 10.2 & 2.0 & 0.53 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Architecture (G6).} The MLP arms re-run on the fresh split reproduce G5 (from 17.2 to 17.8 cells at $\NH{=}16$ and from 9.4 to 9.2 at $\NH{=}1$). Conv-16 against MLP-16 (primary family, Holm 2): RMSE is lower by 7.5\,cm (CI 5.6--9.7, 5/5, $p_\mathrm{Holm}{=}0.005$, confirmed) but the flyable region is smaller by 7.6 cells (CI $-9.6$ to $-5.6$, 0/5), so the tolerance of at most 2 cells lost fails. The precise region is larger by 4.4 cells, not confirmed (CI 0.2--8.6, 3/5, $p_\mathrm{Holm}{=}0.135$); the 10\,cm threshold is a cliff for MLP-16 (9.5\,cm). In the secondary family Conv-8 vs.\ MLP-8 shows the same direction (RMSE $-2.3$\,cm, 5/5, CI 0.9--3.8) but $p_\mathrm{Holm}{=}0.10$: not confirmed, and not read as ``no effect''. Fig.~\ref{fig:heat} shows Conv-16 collapsing toward the $\NH{=}1$ pattern. Conv-16 is statistically indistinguishable from $\NH{=}1$ in error ($+0.3$\,cm, CI $-0.3$ to 0.9) and gains 0.056 in grid-mean completion (CI 0.020--0.091, 5/5); this was not pre-registered and we do not call it a frontier shift. Evaluating the MLP actors in PyBullet and MuJoCo on test$_8$ (Fig.~\ref{fig:xsim}), the completion slope per doubling of $\NH$ is $+0.078$ and $+0.079$ (both 5/5), against $+0.076$ in Crazyflow.
+
+
+
+
+
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_xsim}
+\caption{Cross-simulator check with the same Crazyflow-trained actors. (a) Flyable region in Crazyflow (CF), PyBullet (PB) and MuJoCo (MJ), validation split. (b) Completion slope per doubling of $\NH$ with 95\% CI (CF: G5; PB, MJ: G6 re-execution of the MLP actors).}
+\label{fig:xsim}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_alpha}
+\caption{Post-hoc analysis: rank correlation between $T_\mathrm{eff}(\alpha)$ and $W^\star$ as the delay weight $\alpha$ grows (16 informative cells). Markers: $\alpha=0,1,2$. The curve is still rising at the edge of the search range.}
+\label{fig:alpha}
+\end{figure}
+
+\textbf{Post-hoc hypothesis (not tested on new data).} We asked whether delay steps count more than their nominal 10\,ms, using $T_\mathrm{eff}(\alpha)=\alpha\,10\,d+\tau$ on the same 16 cells. The correlation (Fig.~\ref{fig:alpha}) rises from 0.37 ($\alpha{=}0$) to 0.61 ($\alpha{=}1$) and 0.81 ($\alpha{=}2$); the maximizing $\alpha$ lies at the edge of our search grid ($\alpha{=}3$), with a bootstrap lower bound of 1.6. $\alpha$ is bounded below, not identified; a new split is needed.
+
+\section{DISCUSSION AND LIMITATIONS}
+Across three axes (history length, training budget, encoder) every gain in flyable region came with a loss in tracking precision, and no tested setting reached high region and low RMSE together. The probe, the control and the window trend support that the history helps because it carries motor-state information a single past command lacks. Why the Conv1D encoder loses robustness is unknown; our untested hypothesis is that local shared filters make the policy behave like a short-history one.
+
+The study has clear limits. Everything is simulated, so ``flyable'' is relative to a simulated actuator and nothing here is evidence of hardware transfer. With five seeds, the exact sign-flip $p$ cannot go below 0.0625, and the 10\,cm threshold and the $\alpha$ analysis are post-hoc. The stages were designed one after another, so the sequence is not a single pre-registered study. The Conv result concerns one configuration (one layer, kernel 4, 1M steps, no tuning) and says nothing about temporal encoders in general. The $\NH{=}8$ and $\NH{=}16$ policies had not converged at 1M steps (G4c), so the frontier is specific to this budget. Finally, the cross-engine check re-executes the same MLP actors rather than training them again in each engine.
+
+\section{CONCLUSION}
+History length acts as a control knob for a robustness--precision trade-off, not a free improvement. In a motor-level PPO policy, a longer history widens the set of tolerable actuators and degrades tracking precision; the window needed grows with actuator latency, and neither more training nor a Conv1D encoder removes the trade-off in the settings we tested. The widening reproduces in PyBullet and MuJoCo.
+
+Next steps are training to convergence, other temporal encoders, testing the delay weighting on new data, and flight on the real Crazyflie 2.1 Brushless.

@@ -1,0 +1,17 @@
+run,family,split,rows_raw,dur_raw_s,flying_frac_raw,vbat_start,vbat_end,main_run,rows_main,dur_main_s,raw_offset,align_corr,motor_offset,rpm_shift,motor_corr,second_raw,motor_margin,ambiguous
+chirp_20251017_run1,chirp,fit,6533,65.32,1.0,3.639,3.673,chirp_20251017_run1,6000.0,59.99,252.0,1.0,252.0,0.0,0.996,chirp_20251017_run3,0.076,False
+chirp_20251017_run2,chirp,fit,6505,65.04,1.0,3.587,3.626,chirp_20251017_run2,6000.0,59.99,247.0,1.0,247.0,0.0,0.997,chirp_20251017_run3,0.091,False
+chirp_20251017_run3,chirp,fit,6481,64.8,1.0,3.56,3.563,chirp_20251017_run3,6000.0,59.99,247.0,1.0,246.0,-1.0,0.996,chirp_20251017_run1,0.076,False
+chirp_20251017_run4,chirp,val,6490,64.89,1.0,3.967,3.9,chirp_20251017_run4,6000.0,59.99,250.0,1.0,250.0,0.0,0.996,chirp_20251017_run3,0.079,False
+melon_20251017_run1,melon,test,6995,69.94,1.0,3.782,3.745,melon_20251017_run1,6499.0,64.98,247.0,1.0,247.0,0.0,0.996,melon_20251017_run2,0.08,False
+melon_20251017_run2,melon,test,6994,69.93,1.0,3.893,3.816,melon_20251017_run2,6499.0,64.98,243.0,1.0,241.0,-2.0,0.996,melon_20251017_run1,0.08,False
+melon_20251017_run3,melon,test,6983,69.82,1.0,3.753,3.71,melon_20251017_run3,6499.0,64.98,249.0,1.0,249.0,0.0,0.997,melon_20251017_run1,0.138,False
+random_20251017_run1,random,fit,6419,64.18,1.0,3.832,3.621,random_20251017_run1,6000.0,59.99,254.0,1.0,253.0,-1.0,0.993,random_20251017_run3,0.09,False
+random_20251017_run2,random,fit,6538,65.37,1.0,3.702,3.695,random_20251017_run2,6000.0,59.99,250.0,1.0,250.0,0.0,0.993,random_20251017_run4,0.062,False
+random_20251017_run3,random,fit,6597,65.96,1.0,3.61,3.636,random_20251017_run3,6000.0,59.99,249.0,1.0,248.0,-1.0,0.993,random_20251017_run1,0.09,False
+random_20251017_run4,random,val,6602,66.01,1.0,3.547,3.584,random_20251017_run4,5999.0,59.98,254.0,1.0,254.0,0.0,0.994,random_20251017_run2,0.065,False
+square_20251017_run1,square,fit,6973,69.72,0.475,3.953,3.787,square_20251017_run1,1900.0,18.99,4906.0,1.0,4903.0,-3.0,0.997,square_20251017_run2,0.108,False
+square_20251017_run2,square,fit,2310,23.09,1.0,3.731,3.615,square_20251017_run2,1900.0,18.99,239.0,1.0,239.0,0.0,0.995,square_20251017_run1,0.105,False
+square_20251017_run3,square,fit,2495,24.94,1.0,3.607,3.673,square_20251017_run3,1900.0,18.99,244.0,1.0,244.0,0.0,0.998,square_20251017_run4,0.077,False
+square_20251017_run4,square,val,2499,24.98,1.0,3.576,3.652,square_20251017_run4,1900.0,18.99,249.0,1.0,247.0,-2.0,0.997,square_20251017_run3,0.076,False
+square_20251017_run5,square,raw_only_fit,2484,24.83,1.0,3.558,3.631,,,,,,,,,,,

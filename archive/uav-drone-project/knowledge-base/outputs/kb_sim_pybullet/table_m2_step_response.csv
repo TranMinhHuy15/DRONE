@@ -1,0 +1,7 @@
+,delay_up_ms,tau_up_ms,delay_down_ms,tau_down_ms
+conv/PYB,0.0,0.5,0.0,0.5
+phys/PYB,0.0,0.5,0.0,0.5
+conv/DYN,0.0,0.5,0.0,0.5
+conv/PYB_DRAG,0.0,0.5,0.0,0.5
+conv/PYB_GND,0.0,0.5,0.0,0.5
+conv/PYB_GND_DRAG_DW,0.0,0.5,0.0,0.5

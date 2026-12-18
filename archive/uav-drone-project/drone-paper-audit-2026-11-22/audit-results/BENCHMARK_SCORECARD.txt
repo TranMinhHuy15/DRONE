@@ -1,0 +1,124 @@
+BENCHMARK SCORECARD - 22/11/2026
+Published values below are source-paper results; P0 scores are recomputed from supplied xeval JSON.
+The proposed common protocol is a design recommendation and has not generated new simulator results.
+
+PAPER MODEL-PREDICTION BASELINES (50 steps = 0.5 s at 100 Hz)
+Model | IDSIA p50 (m) | IDSIA sum_h1:50 (m) | NanoBench p50 (m) | NanoBench sum_h1:50 (m)
+Naive | 0.6797 | 17.7878 | 0.2866 | 7.3866
+Physics | 0.1269 | 2.3223 | 0.6364 | 10.9641
+Residual | 0.1712 | 4.0519 | 0.2282 | 5.6810
+Phys+Res | 0.1119 | 2.3625 | 0.2621 | 4.4071
+LSTM | 0.2572 | 5.9711 | 0.2562 | 5.9194
+
+The two datasets use different hardware and input signals. Baseline models are trained/calibrated per paper.
+Naive IDSIA is reproduced by this project; three-simulator prediction scores are NOT YET AVAILABLE.
+
+P0 TRANSFER SCORE: average success over six off-diagonal cells. One training seed, 10 validation episodes/cell.
+src/conv/rpm: 0.00%
+src/conv/ctbr: 33.33%
+src/phys/rpm: 16.67%
+src/phys/ctbr: 33.33%
+tgt/conv/rpm: 16.67%
+tgt/conv/ctbr: 66.67%
+tgt/phys/rpm: 50.00%
+tgt/phys/ctbr: 66.67%
+
+TARGET-CALIBRATED CONV MATRIX
+Source/action | pyb | mj | cf | off-diagonal score
+pyb/rpm | 100% | 0% | 0% | 0%
+pyb/ctbr | 100% | 100% | 0% | 50%
+mj/rpm | 0% | 100% | 0% | 0%
+mj/ctbr | 100% | 100% | 0% | 50%
+cf/rpm | 100% | 0% | 100% | 50%
+cf/ctbr | 100% | 100% | 100% | 100%
+
+COMMON EVALUATION CONTRACT (PROPOSED)
+{
+  "status": "PROPOSED common evaluation contract; not implemented by this script",
+  "primary": "Mean success percentage over the six off-diagonal source-target cells, fixed task/action/calibration/config",
+  "current_primary_condition": {
+    "task": "hover",
+    "action": [
+      "rpm",
+      "ctbr"
+    ],
+    "calibration": "tgt",
+    "target_config": "conv"
+  },
+  "future_confirmatory": {
+    "training_seeds": 5,
+    "episodes_per_cell_per_seed": 50,
+    "split": "held-out test",
+    "statistics": "Mean and confidence interval across training seeds; evaluation conditions paired across simulators"
+  },
+  "hover": {
+    "duration_s": 10,
+    "reference_m": [
+      0,
+      0,
+      1
+    ],
+    "success": "Complete episode without crash and all position errors <0.1 m in final 2 s",
+    "tracking_error_window_s": [
+      5,
+      10
+    ]
+  },
+  "figure8": {
+    "status": "PROPOSED extension based on blueprint; no current P0 result",
+    "period_s": 8,
+    "duration_s": 16,
+    "reference": "p(t)=[sin(2*pi*t/8),0.5*sin(4*pi*t/8),1] m",
+    "evaluation_window_s": [
+      8,
+      16
+    ],
+    "success": "Complete episode without crash and ADE in second cycle <0.2 m"
+  },
+  "crash": "z<0.05 m OR tilt>80 deg OR position error>2 m",
+  "rates_Hz": {
+    "policy": 100,
+    "controller": 500,
+    "physics": 1000
+  },
+  "ancillary_policy_metrics": [
+    "completed-episode 3D position RMSE",
+    "ADE",
+    "P95 position error",
+    "crash rate",
+    "time to failure"
+  ],
+  "prediction": {
+    "data_tracks": [
+      "IDSIA CF2.1 brushless",
+      "NanoBench brushed CF2.1"
+    ],
+    "sampling_Hz": 100,
+    "horizons": [
+      1,
+      10,
+      50
+    ],
+    "windows": "Main project score uses fixed 50-step windows wholly within each flight; paper-reproduction protocol is reported separately.",
+    "baselines": "Rerun baselines on the exact project test manifest. Published table values are references, not interchangeable with scores on a different released subset.",
+    "primary": "Position MAE at h=50",
+    "normalized": "MAE_p50(model)/MAE_p50(naive), evaluated on same dataset and protocol",
+    "secondary": [
+      "MAE_p(h)",
+      "MAE_v(h)",
+      "MAE_SO3(h)",
+      "MAE_omega(h)",
+      "cumulative MAE over horizons 1..50"
+    ]
+  },
+  "outputs": [
+    "per_episode_results",
+    "transfer_success_3x3 with confidence intervals",
+    "tracking_error_table",
+    "real_data_prediction_error_by_horizon",
+    "compute_table with hardware/batch/rates/JIT metadata"
+  ]
+}
+
+Prediction fidelity and policy success answer different questions. The primary ranking is transfer success;
+prediction error is a separately reported validation axis. No arbitrary weighted sum is used.

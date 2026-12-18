@@ -1,0 +1,13 @@
+type,có PID,tổng
+circle,9,9
+figure_eight,7,8
+helix,9,10
+hover_until_landing,2,2
+linear_ramp,3,3
+lissajous,2,2
+multisine_sysid,2,2
+oval,8,8
+random_waypoints,2,2
+staircase_climb,1,1
+star,3,9
+trefoil,14,28

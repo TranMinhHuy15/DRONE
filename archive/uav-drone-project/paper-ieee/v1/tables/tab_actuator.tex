@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Command-to-rotor-speed dynamics of the vehicle and default motor models of three simulators. One delay step is 10\,ms; --: no separate delay in the model.}
+\label{tab:actuator}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Model & $d$ (steps) & $\tau$ (ms) & Form \\
+\midrule
+Vehicle (identified) & 1 & 30 & lag + delay, $R^2{=}0.93$ \\
+gym-pybullet-drones~\cite{panerati2021learning} & 0 & 0 & instantaneous \\
+MuJoCo-Drones-Gym~\cite{tayal2026mujocodrones} & 0 & 0 & instantaneous \\
+Crazyflow~\cite{schuck2026crazyflow} & -- & 57/62 & lag, rise/fall \\
+\bottomrule
+\end{tabular}
+\end{table}

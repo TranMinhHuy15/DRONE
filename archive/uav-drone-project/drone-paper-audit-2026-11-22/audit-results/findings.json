@@ -1,0 +1,79 @@
+[
+  {
+    "id": "F01",
+    "severity": "Cần sửa trước phép thử 50 Hz",
+    "location": "<a href=\"../archives/drone-xsim_nb06_2026-11-22/drone-xsim_nb06_2026-11-22/drone-xsim/experiments/evaluate.py\"><code>experiments/evaluate.py:25</code></a>",
+    "observation": "Evaluator cố định thời gian bằng số bước/100 và yêu cầu ít nhất 1000 bước để thành công. Một episode 10 giây ở 50 Hz chỉ có 500 bước. Audit dựng trường hợp bám chính xác, không crash, vẫn nhận success=False.",
+    "action": "Lưu policy_freq hoặc dt thực vào env; dùng dt đó cho timestamp, dùng env.max_steps cho độ dài episode và cửa sổ 2 giây cuối. Thêm phép kiểm tra lý tưởng ở cả 50/100 Hz. P0 hiện tại ở 100 Hz không bị lỗi này."
+  },
+  {
+    "id": "F02",
+    "severity": "Giới hạn diễn giải transfer",
+    "location": "<a href=\"../archives/drone-xsim_nb06_2026-11-22/drone-xsim_nb06_2026-11-22/drone-xsim/envs/xsim_gym.py\"><code>envs/xsim_gym.py:78</code></a>",
+    "observation": "Với src-calib RPM, PyBullet chỉ cho 11574.74–17362.12 RPM; Crazyflow cần khoảng 19217.21 RPM để hover. Lực đẩy tối đa ở đích chỉ bằng 0.8050 lần trọng lượng. Do đó ô pyb→cf/src đã có giới hạn điều khiển đủ để giải thích thất bại, chưa cần giả thuyết motor lag.",
+    "action": "Giữ kết quả src-calib nhưng gắn cờ action-envelope feasibility. Phân tích độ nhạy vật lý trên tập cấu hình có điểm hover khả thi; báo riêng src/tgt calibration và cấu hình matched. Không quy mọi ô crash cho motor lag."
+  },
+  {
+    "id": "F03",
+    "severity": "Giả định deployment cần công bố",
+    "location": "<a href=\"../archives/drone-xsim_nb06_2026-11-22/drone-xsim_nb06_2026-11-22/drone-xsim/envs/xsim_gym.py\"><code>envs/xsim_gym.py:49</code></a>; <a href=\"../archives/drone-xsim_nb06_2026-11-22/drone-xsim_nb06_2026-11-22/drone-xsim/xsim_core/controllers/rate.py\"><code>xsim_core/controllers/rate.py:28</code></a>",
+    "observation": "CTBR luôn dùng dấu yaw của plant đích trong mixer, kể cả src-calib. RPM truyền trực tiếp lệnh từng motor. Kết quả CTBR chịu được chirality vì vậy bao gồm lợi ích của mixer biết cấu hình đích.",
+    "action": "Đây là lựa chọn hợp lệ cho firmware biết khung drone, không phải lỗi triển khai. Gọi rõ vehicle-aware controller transfer; chỉ gọi strict frozen-source transfer khi đóng băng toàn bộ phần đó. Chốt lựa chọn trước P1."
+  },
+  {
+    "id": "F04",
+    "severity": "Cần sửa diễn giải paper",
+    "location": "Notebook 07, mục 13",
+    "observation": "Câu “Paper Crazyflow chỉ đánh giá controller cổ điển” không đúng với bản v3 đã đọc. Paper có PPO, BPTT, điều khiển rotor và triển khai trên drone thật. Table 1 riêng nó dùng controller cổ điển để đo sim-to-real gap.",
+    "action": "Pin phiên bản paper. Tách Table 1 (paired sim-real RMS), trajectory-tracking RL ngoài đời, và P0 hover trong sim thành các hạng mục khác nhau. Không so mm hoặc thời gian giữa những hạng mục khác điều kiện."
+  },
+  {
+    "id": "F05",
+    "severity": "Cần định nghĩa lại RMSE khi crash",
+    "location": "<a href=\"../archives/drone-xsim_nb06_2026-11-22/drone-xsim_nb06_2026-11-22/drone-xsim/experiments/evaluate.py\"><code>experiments/evaluate.py:28</code></a>",
+    "observation": "Episode crash trước 5 giây có RMSE NaN và bị nanmedian bỏ qua; crash sau 5 giây được tính trên đoạn ngắn hơn 5–10 giây. Audit có episode crash ở bước 600 vẫn nhận RMSE=0. Điều này không thay đổi success/crash, nhưng làm RMSE giữa các ô không cùng horizon.",
+    "action": "Báo full-horizon RMSE cho các episode hoàn tất cùng với coverage, failure rate và time-to-failure. Nếu cần điểm số cho mọi episode, định nghĩa trước một failure-aware metric. Giữ kết quả từng điều kiện đầu khi xeval, không chỉ aggregate."
+  },
+  {
+    "id": "F06",
+    "severity": "Công thức budget bị thấp",
+    "location": "Notebook 06 mục 5; notebook 07 mục 9",
+    "observation": "Ngân sách dùng số bước chia trung bình cộng SPS của RPM/CTBR. Thời gian đúng là tổng steps_i/SPS_i. Với artifact hiện tại, P1 30 run ×2M là khoảng 42.59 giờ train; công thức notebook cho khoảng 38.8 giờ. Riêng Crazyflow là 18.17 giờ thay vì 14.6.",
+    "action": "Tính riêng từng simulator/action rồi cộng thời gian. Cộng thêm eval, khởi tạo và dự phòng. DummyVecEnv chạy các env tuần tự; thêm CPU core không tự bảo đảm tăng tốc tuyến tính. Đây là ước lượng từ P0, không phải cam kết wall time."
+  },
+  {
+    "id": "F07",
+    "severity": "Guard của cổng G1 chưa nghiêm",
+    "location": "<a href=\"../archives/drone-xsim_nb06_2026-11-22/drone-xsim_nb06_2026-11-22/drone-xsim/tests/g1.py\"><code>tests/g1.py:247</code></a>",
+    "observation": "Khi thiếu simulator, G1 có thể trả PASS một phần và CLI vẫn exit 0 nếu không có dòng sai dự đoán. Notebook chỉ assert not_as_expected=0. Trong artifact hiện tại cả ba simulator đều có mặt; không có bằng chứng P0 đã bỏ qua simulator.",
+    "action": "Với full campaign, yêu cầu sims={pyb:true,mj:true,cf:true}, đủ các test bắt buộc và gate_G1 đúng bằng PASS. Phân biệt 85 passed với 94 as_expected. Ngưỡng dt-convergence đã được điều chỉnh ở P0; giữ lịch sử đó và đóng băng trước phép thử xác nhận."
+  },
+  {
+    "id": "F08",
+    "severity": "Provenance khi resume",
+    "location": "<a href=\"../archives/drone-xsim_nb06_2026-11-22/drone-xsim_nb06_2026-11-22/drone-xsim/experiments/run_train.py\"><code>experiments/run_train.py:74</code></a>",
+    "observation": "Run ID không chứa engine; config bị ghi trước khi load checkpoint và không kiểm tra hash code/controller/params. Thay engine hoặc code rồi resume có thể tạo run pha trộn. Với bundle hiện tại, code nhúng trong notebook và code archive khớp byte-for-byte; actor của cả sáu checkpoint cũng khớp NPZ chính xác.",
+    "action": "Lưu và so sánh immutable fingerprint khi resume: full Git SHA, project hash, params/phys_mods, action/controller, frequency, PPO config và normalization. Thay đổi quan trọng phải tạo run mới; lưu version của PyBullet thay vì chỉ “ok”."
+  },
+  {
+    "id": "F09",
+    "severity": "Nhãn chất lượng dữ liệu cần tách",
+    "location": "Notebook 01, mục 7",
+    "observation": "Audit xác nhận 107 CSV, 87 nội dung khác nhau, 20 bản trùng và 76 chuyến theo đúng rule hiện tại. Tuy nhiên EKF lệch Vicon không tự chứng minh Vicon hoặc dữ liệu động lực học hỏng. Ba file trefoil liên quan cũng có PWM ngoài miền; đó là lý do độc lập phải kiểm tra đầu vào motor, không phải chứng minh mọi tín hiệu đều hỏng.",
+    "action": "Dùng mask theo tín hiệu/task. Giữ lỗi estimator khi đánh giá Task 3; phân đoạn dữ liệu pin thay vì tự động bỏ cả chuyến. 76 là số được chọn theo rule dự án, không phải official split mới của paper."
+  },
+  {
+    "id": "F10",
+    "severity": "Bằng chứng còn thiếu cho mức paper",
+    "location": "IDSIA/NanoBench replay; P1",
+    "observation": "Naive IDSIA đã tái lập, nhưng chưa có bảng open-loop error của chính ba simulator trên IDSIA, cũng chưa có paired closed-loop NanoBench replay. P0 chỉ có một training seed, task hover, 10–20 điều kiện đầu validation. Đây đúng là pilot, chưa phải đánh giá xác nhận hay kiểm chứng sim-to-real policy.",
+    "action": "Hoàn tất evaluator và feasibility trước; chạy replay mô hình theo phần cứng đúng, giữ raw timestamp làm kết quả chính. Sau đó mở tracking và nhiều seed. Không cần xem hover 150k thành công là thất bại chỉ vì paper khác dùng task khó hơn."
+  },
+  {
+    "id": "F11",
+    "severity": "Thiếu thành phần đóng gói upstream",
+    "location": "NanoBench @934a1ab, benchmarks/task1_sysid",
+    "observation": "Task 1 được commit dưới dạng gitlink 1038275426ba41135ac35afb1d8597c757b032b0 nhưng thiếu .gitmodules. Đã tìm được commit đó thuộc repo IDSIA công khai và phục hồi code đúng SHA. Tuy nhiên tại commit này không có run_nanobench_sysid.py mà README NanoBench hướng dẫn chạy; đây là code IDSIA cũ, không phải bộ wrapper NanoBench đầy đủ.",
+    "action": "Ghi rõ baseline Task 1 chưa tái lập được bằng đúng hướng dẫn phát hành. Nếu cần so Task 1, phải có script chuyển đổi/split/wrapper tương ứng hoặc tự cài lại và công bố khác biệt. Điều này không ngăn dùng CSV NanoBench cho benchmark độc lập, và không phải lỗi implementation ba simulator của dự án."
+  }
+]

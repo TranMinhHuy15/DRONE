@@ -1,0 +1,111 @@
+{
+  "archive": "C:\\Users\\Admin\\Downloads\\drone-xsim_nb06_2026-11-22.zip",
+  "sha256": "2defab704a770ce126f6cdf9ee9ea2a5eb47f8373ee0bc01f40eb27bd9ed5a7e",
+  "zip_crc_ok": true,
+  "sb3_load": {
+    "torch": "2.14.1+cpu",
+    "sb3": "2.9.2",
+    "runs": {
+      "pyb_conv_rpm_s0": {
+        "models": {
+          "ckpt_100000.zip": {
+            "load_ok": true,
+            "timesteps": 100000,
+            "optimizer_parameter_states": 13,
+            "optimizer_finite": true,
+            "critic_exists": true,
+            "matching_vecnormalize_load_ok": true,
+            "obs_normalizer_count": 100016.0001
+          },
+          "ckpt_150000.zip": {
+            "load_ok": true,
+            "timesteps": 150000,
+            "optimizer_parameter_states": 13,
+            "optimizer_finite": true,
+            "critic_exists": true,
+            "matching_vecnormalize_load_ok": true,
+            "obs_normalizer_count": 150016.0001
+          },
+          "ckpt_20000.zip": {
+            "load_ok": true,
+            "timesteps": 20000,
+            "optimizer_parameter_states": 13,
+            "optimizer_finite": true,
+            "critic_exists": true,
+            "matching_vecnormalize_load_ok": true,
+            "obs_normalizer_count": 20008.0001
+          },
+          "ckpt_50000.zip": {
+            "load_ok": true,
+            "timesteps": 50000,
+            "optimizer_parameter_states": 13,
+            "optimizer_finite": true,
+            "critic_exists": true,
+            "matching_vecnormalize_load_ok": true,
+            "obs_normalizer_count": 50016.000100000005
+          },
+          "final.zip": {
+            "load_ok": true,
+            "timesteps": 151072,
+            "optimizer_parameter_states": 13,
+            "optimizer_finite": true,
+            "critic_exists": true,
+            "matching_vecnormalize_load_ok": true,
+            "obs_normalizer_count": 151088.0001
+          }
+        },
+        "vecnormalize_load_ok": true,
+        "normalization_exact_match": true,
+        "parity_observations": 2048,
+        "parity_max_absolute_error": 3.905849323970756e-07,
+        "critic_predictions_finite": true
+      },
+      "pyb_conv_ctbr_s0": {
+        "models": {
+          "ckpt_100000.zip": {
+            "load_ok": true,
+            "timesteps": 100000,
+            "optimizer_parameter_states": 13,
+            "optimizer_finite": true,
+            "critic_exists": true,
+            "matching_vecnormalize_load_ok": true,
+            "obs_normalizer_count": 100008.0001
+          },
+          "ckpt_150000.zip": {
+            "load_ok": true,
+            "timesteps": 150000,
+            "optimizer_parameter_states": 13,
+            "optimizer_finite": true,
+            "critic_exists": true,
+            "matching_vecnormalize_load_ok": true,
+            "obs_normalizer_count": 150008.0001
+          },
+          "ckpt_50000.zip": {
+            "load_ok": true,
+            "timesteps": 50000,
+            "optimizer_parameter_states": 13,
+            "optimizer_finite": true,
+            "critic_exists": true,
+            "matching_vecnormalize_load_ok": true,
+            "obs_normalizer_count": 50008.000100000005
+          },
+          "final.zip": {
+            "load_ok": true,
+            "timesteps": 151552,
+            "optimizer_parameter_states": 13,
+            "optimizer_finite": true,
+            "critic_exists": true,
+            "matching_vecnormalize_load_ok": true,
+            "obs_normalizer_count": 151560.0001
+          }
+        },
+        "vecnormalize_load_ok": true,
+        "normalization_exact_match": true,
+        "parity_observations": 2048,
+        "parity_max_absolute_error": 5.117577751567737e-07,
+        "critic_predictions_finite": true
+      }
+    },
+    "scope": "Model and normalization loaded without constructing a PyBullet environment; no engine rollout or new training."
+  }
+}

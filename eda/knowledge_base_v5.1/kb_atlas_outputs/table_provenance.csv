@@ -1,0 +1,6 @@
+notebook,file,sha256,kb_version,created_utc,fit_policy,asserts_failed
+kb_data_nanobench,kb_data_nanobench_outputs/kb_summary.json,5b573682ea2ad8a9,v4-2026-11-23,2026-11-23T06:24:12+00:00,"calibration-only: multisine_sysid, linear_ramp, circle, oval",0
+kb_data_idsia,kb_data_idsia_outputs/kb_summary.json,085dfbe1c9ac9758,v5.1-2026-11-25,2026-11-25T03:40:50+00:00,v5: fit = run1–3 chirp/random/square (9 chuyến; actuator thêm raw square_run5); val = run4 mỗi họ; test = melon (chỉ báo cuối),0
+kb_sim_pybullet,kb_sim_pybullet_outputs/kb_summary.json,0dc1361806c1afc6,v4-2026-11-23,2026-11-23T06:26:24+00:00,—,0
+kb_sim_mujoco,kb_sim_mujoco_outputs/kb_summary.json,809da937092cd8e8,v4-2026-11-23,2026-11-23T06:26:36+00:00,—,0
+kb_sim_crazyflow,kb_sim_crazyflow_outputs/kb_summary.json,b8c07a3c8a3e2731,v4-2026-11-23,2026-11-23T06:26:52+00:00,—,0

@@ -1,0 +1,61 @@
+{
+ "gate_step1": {
+  "test_step1": true,
+  "test_trace": true,
+  "gate_G1": "PASS",
+  "parity": true,
+  "parity_errors": {
+   "state2attitude": 5.086219898858502e-13,
+   "attitude2force_torque": 6.593605843015604e-14,
+   "body_rate2force_torque": 1.0710455598803629e-13,
+   "force_torque2rotor_vel": 2.1911127377605548e-16
+  },
+  "g1_summary": {
+   "rows": 94,
+   "passed": 85,
+   "as_expected": 94,
+   "not_as_expected": 0,
+   "missing_mandatory": [],
+   "sims": {
+    "pyb": true,
+    "mj": true,
+    "cf": true
+   },
+   "require_all": true,
+   "gate_G1": "PASS"
+  }
+ },
+ "kb_runs": [
+  {
+   "notebook": "kb_sim_mujoco",
+   "seconds": 22,
+   "errors": 0,
+   "first_errors": ""
+  },
+  {
+   "notebook": "kb_sim_crazyflow",
+   "seconds": 16,
+   "errors": 0,
+   "first_errors": ""
+  },
+  {
+   "notebook": "kb_atlas",
+   "seconds": 4,
+   "errors": 0,
+   "first_errors": ""
+  }
+ ],
+ "checks": {
+  "versions": {
+   "pybullet": "3.2.7",
+   "mujoco": "4.0.1",
+   "crazyflow": "0.4.0",
+   "jax": "0.11.1",
+   "gymnasium": "1.4.0",
+   "numpy": "2.4.6",
+   "scipy": "1.18.1"
+  },
+  "step1_gate": true
+ },
+ "asserts": {}
+}

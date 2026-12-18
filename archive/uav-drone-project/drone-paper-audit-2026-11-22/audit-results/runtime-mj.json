@@ -1,0 +1,452 @@
+{
+  "sim": "mj",
+  "episodes": 3,
+  "own_validation": {
+    "rpm": {
+      "aggregate": {
+        "n": 3,
+        "success": 1.0,
+        "crash": 0.0,
+        "rmse_median": 0.008740016204378967,
+        "smooth": 0.3179711482248197
+      },
+      "rows": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.009182571221819797,
+          "final_err": 0.009370523267993537,
+          "smooth": 0.3177507826932662
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.008619367286371634,
+          "final_err": 0.011359319661539895,
+          "smooth": 0.3222971030438829
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.008740016204378967,
+          "final_err": 0.008898269190566428,
+          "smooth": 0.31386555893731005
+        }
+      ],
+      "seconds": 3.087782500006142,
+      "max_rmse_difference": 2.675105456595439e-09,
+      "saved_rows": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.009182569123177584,
+          "final_err": 0.009370512320564553,
+          "smooth": 0.3177507829537305
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.00861936996147709,
+          "final_err": 0.011359316856763061,
+          "smooth": 0.3222971031548633
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.008740018502509942,
+          "final_err": 0.008898268662095714,
+          "smooth": 0.31386555976661
+        }
+      ]
+    },
+    "ctbr": {
+      "aggregate": {
+        "n": 3,
+        "success": 1.0,
+        "crash": 0.0,
+        "rmse_median": 0.014861220126354267,
+        "smooth": 0.48808538574102234
+      },
+      "rows": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.015348296362884645,
+          "final_err": 0.014574774647373296,
+          "smooth": 0.5021245356056272
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.014861220126354267,
+          "final_err": 0.014392699278699439,
+          "smooth": 0.47154057232041235
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.014705596905378171,
+          "final_err": 0.01609804775227369,
+          "smooth": 0.4905910492970274
+        }
+      ],
+      "seconds": 4.42759500000102,
+      "max_rmse_difference": 6.553820614783878e-07,
+      "saved_rows": [
+        {
+          "seed": 10000,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.015348296362856615,
+          "final_err": 0.01457477464729323,
+          "smooth": 0.5021245356056272
+        },
+        {
+          "seed": 10001,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.014861875508415745,
+          "final_err": 0.01432640568421271,
+          "smooth": 0.4714150046060144
+        },
+        {
+          "seed": 10002,
+          "crash": false,
+          "steps": 1000,
+          "success": true,
+          "rmse": 0.014705596905378171,
+          "final_err": 0.01609804775227369,
+          "smooth": 0.4905910492970274
+        }
+      ]
+    }
+  },
+  "g1": [
+    {
+      "test": "motor_sign_roll_pitch",
+      "sim": "mj",
+      "config": "conv",
+      "engine": "MJC",
+      "mods": "",
+      "value": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "threshold": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "motor_sign_yaw",
+      "sim": "mj",
+      "config": "conv",
+      "engine": "MJC",
+      "mods": "",
+      "value": [
+        1,
+        -1,
+        1,
+        -1
+      ],
+      "threshold": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "passed": false,
+      "expected_pass": false,
+      "note": "MuJoCo ảnh gương: yaw ngược khi chưa vá",
+      "as_expected": true
+    },
+    {
+      "test": "hover_rpm_vs_native",
+      "sim": "mj",
+      "config": "conv",
+      "engine": "MJC",
+      "mods": "",
+      "value": 14475.81,
+      "threshold": 14475.81,
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "hover_open_loop_1s_dz_mm",
+      "sim": "mj",
+      "config": "conv",
+      "engine": "MJC",
+      "mods": "",
+      "value": 0.0,
+      "threshold": 2.0,
+      "passed": true,
+      "expected_pass": true,
+      "note": "RPM hover giải từ đúng mô hình lực đẩy + G của simulator",
+      "as_expected": true
+    },
+    {
+      "test": "freefall_err_pct",
+      "sim": "mj",
+      "config": "conv",
+      "engine": "MJC",
+      "mods": "",
+      "value": 4.1811,
+      "threshold": 0.5,
+      "passed": false,
+      "expected_pass": false,
+      "note": "có lực cản (damping/fluid/drag) → lệch là đúng",
+      "as_expected": true
+    },
+    {
+      "test": "free_rotation_dL_pct",
+      "sim": "mj",
+      "config": "conv",
+      "engine": "MJC",
+      "mods": "",
+      "value": 0.6464,
+      "threshold": 0.5,
+      "passed": false,
+      "expected_pass": false,
+      "note": "damping góc / nhớt chất lưu",
+      "as_expected": true
+    },
+    {
+      "test": "reset_roundtrip_maxerr",
+      "sim": "mj",
+      "config": "conv",
+      "engine": "MJC",
+      "mods": "",
+      "value": 0.0,
+      "threshold": 1e-06,
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "timing",
+      "sim": "mj",
+      "config": "conv",
+      "engine": "MJC",
+      "mods": "",
+      "value": {
+        "t": 0.074,
+        "ctrl_steps": 37,
+        "phys_per_ctrl": 2,
+        "expected_phys_per_ctrl": 2
+      },
+      "threshold": "t = n/ctrl_freq",
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "motor_sign_roll_pitch",
+      "sim": "mj",
+      "config": "phys",
+      "engine": "MJC",
+      "mods": "yaw_mirror_fix,no_fluid",
+      "value": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "threshold": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "motor_sign_yaw",
+      "sim": "mj",
+      "config": "phys",
+      "engine": "MJC",
+      "mods": "yaw_mirror_fix,no_fluid",
+      "value": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "threshold": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "hover_rpm_vs_native",
+      "sim": "mj",
+      "config": "phys",
+      "engine": "MJC",
+      "mods": "yaw_mirror_fix,no_fluid",
+      "value": 14475.81,
+      "threshold": 14475.81,
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "hover_open_loop_1s_dz_mm",
+      "sim": "mj",
+      "config": "phys",
+      "engine": "MJC",
+      "mods": "yaw_mirror_fix,no_fluid",
+      "value": 0.0,
+      "threshold": 2.0,
+      "passed": true,
+      "expected_pass": true,
+      "note": "RPM hover giải từ đúng mô hình lực đẩy + G của simulator",
+      "as_expected": true
+    },
+    {
+      "test": "freefall_err_pct",
+      "sim": "mj",
+      "config": "phys",
+      "engine": "MJC",
+      "mods": "yaw_mirror_fix,no_fluid",
+      "value": 0.0,
+      "threshold": 0.5,
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "free_rotation_dL_pct",
+      "sim": "mj",
+      "config": "phys",
+      "engine": "MJC",
+      "mods": "yaw_mirror_fix,no_fluid",
+      "value": 0.0,
+      "threshold": 0.5,
+      "passed": true,
+      "expected_pass": true,
+      "note": "bảo toàn mô-men động lượng (hệ thế giới)",
+      "as_expected": true
+    },
+    {
+      "test": "reset_roundtrip_maxerr",
+      "sim": "mj",
+      "config": "phys",
+      "engine": "MJC",
+      "mods": "yaw_mirror_fix,no_fluid",
+      "value": 0.0,
+      "threshold": 1e-06,
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    },
+    {
+      "test": "timing",
+      "sim": "mj",
+      "config": "phys",
+      "engine": "MJC",
+      "mods": "yaw_mirror_fix,no_fluid",
+      "value": {
+        "t": 0.074,
+        "ctrl_steps": 37,
+        "phys_per_ctrl": 2,
+        "expected_phys_per_ctrl": 2
+      },
+      "threshold": "t = n/ctrl_freq",
+      "passed": true,
+      "expected_pass": true,
+      "note": "",
+      "as_expected": true
+    }
+  ]
+}

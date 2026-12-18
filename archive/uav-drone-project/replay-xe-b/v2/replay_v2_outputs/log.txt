@@ -1,0 +1,18 @@
+traces: 12 (fit 9, val 3); chặn không mở: []
+mj MJC nominal_idsia: 318 s
+mj MJC sens_cf21b: 320 s
+mj DYN nominal_idsia: 756 s
+mj DYN sens_cf21b: 762 s
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+cf first_principles nominal_idsia: 359 s
+cf first_principles sens_cf21b: 358 s
+drag tham chiếu (dữ liệu FIT): c_x 0.3522, c_y 0.3275
+                              config  C1_acc_p99_abs_ms2  C1_acc_p99_rel_net_acc  C1_acc_p99_rel  C1_wd_p99_rel  C1_ok  C2_attforced_rel  C2_ok     C3_kF_eff    C3_rel  C3_ok    C4_c_x    C4_c_y  C4_ok
+0               mj/MJC/nominal_idsia        3.653023e-03            1.948732e-03    3.395273e-04   5.039196e-03   True          0.021218   True  3.743789e-08  0.000144   True  0.331153  0.302710   True
+1                  mj/MJC/sens_cf21b        3.260040e-03            1.721315e-03    3.030019e-04   6.466165e-03   True          0.021677   True  3.743790e-08  0.000144   True  0.330357  0.302539   True
+2               mj/DYN/nominal_idsia        5.151435e-14            3.755249e-14    4.849479e-15   6.150498e-15   True          0.020131   True  3.743788e-08  0.000145   True  0.332024  0.303349   True
+3                  mj/DYN/sens_cf21b        5.577538e-14            3.874218e-14    5.250608e-15   6.659029e-15   True          0.020663   True  3.743789e-08  0.000144   True  0.331103  0.303150   True
+4  cf/first_principles/nominal_idsia        7.311123e-03            3.897153e-03    6.795264e-04   4.798540e-06   True          0.022271   True  3.743790e-08  0.000144   True  0.330283  0.302071   True
+5     cf/first_principles/sens_cf21b        6.528526e-03            3.447089e-03    6.067888e-04   4.748432e-06   True          0.022656   True  3.743791e-08  0.000144   True  0.329612  0.301927   True
+GATE replay: ĐẠT 6/6, skip 0, lỗi 0, bộ replay nhất quán: True; phạm vi split {'fit': 9, 'val': 3} đúng: True

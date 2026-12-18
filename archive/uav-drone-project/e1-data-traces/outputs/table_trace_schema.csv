@@ -1,0 +1,14 @@
+cột,số_chiều,đơn_vị,nhóm_mask,ý_nghĩa
+t,1,s,—,"thời gian từ đầu trace, bước đều"
+pos,3,m,mocap,"vị trí hệ thế giới, z lên"
+quat,4,-,mocap,"quaternion xyzw, thân → thế giới"
+vel,3,m/s,mocap,vận tốc hệ thế giới
+omega_b,3,rad/s,mocap,vận tốc góc hệ thân (từ mocap hoặc trạng thái đã xử lý)
+acc_b,3,m/s^2,imu,lực riêng hệ thân đo bằng IMU (gồm phản lực trọng trường)
+gyro_b,3,rad/s,imu,gyro hệ thân
+rotor_rpm,4,RPM,motor,"tốc độ rotor ĐO, thứ tự motor chuẩn"
+rotor_cmd,4,native,motor,"lệnh motor nguyên bản (đơn vị ghi trong meta), thứ tự chuẩn"
+motor_voltage,4,V,motor,điện áp đặt lên motor = PWM/65535 · Vbat (khi PWM đã bù pin)
+vbat,1,V,vbat,điện áp pin
+pos_sp,3,m,setpoint,setpoint vị trí
+est_pos,3,m,ekf,vị trí ước lượng onboard

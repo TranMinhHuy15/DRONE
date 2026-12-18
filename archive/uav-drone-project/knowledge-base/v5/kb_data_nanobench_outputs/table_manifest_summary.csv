@@ -1,0 +1,13 @@
+split,type,flights,usable,pid_logged,no_takeoff,motor_bad,vbat_bad,ekf_bad_gt10pct
+calibration,circle,9,9,9,0,1,1,1
+calibration,linear_ramp,4,3,4,1,1,0,1
+calibration,multisine_sysid,2,2,2,0,0,0,0
+calibration,oval,9,8,8,1,0,0,2
+test,figure_eight,8,8,7,0,0,0,0
+test,helix,10,10,9,0,0,0,0
+test,lissajous,2,2,2,0,0,0,0
+test,trefoil,29,28,14,0,5,2,4
+validation,hover_until_landing,2,2,2,0,0,1,1
+validation,random_waypoints,2,2,2,0,0,0,0
+validation,staircase_climb,1,1,1,0,1,1,1
+validation,star,9,9,3,0,0,0,0

@@ -1,0 +1,13 @@
+type,files,unique,minutes,controllers,regimes
+trefoil,49,29,29.8,pid,"fast,medium,slow"
+helix,10,10,7.0,"mellinger,pid","fast,medium,slow,—"
+oval,9,9,5.7,pid,"fast,medium,slow"
+circle,9,9,5.6,pid,"fast,medium,slow"
+star,9,9,6.3,pid,"fast,medium,slow"
+figure_eight,8,8,4.8,pid,"fast,medium,slow"
+linear_ramp,4,4,2.1,pid,—
+hover_until_landing,2,2,3.9,pid,—
+multisine_sysid,2,2,2.4,pid,—
+lissajous,2,2,1.4,pid,"fast,slow"
+random_waypoints,2,2,2.4,pid,—
+staircase_climb,1,1,1.2,pid,—

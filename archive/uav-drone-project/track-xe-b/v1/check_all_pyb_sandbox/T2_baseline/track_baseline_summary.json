@@ -1,0 +1,36 @@
+{
+ "meta": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "time": "2026-11-26T09:58:40",
+  "seconds": 86.27866983413696,
+  "refs": [
+   "hover",
+   "circle",
+   "fig8",
+   "step",
+   "random_eval"
+  ],
+  "variant": "nominal_idsia",
+  "gains": "cf21B_500 (Crazyflow @aa54a0e)",
+  "ctrl_fixes": {
+   "mass_thrust": "mass_thrust = pwm_max / (4·thrust_max) → thang lực lệnh = 1. Mục cf21B_500 của Crazyflow giữ 132000 của cf2x nhưng thrust_max 0,2 N → thang 1,61 (hover cao hơn đích 13 cm khi thử); cf2x_L250 gốc là 0,967",
+   "thrust2torque": "mixer dùng thrust2torque của firmware (0,00594) thay kM/kF của plant: lệch lực giữa motor = đúng mức firmware ra lệnh, mô-men yaw thật do kM của plant quyết định. Đảo bằng kM/kF plant (0,00208, nominal) phóng lệch lực 2,86× → bão hòa RPM, nghiêng 23° khi thử",
+   "mass": "mass hồ sơ 0,045 kg (file firmware ghi 0,0393 là sai)"
+  }
+ },
+ "gate": {
+  "n_expected": 16,
+  "n_done": 16,
+  "skipped": [],
+  "failed": [],
+  "missing": [],
+  "no_crash_required_modes": true,
+  "crashes_required": [],
+  "required_modes": [
+   "direct500_lag",
+   "cmd100"
+  ],
+  "all_ok": true
+ }
+}

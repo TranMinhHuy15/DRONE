@@ -1,0 +1,1167 @@
+{
+ "notebook": "kb_data_nanobench",
+ "python": "3.13.18",
+ "figures": [
+  "battery_per_flight.png",
+  "signal_overview.png",
+  "effective_rates.png",
+  "trajectory_gallery_xy.png",
+  "trajectory_gallery_z.png",
+  "envelope_heatmap.png",
+  "attitude_setpoint_tracking.png",
+  "battery_compensation.png",
+  "motor_layout_and_actuator_lag.png",
+  "m1_thrust_voltage.png",
+  "m4_drag.png",
+  "m3_yaw_ratio.png",
+  "m5_lags.png",
+  "excitation_bands.png",
+  "m6_low_altitude.png",
+  "tracking_error.png"
+ ],
+ "tables": [
+  "inventory_by_type",
+  "data_dictionary",
+  "effective_rates",
+  "metadata_row_rates_Hz",
+  "kinematic_envelope",
+  "pid_log_availability",
+  "attitude_setpoint_semantics",
+  "battery_compensation_fit",
+  "hover_drain_slopes",
+  "motor_layout_from_angular_accel",
+  "m1_per_family",
+  "m1_command_to_force_models",
+  "m1_thrust_margin",
+  "m4_drag_summary",
+  "m4_drag_by_family_imu",
+  "m3_yaw_ratio",
+  "m3_implied_inertia_rough",
+  "m5_lags_by_family",
+  "excitation_band_fractions",
+  "tracking_rmse_by_family",
+  "tracking_vs_paper",
+  "manifest_summary",
+  "mechanism_knowledge_card"
+ ],
+ "checks": {
+  "csv_files": 107,
+  "unique_contents": 87,
+  "trajectory_types": 12,
+  "imu_acc_norm_airborne_g": 1.0040420997019988,
+  "pwm_max_clean_flight": 65289.064775055,
+  "battery_compensation_c": -1.0001835760562245,
+  "real_layout_matches_canonical": {
+   "y_sign (roll)": true,
+   "-x_sign (pitch)": true,
+   "yaw_sign": true
+  },
+  "m1_imu_scale_vs_vicon": 1.0015885859705325,
+  "m1_eps": 1.6868729314880575,
+  "m4_c_imu_x": 0.38123482486324634,
+  "m4_c_vicon_x": 0.43814529364128435,
+  "vicon_omega_frame": "không phân biệt",
+  "dup_cross_split": 0
+ },
+ "asserts": {
+  "csv_files": {
+   "pass": true,
+   "value": 107,
+   "expect": 107,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "unique_contents": {
+   "pass": true,
+   "value": 87,
+   "expect": 87,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "imu_acc_norm_airborne_g": {
+   "pass": true,
+   "value": 1.0040420997019988,
+   "expect": null,
+   "rtol": null,
+   "atol": null,
+   "note": "đơn vị g"
+  },
+  "pwm_max_clean_flight": {
+   "pass": true,
+   "value": 65289.064775055,
+   "expect": null,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "battery_compensation_c": {
+   "pass": true,
+   "value": -1.0001835760562245,
+   "expect": null,
+   "rtol": null,
+   "atol": null,
+   "note": "c ≈ −1 nghĩa là PWM đã bù điện áp"
+  },
+  "real_layout_matches_canonical": {
+   "pass": true,
+   "value": {
+    "y_sign (roll)": true,
+    "-x_sign (pitch)": true,
+    "yaw_sign": true
+   },
+   "expect": null,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "m1_imu_scale_vs_vicon": {
+   "pass": true,
+   "value": 1.0015885859705325,
+   "expect": null,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "dup_cross_split": {
+   "pass": true,
+   "value": 0,
+   "expect": 0,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  }
+ },
+ "asserts_failed": [],
+ "kb": {
+  "inventory": {
+   "csv": 107,
+   "unique": 87,
+   "types": [
+    {
+     "type": "trefoil",
+     "files": 49,
+     "unique": 29,
+     "minutes": 29.775811092058817,
+     "controllers": "pid",
+     "regimes": "fast,medium,slow"
+    },
+    {
+     "type": "helix",
+     "files": 10,
+     "unique": 10,
+     "minutes": 7.041504049301148,
+     "controllers": "mellinger,pid",
+     "regimes": "fast,medium,slow,—"
+    },
+    {
+     "type": "oval",
+     "files": 9,
+     "unique": 9,
+     "minutes": 5.669854267438253,
+     "controllers": "pid",
+     "regimes": "fast,medium,slow"
+    },
+    {
+     "type": "circle",
+     "files": 9,
+     "unique": 9,
+     "minutes": 5.5816987951596575,
+     "controllers": "pid",
+     "regimes": "fast,medium,slow"
+    },
+    {
+     "type": "star",
+     "files": 9,
+     "unique": 9,
+     "minutes": 6.3373304526011145,
+     "controllers": "pid",
+     "regimes": "fast,medium,slow"
+    },
+    {
+     "type": "figure_eight",
+     "files": 8,
+     "unique": 8,
+     "minutes": 4.825793166955312,
+     "controllers": "pid",
+     "regimes": "fast,medium,slow"
+    },
+    {
+     "type": "linear_ramp",
+     "files": 4,
+     "unique": 4,
+     "minutes": 2.1489978432655334,
+     "controllers": "pid",
+     "regimes": "—"
+    },
+    {
+     "type": "hover_until_landing",
+     "files": 2,
+     "unique": 2,
+     "minutes": 3.919293987751007,
+     "controllers": "pid",
+     "regimes": "—"
+    },
+    {
+     "type": "multisine_sysid",
+     "files": 2,
+     "unique": 2,
+     "minutes": 2.4081833680470783,
+     "controllers": "pid",
+     "regimes": "—"
+    },
+    {
+     "type": "lissajous",
+     "files": 2,
+     "unique": 2,
+     "minutes": 1.4075095852216084,
+     "controllers": "pid",
+     "regimes": "fast,slow"
+    },
+    {
+     "type": "random_waypoints",
+     "files": 2,
+     "unique": 2,
+     "minutes": 2.4083749453226724,
+     "controllers": "pid",
+     "regimes": "—"
+    },
+    {
+     "type": "staircase_climb",
+     "files": 1,
+     "unique": 1,
+     "minutes": 1.20401558081309,
+     "controllers": "pid",
+     "regimes": "—"
+    }
+   ]
+  },
+  "effective_rate_Hz": {
+   "vicon_pos": 99.6,
+   "vicon_w": 100.0,
+   "imu_acc": 100.0,
+   "imu_gyro": 100.0,
+   "motor": 87.0,
+   "ekf_pos": 100.0,
+   "ekf_att": 99.9,
+   "setpoint": 71.8,
+   "pid": 82.3,
+   "vbat": 70.1
+  },
+  "envelope": [
+   {
+    "type": "circle",
+    "regime": "fast",
+    "speed_xy_p50": 1.03,
+    "speed_xy_p95": 1.208,
+    "vz_p95": 0.592,
+    "acc_p95": 2.003,
+    "tilt_p95_deg": 12.721,
+    "wxy_p95": 0.967,
+    "wz_p95": 0.123,
+    "z_min": 0.201,
+    "z_max": 1.15
+   },
+   {
+    "type": "circle",
+    "regime": "medium",
+    "speed_xy_p50": 0.769,
+    "speed_xy_p95": 0.91,
+    "vz_p95": 0.585,
+    "acc_p95": 1.521,
+    "tilt_p95_deg": 10.12,
+    "wxy_p95": 0.892,
+    "wz_p95": 0.14,
+    "z_min": 0.202,
+    "z_max": 1.142
+   },
+   {
+    "type": "circle",
+    "regime": "slow",
+    "speed_xy_p50": 0.499,
+    "speed_xy_p95": 0.641,
+    "vz_p95": 0.569,
+    "acc_p95": 1.147,
+    "tilt_p95_deg": 6.081,
+    "wxy_p95": 0.709,
+    "wz_p95": 0.115,
+    "z_min": 0.201,
+    "z_max": 1.163
+   },
+   {
+    "type": "figure_eight",
+    "regime": "fast",
+    "speed_xy_p50": 0.939,
+    "speed_xy_p95": 1.488,
+    "vz_p95": 0.625,
+    "acc_p95": 2.377,
+    "tilt_p95_deg": 14.316,
+    "wxy_p95": 0.916,
+    "wz_p95": 0.171,
+    "z_min": 0.201,
+    "z_max": 1.173
+   },
+   {
+    "type": "figure_eight",
+    "regime": "medium",
+    "speed_xy_p50": 0.676,
+    "speed_xy_p95": 1.133,
+    "vz_p95": 0.6,
+    "acc_p95": 1.594,
+    "tilt_p95_deg": 9.926,
+    "wxy_p95": 0.715,
+    "wz_p95": 0.116,
+    "z_min": 0.2,
+    "z_max": 1.118
+   },
+   {
+    "type": "figure_eight",
+    "regime": "slow",
+    "speed_xy_p50": 0.498,
+    "speed_xy_p95": 0.801,
+    "vz_p95": 0.601,
+    "acc_p95": 1.087,
+    "tilt_p95_deg": 6.588,
+    "wxy_p95": 0.595,
+    "wz_p95": 0.123,
+    "z_min": 0.202,
+    "z_max": 1.167
+   },
+   {
+    "type": "helix",
+    "regime": "fast",
+    "speed_xy_p50": 1.028,
+    "speed_xy_p95": 1.122,
+    "vz_p95": 0.275,
+    "acc_p95": 1.758,
+    "tilt_p95_deg": 10.783,
+    "wxy_p95": 0.645,
+    "wz_p95": 0.153,
+    "z_min": 0.201,
+    "z_max": 1.483
+   },
+   {
+    "type": "helix",
+    "regime": "medium",
+    "speed_xy_p50": 0.769,
+    "speed_xy_p95": 0.861,
+    "vz_p95": 0.281,
+    "acc_p95": 1.47,
+    "tilt_p95_deg": 7.238,
+    "wxy_p95": 0.639,
+    "wz_p95": 0.101,
+    "z_min": 0.201,
+    "z_max": 1.507
+   },
+   {
+    "type": "helix",
+    "regime": "slow",
+    "speed_xy_p50": 0.507,
+    "speed_xy_p95": 0.536,
+    "vz_p95": 0.285,
+    "acc_p95": 1.217,
+    "tilt_p95_deg": 5.834,
+    "wxy_p95": 0.315,
+    "wz_p95": 0.103,
+    "z_min": 0.202,
+    "z_max": 1.509
+   },
+   {
+    "type": "helix",
+    "regime": "—",
+    "speed_xy_p50": 0.505,
+    "speed_xy_p95": 0.57,
+    "vz_p95": 0.273,
+    "acc_p95": 1.305,
+    "tilt_p95_deg": 5.307,
+    "wxy_p95": 0.389,
+    "wz_p95": 0.091,
+    "z_min": 0.202,
+    "z_max": 1.514
+   },
+   {
+    "type": "hover_until_landing",
+    "regime": "—",
+    "speed_xy_p50": 0.009,
+    "speed_xy_p95": 0.03,
+    "vz_p95": 0.171,
+    "acc_p95": 0.297,
+    "tilt_p95_deg": 2.092,
+    "wxy_p95": 0.107,
+    "wz_p95": 0.065,
+    "z_min": 0.2,
+    "z_max": 1.171
+   },
+   {
+    "type": "linear_ramp",
+    "regime": "—",
+    "speed_xy_p50": 0.097,
+    "speed_xy_p95": 0.118,
+    "vz_p95": 0.628,
+    "acc_p95": 0.674,
+    "tilt_p95_deg": 3.407,
+    "wxy_p95": 0.124,
+    "wz_p95": 0.113,
+    "z_min": 0.2,
+    "z_max": 1.173
+   },
+   {
+    "type": "lissajous",
+    "regime": "fast",
+    "speed_xy_p50": 0.938,
+    "speed_xy_p95": 1.276,
+    "vz_p95": 0.562,
+    "acc_p95": 2.969,
+    "tilt_p95_deg": 17.935,
+    "wxy_p95": 1.141,
+    "wz_p95": 0.145,
+    "z_min": 0.203,
+    "z_max": 1.151
+   },
+   {
+    "type": "lissajous",
+    "regime": "slow",
+    "speed_xy_p50": 0.531,
+    "speed_xy_p95": 0.767,
+    "vz_p95": 0.567,
+    "acc_p95": 1.093,
+    "tilt_p95_deg": 6.074,
+    "wxy_p95": 0.571,
+    "wz_p95": 0.12,
+    "z_min": 0.203,
+    "z_max": 1.149
+   },
+   {
+    "type": "multisine_sysid",
+    "regime": "—",
+    "speed_xy_p50": 0.433,
+    "speed_xy_p95": 0.763,
+    "vz_p95": 0.461,
+    "acc_p95": 3.22,
+    "tilt_p95_deg": 20.792,
+    "wxy_p95": 3.375,
+    "wz_p95": 0.316,
+    "z_min": 0.202,
+    "z_max": 1.737
+   },
+   {
+    "type": "oval",
+    "regime": "fast",
+    "speed_xy_p50": 0.993,
+    "speed_xy_p95": 1.221,
+    "vz_p95": 0.58,
+    "acc_p95": 2.26,
+    "tilt_p95_deg": 13.29,
+    "wxy_p95": 0.855,
+    "wz_p95": 0.145,
+    "z_min": 0.203,
+    "z_max": 1.168
+   },
+   {
+    "type": "oval",
+    "regime": "medium",
+    "speed_xy_p50": 0.729,
+    "speed_xy_p95": 1.081,
+    "vz_p95": 0.558,
+    "acc_p95": 1.332,
+    "tilt_p95_deg": 8.635,
+    "wxy_p95": 0.698,
+    "wz_p95": 0.096,
+    "z_min": 0.201,
+    "z_max": 1.176
+   },
+   {
+    "type": "oval",
+    "regime": "slow",
+    "speed_xy_p50": 0.502,
+    "speed_xy_p95": 0.705,
+    "vz_p95": 0.563,
+    "acc_p95": 1.164,
+    "tilt_p95_deg": 4.706,
+    "wxy_p95": 0.362,
+    "wz_p95": 0.113,
+    "z_min": 0.202,
+    "z_max": 1.17
+   },
+   {
+    "type": "random_waypoints",
+    "regime": "—",
+    "speed_xy_p50": 0.411,
+    "speed_xy_p95": 0.831,
+    "vz_p95": 0.468,
+    "acc_p95": 2.064,
+    "tilt_p95_deg": 12.175,
+    "wxy_p95": 0.781,
+    "wz_p95": 0.108,
+    "z_min": 0.202,
+    "z_max": 1.575
+   },
+   {
+    "type": "staircase_climb",
+    "regime": "—",
+    "speed_xy_p50": 0.014,
+    "speed_xy_p95": 0.293,
+    "vz_p95": 0.346,
+    "acc_p95": 0.573,
+    "tilt_p95_deg": 2.91,
+    "wxy_p95": 15.454,
+    "wz_p95": 22.753,
+    "z_min": 0.201,
+    "z_max": 1.45
+   },
+   {
+    "type": "star",
+    "regime": "fast",
+    "speed_xy_p50": 0.952,
+    "speed_xy_p95": 1.171,
+    "vz_p95": 0.348,
+    "acc_p95": 3.117,
+    "tilt_p95_deg": 18.907,
+    "wxy_p95": 1.349,
+    "wz_p95": 0.114,
+    "z_min": 0.2,
+    "z_max": 0.93
+   },
+   {
+    "type": "star",
+    "regime": "medium",
+    "speed_xy_p50": 0.644,
+    "speed_xy_p95": 0.856,
+    "vz_p95": 0.366,
+    "acc_p95": 2.449,
+    "tilt_p95_deg": 14.347,
+    "wxy_p95": 1.018,
+    "wz_p95": 0.097,
+    "z_min": 0.201,
+    "z_max": 0.906
+   },
+   {
+    "type": "star",
+    "regime": "slow",
+    "speed_xy_p50": 0.525,
+    "speed_xy_p95": 0.574,
+    "vz_p95": 0.332,
+    "acc_p95": 1.594,
+    "tilt_p95_deg": 10.178,
+    "wxy_p95": 0.584,
+    "wz_p95": 0.062,
+    "z_min": 0.201,
+    "z_max": 0.928
+   },
+   {
+    "type": "trefoil",
+    "regime": "fast",
+    "speed_xy_p50": 0.93,
+    "speed_xy_p95": 1.316,
+    "vz_p95": 0.463,
+    "acc_p95": 2.294,
+    "tilt_p95_deg": 14.567,
+    "wxy_p95": 1.179,
+    "wz_p95": 0.158,
+    "z_min": 0.202,
+    "z_max": 1.06
+   },
+   {
+    "type": "trefoil",
+    "regime": "medium",
+    "speed_xy_p50": 0.509,
+    "speed_xy_p95": 0.686,
+    "vz_p95": 0.435,
+    "acc_p95": 1.099,
+    "tilt_p95_deg": 6.162,
+    "wxy_p95": 0.576,
+    "wz_p95": 0.089,
+    "z_min": 0.202,
+    "z_max": 1.14
+   },
+   {
+    "type": "trefoil",
+    "regime": "slow",
+    "speed_xy_p50": 0.466,
+    "speed_xy_p95": 0.665,
+    "vz_p95": 0.684,
+    "acc_p95": 1.368,
+    "tilt_p95_deg": 7.948,
+    "wxy_p95": 0.625,
+    "wz_p95": 0.087,
+    "z_min": 0.202,
+    "z_max": 1.244
+   }
+  ],
+  "pid_logged_flights": 62,
+  "pid_semantics": {
+   "meaning": "attitude setpoint (deg) from position PID",
+   "pitch_sign": -1,
+   "inner_loop_lag_ms": {
+    "pitch": 119.7,
+    "roll": 120.7
+   },
+   "clip_deg": 20
+  },
+  "battery_compensation": {
+   "c_vbat_median": -1.0001835760562245,
+   "c_vbat_iqr": [
+    -1.02,
+    -0.976
+   ],
+   "b_cmd_median": 0.41905786548059587,
+   "flights": 62,
+   "hover_drain": [
+    {
+     "flight": "C4_battery_drain_rep1",
+     "signal": "cmd_thrust",
+     "rel_slope_pct_per_V": -36.749
+    },
+    {
+     "flight": "C4_battery_drain_rep1",
+     "signal": "PWM",
+     "rel_slope_pct_per_V": -36.345
+    },
+    {
+     "flight": "C4_battery_drain_rep1",
+     "signal": "PWM·Vbat",
+     "rel_slope_pct_per_V": -6.358
+    },
+    {
+     "flight": "C4_battery_drain_rep2",
+     "signal": "cmd_thrust",
+     "rel_slope_pct_per_V": -0.728
+    },
+    {
+     "flight": "C4_battery_drain_rep2",
+     "signal": "PWM",
+     "rel_slope_pct_per_V": -29.198
+    },
+    {
+     "flight": "C4_battery_drain_rep2",
+     "signal": "PWM·Vbat",
+     "rel_slope_pct_per_V": -0.391
+    }
+   ]
+  },
+  "layout": {
+   "match_canonical": {
+    "y_sign (roll)": true,
+    "-x_sign (pitch)": true,
+    "yaw_sign": true
+   },
+   "beta": {
+    "x": [
+     -48.98,
+     -59.85,
+     60.75,
+     40.57
+    ],
+    "y": [
+     -51.53,
+     53.04,
+     55.92,
+     -51.17
+    ],
+    "z": [
+     -2.64,
+     1.44,
+     -0.57,
+     2.42
+    ]
+   },
+   "r2": {
+    "x": 0.8601637733533876,
+    "y": 0.7385205482601644,
+    "z": 0.22595218347619694
+   },
+   "actuator_delay_ms": 30,
+   "actuator_tau_ms": 10.0,
+   "total_effective_lag_ms": 40.0
+  },
+  "m1": {
+   "u_hover_slope_per_V": 0.14331137919263415,
+   "pwm_hover_slope_per_V": -0.20687676478563427,
+   "eps_median": 1.6868729314880575,
+   "eps_iqr": [
+    1.578,
+    1.761
+   ],
+   "eps_firmware_implied": 2.3863052871067136,
+   "u_hover_V": 2.9408751512451516,
+   "u_hover_iqr": [
+    2.883,
+    2.955
+   ],
+   "hover_thrust_per_motor_N": 0.100184625,
+   "imu_over_vicon": 1.0015885859705325,
+   "thrust_to_weight": {
+    "3.2": 1.1530903821396323,
+    "3.5": 1.3412606452088156,
+    "3.7": 1.4730708411496423,
+    "4.0": 1.6801119757656355
+   },
+   "models": {
+    "R2_calibration": {
+     "PWM tuyến tính": 0.3744,
+     "PWM bậc 2": 0.3804,
+     "PWM bậc 2 + Vbat": 0.6481,
+     "ū^ε (điện áp motor)": 0.5022,
+     "ū^ε, không hệ số tự do": 0.2073
+    },
+    "R2_test": {
+     "PWM tuyến tính": 0.2253,
+     "PWM bậc 2": 0.251,
+     "PWM bậc 2 + Vbat": 0.5151,
+     "ū^ε (điện áp motor)": 0.5783,
+     "ū^ε, không hệ số tự do": 0.4414
+    },
+    "RMSE_test": {
+     "PWM tuyến tính": 0.3276,
+     "PWM bậc 2": 0.3221,
+     "PWM bậc 2 + Vbat": 0.2592,
+     "ū^ε (điện áp motor)": 0.2417,
+     "ū^ε, không hệ số tự do": 0.2782
+    },
+    "resid_slope_per_V": {
+     "PWM tuyến tính": 0.8999,
+     "PWM bậc 2": 0.9163,
+     "PWM bậc 2 + Vbat": 0.3946,
+     "ū^ε (điện áp motor)": -0.5715,
+     "ū^ε, không hệ số tự do": -0.6175
+    }
+   },
+   "bad_imu_flights": [
+    "B12_staircase_climb_rep1",
+    "B8_star_fast_rep3"
+   ]
+  },
+  "m4": {
+   "summary": [
+    {
+     "source": "IMU",
+     "axis": "x",
+     "c_median": 0.3812,
+     "c_q25": 0.3733,
+     "c_q75": 0.392,
+     "r2_median": 0.9736,
+     "k_quad_median": 0.0542,
+     "r2_gain_quad": 0.0005,
+     "flights": 77
+    },
+    {
+     "source": "IMU",
+     "axis": "y",
+     "c_median": 0.3961,
+     "c_q25": 0.3809,
+     "c_q75": 0.4073,
+     "r2_median": 0.9686,
+     "k_quad_median": -0.0131,
+     "r2_gain_quad": 0.0001,
+     "flights": 76
+    },
+    {
+     "source": "Vicon",
+     "axis": "x",
+     "c_median": 0.4381,
+     "c_q25": 0.3885,
+     "c_q75": 0.4777,
+     "r2_median": 0.6491,
+     "k_quad_median": 0.1597,
+     "r2_gain_quad": 0.0063,
+     "flights": 77
+    },
+    {
+     "source": "Vicon",
+     "axis": "y",
+     "c_median": 0.3868,
+     "c_q25": 0.3749,
+     "c_q75": 0.4119,
+     "r2_median": 0.7934,
+     "k_quad_median": -0.0308,
+     "r2_gain_quad": 0.0014,
+     "flights": 76
+    }
+   ],
+   "excluded_flights": [
+    "B7_oval_slow_rep2"
+   ],
+   "sim_reference_from_eda": {
+    "pybullet": 0.077,
+    "mujoco": 0.056
+   }
+  },
+  "m3": {
+   "rho": 0.03359723754942096,
+   "rho_per_flight": [
+    0.030324550134972043,
+    0.03705636421937858
+   ],
+   "r2_yaw": 0.22595218347619694,
+   "references": {
+    "gym-pybullet-drones cf2x.urdf": 0.5775,
+    "Förster 2015 (CF2, đo bàn thử)": 0.1177,
+    "NanoBench (đo, mục 7)": 0.0336
+   },
+   "implied_inertia_rough": {
+    "J_x (arm_xy = 32,5 mm)": 3.554893978743061e-05,
+    "J_y": 3.52950067467402e-05
+   },
+   "kappa_implied_if_inertia_ratio_cf": 0.0017008752034652203
+  },
+  "m5": {
+   "gyro_vs_vicon_ms": 2.6,
+   "ekf_vs_vicon_ms": 34.3,
+   "att_sp_to_vicon_ms": 121.2,
+   "pos_sp_to_vicon_ms": 567.4,
+   "actuator_total_ms": 40.0,
+   "vicon_omega_frame": "không phân biệt",
+   "max_yaw_range_deg": 58.33460929143401
+  },
+  "excitation": {
+   "thrust ū": {
+    "circle": {
+     "0.05–0.5 Hz": 0.484,
+     "0.5–2 Hz": 0.383,
+     "2–5 Hz": 0.043,
+     "5–15 Hz": 0.015,
+     "15–50 Hz": 0.003
+    },
+    "figure_eight": {
+     "0.05–0.5 Hz": 0.605,
+     "0.5–2 Hz": 0.364,
+     "2–5 Hz": 0.024,
+     "5–15 Hz": 0.01,
+     "15–50 Hz": 0.002
+    },
+    "helix": {
+     "0.05–0.5 Hz": 0.598,
+     "0.5–2 Hz": 0.371,
+     "2–5 Hz": 0.02,
+     "5–15 Hz": 0.006,
+     "15–50 Hz": 0.003
+    },
+    "hover_until_landing": {
+     "0.05–0.5 Hz": 0.409,
+     "0.5–2 Hz": 0.519,
+     "2–5 Hz": 0.055,
+     "5–15 Hz": 0.013,
+     "15–50 Hz": 0.006
+    },
+    "linear_ramp": {
+     "0.05–0.5 Hz": 0.589,
+     "0.5–2 Hz": 0.392,
+     "2–5 Hz": 0.009,
+     "5–15 Hz": 0.003,
+     "15–50 Hz": 0.002
+    },
+    "lissajous": {
+     "0.05–0.5 Hz": 0.467,
+     "0.5–2 Hz": 0.514,
+     "2–5 Hz": 0.012,
+     "5–15 Hz": 0.006,
+     "15–50 Hz": 0.001
+    },
+    "multisine_sysid": {
+     "0.05–0.5 Hz": 0.271,
+     "0.5–2 Hz": 0.432,
+     "2–5 Hz": 0.197,
+     "5–15 Hz": 0.097,
+     "15–50 Hz": 0.003
+    },
+    "oval": {
+     "0.05–0.5 Hz": 0.516,
+     "0.5–2 Hz": 0.467,
+     "2–5 Hz": 0.011,
+     "5–15 Hz": 0.007,
+     "15–50 Hz": 0.002
+    },
+    "random_waypoints": {
+     "0.05–0.5 Hz": 0.513,
+     "0.5–2 Hz": 0.317,
+     "2–5 Hz": 0.039,
+     "5–15 Hz": 0.06,
+     "15–50 Hz": 0.071
+    },
+    "staircase_climb": {
+     "0.05–0.5 Hz": 0.532,
+     "0.5–2 Hz": 0.458,
+     "2–5 Hz": 0.009,
+     "5–15 Hz": 0.001,
+     "15–50 Hz": 0.0
+    },
+    "star": {
+     "0.05–0.5 Hz": 0.279,
+     "0.5–2 Hz": 0.629,
+     "2–5 Hz": 0.046,
+     "5–15 Hz": 0.014,
+     "15–50 Hz": 0.001
+    },
+    "trefoil": {
+     "0.05–0.5 Hz": 0.722,
+     "0.5–2 Hz": 0.204,
+     "2–5 Hz": 0.028,
+     "5–15 Hz": 0.015,
+     "15–50 Hz": 0.005
+    }
+   },
+   "roll vi sai": {
+    "circle": {
+     "0.05–0.5 Hz": 0.424,
+     "0.5–2 Hz": 0.057,
+     "2–5 Hz": 0.245,
+     "5–15 Hz": 0.255,
+     "15–50 Hz": 0.029
+    },
+    "figure_eight": {
+     "0.05–0.5 Hz": 0.649,
+     "0.5–2 Hz": 0.042,
+     "2–5 Hz": 0.139,
+     "5–15 Hz": 0.126,
+     "15–50 Hz": 0.023
+    },
+    "helix": {
+     "0.05–0.5 Hz": 0.649,
+     "0.5–2 Hz": 0.044,
+     "2–5 Hz": 0.107,
+     "5–15 Hz": 0.127,
+     "15–50 Hz": 0.03
+    },
+    "hover_until_landing": {
+     "0.05–0.5 Hz": 0.229,
+     "0.5–2 Hz": 0.095,
+     "2–5 Hz": 0.14,
+     "5–15 Hz": 0.271,
+     "15–50 Hz": 0.264
+    },
+    "linear_ramp": {
+     "0.05–0.5 Hz": 0.398,
+     "0.5–2 Hz": 0.069,
+     "2–5 Hz": 0.097,
+     "5–15 Hz": 0.224,
+     "15–50 Hz": 0.186
+    },
+    "lissajous": {
+     "0.05–0.5 Hz": 0.6,
+     "0.5–2 Hz": 0.068,
+     "2–5 Hz": 0.171,
+     "5–15 Hz": 0.137,
+     "15–50 Hz": 0.024
+    },
+    "multisine_sysid": {
+     "0.05–0.5 Hz": 0.018,
+     "0.5–2 Hz": 0.09,
+     "2–5 Hz": 0.778,
+     "5–15 Hz": 0.111,
+     "15–50 Hz": 0.003
+    },
+    "oval": {
+     "0.05–0.5 Hz": 0.531,
+     "0.5–2 Hz": 0.077,
+     "2–5 Hz": 0.192,
+     "5–15 Hz": 0.153,
+     "15–50 Hz": 0.034
+    },
+    "random_waypoints": {
+     "0.05–0.5 Hz": 0.563,
+     "0.5–2 Hz": 0.086,
+     "2–5 Hz": 0.146,
+     "5–15 Hz": 0.154,
+     "15–50 Hz": 0.052
+    },
+    "staircase_climb": {
+     "0.05–0.5 Hz": 0.4,
+     "0.5–2 Hz": 0.118,
+     "2–5 Hz": 0.12,
+     "5–15 Hz": 0.172,
+     "15–50 Hz": 0.19
+    },
+    "star": {
+     "0.05–0.5 Hz": 0.524,
+     "0.5–2 Hz": 0.073,
+     "2–5 Hz": 0.148,
+     "5–15 Hz": 0.21,
+     "15–50 Hz": 0.037
+    },
+    "trefoil": {
+     "0.05–0.5 Hz": 0.289,
+     "0.5–2 Hz": 0.058,
+     "2–5 Hz": 0.238,
+     "5–15 Hz": 0.352,
+     "15–50 Hz": 0.051
+    }
+   },
+   "gyro x": {
+    "circle": {
+     "0.05–0.5 Hz": 0.026,
+     "0.5–2 Hz": 0.44,
+     "2–5 Hz": 0.406,
+     "5–15 Hz": 0.108,
+     "15–50 Hz": 0.002
+    },
+    "figure_eight": {
+     "0.05–0.5 Hz": 0.207,
+     "0.5–2 Hz": 0.38,
+     "2–5 Hz": 0.355,
+     "5–15 Hz": 0.07,
+     "15–50 Hz": 0.002
+    },
+    "helix": {
+     "0.05–0.5 Hz": 0.062,
+     "0.5–2 Hz": 0.531,
+     "2–5 Hz": 0.244,
+     "5–15 Hz": 0.07,
+     "15–50 Hz": 0.004
+    },
+    "hover_until_landing": {
+     "0.05–0.5 Hz": 0.021,
+     "0.5–2 Hz": 0.285,
+     "2–5 Hz": 0.285,
+     "5–15 Hz": 0.355,
+     "15–50 Hz": 0.055
+    },
+    "linear_ramp": {
+     "0.05–0.5 Hz": 0.04,
+     "0.5–2 Hz": 0.52,
+     "2–5 Hz": 0.152,
+     "5–15 Hz": 0.26,
+     "15–50 Hz": 0.025
+    },
+    "lissajous": {
+     "0.05–0.5 Hz": 0.085,
+     "0.5–2 Hz": 0.382,
+     "2–5 Hz": 0.449,
+     "5–15 Hz": 0.08,
+     "15–50 Hz": 0.003
+    },
+    "multisine_sysid": {
+     "0.05–0.5 Hz": 0.007,
+     "0.5–2 Hz": 0.425,
+     "2–5 Hz": 0.541,
+     "5–15 Hz": 0.026,
+     "15–50 Hz": 0.0
+    },
+    "oval": {
+     "0.05–0.5 Hz": 0.04,
+     "0.5–2 Hz": 0.418,
+     "2–5 Hz": 0.416,
+     "5–15 Hz": 0.107,
+     "15–50 Hz": 0.003
+    },
+    "random_waypoints": {
+     "0.05–0.5 Hz": 0.134,
+     "0.5–2 Hz": 0.618,
+     "2–5 Hz": 0.201,
+     "5–15 Hz": 0.044,
+     "15–50 Hz": 0.003
+    },
+    "staircase_climb": {
+     "0.05–0.5 Hz": 0.021,
+     "0.5–2 Hz": 0.455,
+     "2–5 Hz": 0.251,
+     "5–15 Hz": 0.232,
+     "15–50 Hz": 0.042
+    },
+    "star": {
+     "0.05–0.5 Hz": 0.156,
+     "0.5–2 Hz": 0.565,
+     "2–5 Hz": 0.185,
+     "5–15 Hz": 0.066,
+     "15–50 Hz": 0.002
+    },
+    "trefoil": {
+     "0.05–0.5 Hz": 0.034,
+     "0.5–2 Hz": 0.504,
+     "2–5 Hz": 0.334,
+     "5–15 Hz": 0.101,
+     "15–50 Hz": 0.002
+    }
+   }
+  },
+  "m6": {
+   "z_ground_m": 0.055753,
+   "n_samples": 10121,
+   "n_below_4R": 8500,
+   "flights_below_4R": 71,
+   "force_ratio_below_2R": 1.0870370161219904,
+   "normalization_drift_above_5R": 0.011230474846296334,
+   "status": "qualitative sign only; confounded with ground contact and transients"
+  },
+  "tracking": {
+   "by_controller": {
+    "mellinger": {
+     "rmse_raw_m": 0.5701,
+     "rmse_lag_comp_m": 0.1657
+    },
+    "pid": {
+     "rmse_raw_m": 0.3708,
+     "rmse_lag_comp_m": 0.1364
+    }
+   },
+   "paper_task2": {
+    "pid_rmse_m": 0.29,
+    "pid_divergence_pct": 4.2,
+    "mellinger_rmse_m": 0.28,
+    "mellinger_divergence_pct": 0.01
+   }
+  },
+  "manifest_counts": {
+   "calibration": 24,
+   "test": 49,
+   "validation": 14
+  },
+  "flagged_flights": [
+   "B12_staircase_climb_rep1",
+   "B2_circle_medium_rep3",
+   "B6_linear_ramp_rep1",
+   "B6_linear_ramp_rep4",
+   "B7_oval_slow_rep1",
+   "B7_oval_slow_rep2",
+   "B9_trefoil_fast_rep10",
+   "B9_trefoil_fast_rep15",
+   "B9_trefoil_fast_rep2",
+   "B9_trefoil_medium_rep13",
+   "B9_trefoil_medium_rep15"
+  ],
+  "card": [
+   {
+    "mechanism": "M1 lực đẩy + điện áp",
+    "measured": "ε = 1.69; u_hover = 2.94 V; T/W(3,7 V) ≈ 1.47; PWM đã bù pin (c = -1.00)",
+    "data": "mọi chuyến bay được",
+    "confidence": "cao (hai nguồn IMU/Vicon khớp)",
+    "sim_comparison": "cần ánh xạ điện áp → RPM (IDSIA)"
+   },
+   {
+    "mechanism": "M2 động học actuator",
+    "measured": "trễ tổng ≈ 40 ms (d = 30 ms, τ ≈ 10 ms)",
+    "data": "multisine",
+    "confidence": "trung bình (100 Hz, d và τ tách kém)",
+    "sim_comparison": "so với hằng số thời gian motor của từng sim"
+   },
+   {
+    "mechanism": "M3 yaw k_M",
+    "measured": "ρ = 0.034; R² yaw = 0.23",
+    "data": "multisine",
+    "confidence": "thấp",
+    "sim_comparison": "cf2x.urdf ρ ≈ 0.58"
+   },
+   {
+    "mechanism": "M4 drag",
+    "measured": "c_x ≈ 0.38, c_y ≈ 0.40 1/s, tuyến tính",
+    "data": "mọi họ có v ≥ 0,3 m/s",
+    "confidence": "cao (hai nguồn khớp)",
+    "sim_comparison": "PyBullet 0,077; MuJoCo 0,056 (EDA)"
+   },
+   {
+    "mechanism": "M5 trễ lệnh",
+    "measured": "actuator ≈ 40 ms; EKF ≈ 34 ms; vòng góc ≈ 121 ms",
+    "data": "mọi chuyến",
+    "confidence": "trung bình",
+    "sim_comparison": "sim không có trễ truyền mặc định"
+   },
+   {
+    "mechanism": "M6 ground effect",
+    "measured": "dấu hiệu +9% ở h/R < 2 (8500 mẫu, chỉ lúc cất/hạ)",
+    "data": "—",
+    "confidence": "thấp (lẫn tiếp xúc đất)",
+    "sim_comparison": "chỉ quét trong sim"
+   }
+  ]
+ }
+}

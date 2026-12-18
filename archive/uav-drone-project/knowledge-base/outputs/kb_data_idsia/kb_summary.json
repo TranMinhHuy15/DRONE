@@ -1,0 +1,869 @@
+{
+ "notebook": "kb_data_idsia",
+ "python": "3.13.18",
+ "figures": [
+  "battery_per_run.png",
+  "trajectory_gallery.png",
+  "excitation_bands.png",
+  "m1_thrust_rpm.png",
+  "m2_motor_dynamics.png",
+  "rotation_and_rotor_inertia.png",
+  "m4_drag.png",
+  "prediction_ablation.png"
+ ],
+ "tables": [
+  "inventory",
+  "dictionary_main",
+  "dictionary_raw",
+  "units_frames_sources",
+  "envelope_by_family",
+  "m1_per_run",
+  "m1_kF_reference",
+  "m2_motor_model_fit",
+  "m1_command_to_speed_static",
+  "rotation_best_lag_per_axis_ms",
+  "rotation_coefficients_model_B",
+  "rotation_r2_train_test",
+  "m4_drag_by_family",
+  "m4_drag_summary",
+  "m5_lags",
+  "m6_altitude",
+  "firmware_columns",
+  "idsia_code_vs_measured",
+  "prediction_h50_ablation_vs_paper",
+  "mechanism_knowledge_card"
+ ],
+ "checks": {
+  "main_files": 15,
+  "raw_files": 16,
+  "main_train_samples": 55599,
+  "main_test_samples": 19497,
+  "main_raw_alignment_min_corr": 0.9994139692105125,
+  "pole_pairs": 6,
+  "omega_frame_body": true,
+  "m1_kF_vs_idsia_code": 3.739402239091359e-08,
+  "m2_tau_ms": 30.0,
+  "m2_delay_ms": 10,
+  "real_layout_roll_pitch_match_canonical": {
+   "x": true,
+   "y": true
+  },
+  "yaw_sign_vs_canonical": true,
+  "rotor_inertia_term_same_sign_as_yaw": true,
+  "naive_reproduction_rel_err": -0.006047185642290009
+ },
+ "asserts": {
+  "main_files": {
+   "pass": true,
+   "value": 15,
+   "expect": 15,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "raw_files": {
+   "pass": true,
+   "value": 16,
+   "expect": 16,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "main_test_samples": {
+   "pass": true,
+   "value": 19497,
+   "expect": 19497,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "main_raw_alignment_min_corr": {
+   "pass": true,
+   "value": 0.9994139692105125,
+   "expect": null,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "pole_pairs": {
+   "pass": true,
+   "value": 6,
+   "expect": 6,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "m1_kF_vs_idsia_code": {
+   "pass": true,
+   "value": 3.739402239091359e-08,
+   "expect": 3.72e-08,
+   "rtol": 0.05,
+   "atol": null,
+   "note": ""
+  },
+  "real_layout_roll_pitch_match_canonical": {
+   "pass": true,
+   "value": {
+    "x": true,
+    "y": true
+   },
+   "expect": null,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  },
+  "naive_reproduction_rel_err": {
+   "pass": true,
+   "value": -0.006047185642290009,
+   "expect": null,
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  }
+ },
+ "asserts_failed": [],
+ "kb": {
+  "inventory": [
+   {
+    "run": "chirp_20251017_run1",
+    "family": "chirp",
+    "split": "train",
+    "rows_raw": 6533,
+    "dur_raw_s": 65.32000000000001,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.6389999389648438,
+    "vbat_end": 3.67300009727478,
+    "sha256_raw": "b77d16861f4e0370",
+    "main_run": "chirp_20251017_run1",
+    "rows_main": 6000.0,
+    "dur_main_s": 59.99,
+    "raw_offset": 252.0,
+    "align_corr": 0.9999922769863859,
+    "sha256_main": "00e19738869e223c"
+   },
+   {
+    "run": "chirp_20251017_run2",
+    "family": "chirp",
+    "split": "train",
+    "rows_raw": 6505,
+    "dur_raw_s": 65.04,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.58650004863739,
+    "vbat_end": 3.625999927520752,
+    "sha256_raw": "182b8f43a77916b9",
+    "main_run": "chirp_20251017_run2",
+    "rows_main": 6000.0,
+    "dur_main_s": 59.99,
+    "raw_offset": 247.0,
+    "align_corr": 0.9999908998599754,
+    "sha256_main": "6e5587da5055fc62"
+   },
+   {
+    "run": "chirp_20251017_run3",
+    "family": "chirp",
+    "split": "train",
+    "rows_raw": 6481,
+    "dur_raw_s": 64.8,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.559999942779541,
+    "vbat_end": 3.562999963760376,
+    "sha256_raw": "9190300ae335a94e",
+    "main_run": "chirp_20251017_run3",
+    "rows_main": 6000.0,
+    "dur_main_s": 59.99,
+    "raw_offset": 247.0,
+    "align_corr": 0.9999955254499512,
+    "sha256_main": "f151f009f23da675"
+   },
+   {
+    "run": "chirp_20251017_run4",
+    "family": "chirp",
+    "split": "train",
+    "rows_raw": 6490,
+    "dur_raw_s": 64.89,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.9665000438690186,
+    "vbat_end": 3.900000095367432,
+    "sha256_raw": "8c3727bddbac09ce",
+    "main_run": "chirp_20251017_run4",
+    "rows_main": 6000.0,
+    "dur_main_s": 59.99,
+    "raw_offset": 250.0,
+    "align_corr": 0.9999969539991422,
+    "sha256_main": "f07baf341a2ee55c"
+   },
+   {
+    "run": "melon_20251017_run1",
+    "family": "melon",
+    "split": "test",
+    "rows_raw": 6995,
+    "dur_raw_s": 69.94,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.781999945640564,
+    "vbat_end": 3.7445000410079956,
+    "sha256_raw": "cfd2585e335472f8",
+    "main_run": "melon_20251017_run1",
+    "rows_main": 6499.0,
+    "dur_main_s": 64.98,
+    "raw_offset": 247.0,
+    "align_corr": 0.9999908920722039,
+    "sha256_main": "41137fbe34e8f3ec"
+   },
+   {
+    "run": "melon_20251017_run2",
+    "family": "melon",
+    "split": "test",
+    "rows_raw": 6994,
+    "dur_raw_s": 69.93,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.8925000429153442,
+    "vbat_end": 3.815999984741211,
+    "sha256_raw": "893c7830e61aa7ec",
+    "main_run": "melon_20251017_run2",
+    "rows_main": 6499.0,
+    "dur_main_s": 64.97999999999999,
+    "raw_offset": 243.0,
+    "align_corr": 0.9999761326104488,
+    "sha256_main": "851771f39ad89142"
+   },
+   {
+    "run": "melon_20251017_run3",
+    "family": "melon",
+    "split": "test",
+    "rows_raw": 6983,
+    "dur_raw_s": 69.82000000000001,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.753000020980835,
+    "vbat_end": 3.7100000381469727,
+    "sha256_raw": "b831ffc7c3d2fe8b",
+    "main_run": "melon_20251017_run3",
+    "rows_main": 6499.0,
+    "dur_main_s": 64.98,
+    "raw_offset": 249.0,
+    "align_corr": 0.9999625587315928,
+    "sha256_main": "f7bc4e38086d8674"
+   },
+   {
+    "run": "random_20251017_run1",
+    "family": "random",
+    "split": "train",
+    "rows_raw": 6419,
+    "dur_raw_s": 64.18,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.8320000171661377,
+    "vbat_end": 3.621000051498413,
+    "sha256_raw": "9ec55430e93e340e",
+    "main_run": "random_20251017_run1",
+    "rows_main": 6000.0,
+    "dur_main_s": 59.99,
+    "raw_offset": 254.0,
+    "align_corr": 0.9999632873871107,
+    "sha256_main": "44b457f31ac71d6f"
+   },
+   {
+    "run": "random_20251017_run2",
+    "family": "random",
+    "split": "train",
+    "rows_raw": 6538,
+    "dur_raw_s": 65.37,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.7024999856948853,
+    "vbat_end": 3.694999933242798,
+    "sha256_raw": "b3e88a7878a55c58",
+    "main_run": "random_20251017_run2",
+    "rows_main": 6000.0,
+    "dur_main_s": 59.99,
+    "raw_offset": 250.0,
+    "align_corr": 0.9999963275911441,
+    "sha256_main": "64f382ee8c06f713"
+   },
+   {
+    "run": "random_20251017_run3",
+    "family": "random",
+    "split": "train",
+    "rows_raw": 6597,
+    "dur_raw_s": 65.96000000000001,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.609999895095825,
+    "vbat_end": 3.635999917984009,
+    "sha256_raw": "e820dff4e90f2e97",
+    "main_run": "random_20251017_run3",
+    "rows_main": 6000.0,
+    "dur_main_s": 59.99,
+    "raw_offset": 249.0,
+    "align_corr": 0.999979056109688,
+    "sha256_main": "716058325a802ea6"
+   },
+   {
+    "run": "random_20251017_run4",
+    "family": "random",
+    "split": "train",
+    "rows_raw": 6602,
+    "dur_raw_s": 66.01,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.546999931335449,
+    "vbat_end": 3.5840001106262207,
+    "sha256_raw": "128d2d68ccb82fc4",
+    "main_run": "random_20251017_run4",
+    "rows_main": 5999.0,
+    "dur_main_s": 59.98,
+    "raw_offset": 254.0,
+    "align_corr": 0.9999811804934666,
+    "sha256_main": "15445bf88620a5e8"
+   },
+   {
+    "run": "square_20251017_run1",
+    "family": "square",
+    "split": "không có trong main",
+    "rows_raw": 6973,
+    "dur_raw_s": 69.72,
+    "flying_frac_raw": 0.4748314929011903,
+    "vbat_start": 3.953000068664551,
+    "vbat_end": 3.7869999408721924,
+    "sha256_raw": "6f806b0c0310915b",
+    "main_run": NaN,
+    "rows_main": NaN,
+    "dur_main_s": NaN,
+    "raw_offset": NaN,
+    "align_corr": NaN,
+    "sha256_main": NaN
+   },
+   {
+    "run": "square_20251017_run2",
+    "family": "square",
+    "split": "train",
+    "rows_raw": 2310,
+    "dur_raw_s": 23.09,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.7309999465942383,
+    "vbat_end": 3.615000009536743,
+    "sha256_raw": "bdaad3e9ec85ecb2",
+    "main_run": "square_20251017_run2",
+    "rows_main": 1900.0,
+    "dur_main_s": 18.99,
+    "raw_offset": 239.0,
+    "align_corr": 0.9999448858822501,
+    "sha256_main": "3b47b3712915aff4"
+   },
+   {
+    "run": "square_20251017_run3",
+    "family": "square",
+    "split": "train",
+    "rows_raw": 2495,
+    "dur_raw_s": 24.94,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.6074999570846558,
+    "vbat_end": 3.67300009727478,
+    "sha256_raw": "086ac262d5ef1167",
+    "main_run": "square_20251017_run3",
+    "rows_main": 1900.0,
+    "dur_main_s": 18.99,
+    "raw_offset": 244.0,
+    "align_corr": 0.9999886385027069,
+    "sha256_main": "199f1de08d8da483"
+   },
+   {
+    "run": "square_20251017_run4",
+    "family": "square",
+    "split": "train",
+    "rows_raw": 2499,
+    "dur_raw_s": 24.98,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.575500011444092,
+    "vbat_end": 3.651999950408936,
+    "sha256_raw": "82b1e968fd044dd8",
+    "main_run": "square_20251017_run4",
+    "rows_main": 1900.0,
+    "dur_main_s": 18.99,
+    "raw_offset": 249.0,
+    "align_corr": 0.9999698295247269,
+    "sha256_main": "76b6a2e240061268"
+   },
+   {
+    "run": "square_20251017_run5",
+    "family": "square",
+    "split": "train",
+    "rows_raw": 2484,
+    "dur_raw_s": 24.83,
+    "flying_frac_raw": 1.0,
+    "vbat_start": 3.5575000047683716,
+    "vbat_end": 3.63100004196167,
+    "sha256_raw": "6edc71636d7d603d",
+    "main_run": "square_20251017_run1",
+    "rows_main": 1900.0,
+    "dur_main_s": 18.989999999999995,
+    "raw_offset": 249.0,
+    "align_corr": 0.9994139692105125,
+    "sha256_main": "9b458d207d0a5e21"
+   }
+  ],
+  "units": {
+   "pole_pairs": 6,
+   "omega_frame": "body",
+   "corr_w_body": 0.9895583599705335,
+   "corr_w_world": 0.9724895809725193,
+   "abody_xy_corr_vicon": 0.7739813349204956,
+   "abody_z_corr_vicon": 0.9840631765485754
+  },
+  "envelope": {
+   "chirp": {
+    "speed_p95": 2.075,
+    "acc_p95": 5.895,
+    "tilt_p95": 26.769,
+    "wxy_p95": 1.385,
+    "wz_p95": 0.229,
+    "rpm_p05": 14750.782,
+    "rpm_med": 16450.479,
+    "rpm_p95": 18980.503,
+    "z_min": 0.52,
+    "z_max": 1.782
+   },
+   "melon": {
+    "speed_p95": 1.952,
+    "acc_p95": 4.965,
+    "tilt_p95": 28.11,
+    "wxy_p95": 1.467,
+    "wz_p95": 0.448,
+    "rpm_p05": 13907.469,
+    "rpm_med": 16813.465,
+    "rpm_p95": 19155.168,
+    "z_min": 0.555,
+    "z_max": 2.039
+   },
+   "random": {
+    "speed_p95": 2.034,
+    "acc_p95": 5.237,
+    "tilt_p95": 27.652,
+    "wxy_p95": 1.32,
+    "wz_p95": 0.244,
+    "rpm_p05": 15023.065,
+    "rpm_med": 16671.489,
+    "rpm_p95": 18076.688,
+    "z_min": 0.563,
+    "z_max": 2.056
+   },
+   "square": {
+    "speed_p95": 2.42,
+    "acc_p95": 10.123,
+    "tilt_p95": 53.901,
+    "wxy_p95": 4.941,
+    "wz_p95": 0.321,
+    "rpm_p05": 13311.303,
+    "rpm_med": 16861.528,
+    "rpm_p95": 20903.773,
+    "z_min": 0.512,
+    "z_max": 1.648
+   }
+  },
+  "excitation": {
+   "Σω": {
+    "chirp": {
+     "0.05–0.5 Hz": 0.795,
+     "0.5–2 Hz": 0.174,
+     "2–5 Hz": 0.025,
+     "5–15 Hz": 0.006,
+     "15–50 Hz": 0.0
+    },
+    "melon": {
+     "0.05–0.5 Hz": 0.716,
+     "0.5–2 Hz": 0.229,
+     "2–5 Hz": 0.046,
+     "5–15 Hz": 0.005,
+     "15–50 Hz": 0.0
+    },
+    "random": {
+     "0.05–0.5 Hz": 0.472,
+     "0.5–2 Hz": 0.366,
+     "2–5 Hz": 0.141,
+     "5–15 Hz": 0.017,
+     "15–50 Hz": 0.001
+    },
+    "square": {
+     "0.05–0.5 Hz": 0.072,
+     "0.5–2 Hz": 0.483,
+     "2–5 Hz": 0.431,
+     "5–15 Hz": 0.018,
+     "15–50 Hz": 0.001
+    }
+   },
+   "roll vi sai ω": {
+    "chirp": {
+     "0.05–0.5 Hz": 0.726,
+     "0.5–2 Hz": 0.124,
+     "2–5 Hz": 0.017,
+     "5–15 Hz": 0.103,
+     "15–50 Hz": 0.03
+    },
+    "melon": {
+     "0.05–0.5 Hz": 0.707,
+     "0.5–2 Hz": 0.153,
+     "2–5 Hz": 0.029,
+     "5–15 Hz": 0.082,
+     "15–50 Hz": 0.03
+    },
+    "random": {
+     "0.05–0.5 Hz": 0.829,
+     "0.5–2 Hz": 0.084,
+     "2–5 Hz": 0.015,
+     "5–15 Hz": 0.053,
+     "15–50 Hz": 0.018
+    },
+    "square": {
+     "0.05–0.5 Hz": 0.072,
+     "0.5–2 Hz": 0.483,
+     "2–5 Hz": 0.187,
+     "5–15 Hz": 0.198,
+     "15–50 Hz": 0.041
+    }
+   },
+   "yaw vi sai ω": {
+    "chirp": {
+     "0.05–0.5 Hz": 0.289,
+     "0.5–2 Hz": 0.548,
+     "2–5 Hz": 0.081,
+     "5–15 Hz": 0.062,
+     "15–50 Hz": 0.008
+    },
+    "melon": {
+     "0.05–0.5 Hz": 0.139,
+     "0.5–2 Hz": 0.727,
+     "2–5 Hz": 0.063,
+     "5–15 Hz": 0.017,
+     "15–50 Hz": 0.002
+    },
+    "random": {
+     "0.05–0.5 Hz": 0.197,
+     "0.5–2 Hz": 0.657,
+     "2–5 Hz": 0.094,
+     "5–15 Hz": 0.036,
+     "15–50 Hz": 0.008
+    },
+    "square": {
+     "0.05–0.5 Hz": 0.015,
+     "0.5–2 Hz": 0.358,
+     "2–5 Hz": 0.461,
+     "5–15 Hz": 0.109,
+     "15–50 Hz": 0.003
+    }
+   }
+  },
+  "m1": {
+   "kF_N_s2": 3.739402239091359e-08,
+   "kF_over_m": 8.309782753536354e-07,
+   "r2_train": 0.890821017455081,
+   "r2_test": 0.9355260946937001,
+   "p_best": 1.925,
+   "eps_omega_median": 1.9196173034183575,
+   "hover_rpm": 16618.495070365072,
+   "max_rpm_p995": 20756.488070824213,
+   "thrust_to_weight_at_observed_max": 1.600831562029881,
+   "idsia_code_Kt": 3.72e-08
+  },
+  "m2": {
+   "delay_ms": 10,
+   "tau_ms": 30.0,
+   "r2": 0.9334358120945796,
+   "static_b": 0.6896257766016589,
+   "gamma_vbat": 0.6570380598486771,
+   "gamma_se": 0.0015704227213423022,
+   "gamma_between_runs": 0.7136845667096102,
+   "gamma_between_se": 0.020979863759416736,
+   "gain_rad_s_per_unit": 1893.5097558568998,
+   "offset_rad_s": 548.8317391046648,
+   "gamma_per_run": {
+    "chirp_20251017_run1": -0.4643754236848382,
+    "chirp_20251017_run2": -0.5648659769958326,
+    "chirp_20251017_run3": -0.31367898373942577,
+    "chirp_20251017_run4": 0.07074720119391761,
+    "melon_20251017_run1": 0.36474829829404903,
+    "melon_20251017_run2": 0.43874442739817965,
+    "melon_20251017_run3": 0.34680730252949604,
+    "random_20251017_run1": 0.5322943186813351,
+    "random_20251017_run2": 0.44620384742748487,
+    "random_20251017_run3": 0.38174968609024,
+    "random_20251017_run4": 0.4173935823263771,
+    "square_20251017_run1": 0.1448853707018253,
+    "square_20251017_run2": -0.42371083188899195,
+    "square_20251017_run3": -0.4723262767711107,
+    "square_20251017_run4": -0.27457718084754285,
+    "square_20251017_run5": -0.3821445123616965
+   }
+  },
+  "layout": {
+   "match_canonical": {
+    "x": true,
+    "y": true,
+    "z": true
+   },
+   "idsia_code_yaw_sign": [
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "lags_ms_A": {
+    "x": 10,
+    "y": 10,
+    "z": -40
+   },
+   "lags_ms_B": {
+    "x": -40,
+    "y": -40,
+    "z": 10
+   },
+   "lag_ms_B": 10,
+   "yaw_r2_A_best_any_lag": 0.4347297465658262,
+   "yaw_r2_B_at_A_lag": 0.46190721576417615,
+   "yaw_torque_std_contrib": {
+    "k_M ω²": 0.6111690162437218,
+    "J_r ω̇_r": 2.1286845289096528
+   },
+   "r2_train_A": {
+    "x": 0.20351209322947827,
+    "y": 0.11671869193415296,
+    "z": 0.4347297465658262
+   },
+   "r2_test_A": {
+    "x": -0.12968080763399814,
+    "y": -0.11538080381034654,
+    "z": 0.15925028524704132
+   },
+   "r2_train_B": {
+    "x": 0.39442641587332683,
+    "y": 0.3766934346611701,
+    "z": 0.8379631012459867
+   },
+   "r2_test_B": {
+    "x": 0.2266759188250732,
+    "y": 0.2590112719060653,
+    "z": 0.6636372210592505
+   },
+   "rho": 0.30451888762368096,
+   "J_est": {
+    "Jx": 0.0002366324022919823,
+    "Jy": 0.0005065328761223526
+   },
+   "Jr_over_Jz": 0.0010821201291243718,
+   "rotor_inertia_sign_matches_yaw": true,
+   "beta": {
+    "x": [
+     -4.1400584892232635e-06,
+     -3.885605519238177e-06,
+     4.941128437928609e-06,
+     2.8110519958398866e-06,
+     0.0030825370360888,
+     0.003642191136031009,
+     -0.003523589614680664,
+     -0.003362934037092423,
+     0.5848215053252098
+    ],
+    "y": [
+     -2.5881569490588964e-06,
+     1.297927589513157e-06,
+     2.6468321317147167e-06,
+     -8.378768346391294e-07,
+     0.0029072085798282463,
+     -0.002578788655626639,
+     -0.0036843370548789675,
+     0.003420076799828493,
+     -1.7481378267815377
+    ],
+    "z": [
+     -1.1741484937095904e-06,
+     8.787560665988006e-07,
+     -1.256764426630756e-06,
+     1.4949826517081896e-06,
+     -0.0010316466744626353,
+     0.0010703078364390057,
+     -0.0011374176776984305,
+     0.0010891083278974161,
+     0.10616864815071139
+    ]
+   }
+  },
+  "m4": {
+   "x": {
+    "c_median": 0.35308,
+    "c_cv_across_runs": 0.318826,
+    "kd_median": 5.2e-05,
+    "kd_cv_across_runs": 0.335534,
+    "c_equiv_at_hover": 0.35863
+   },
+   "y": {
+    "c_median": 0.317235,
+    "c_cv_across_runs": 0.408988,
+    "kd_median": 4.5e-05,
+    "kd_cv_across_runs": 0.429013,
+    "c_equiv_at_hover": 0.316144
+   },
+   "r2_lin_median": 0.5500713142515066,
+   "r2_rotor_median": 0.5672854596126521,
+   "r2_quad_median": 0.5579221487946466
+  },
+  "m5": {
+   "cmd_to_rpm_delay_ms": 10,
+   "cmd_to_rpm_tau_ms": 30.0,
+   "rpm_to_wdot_align_ms": 10,
+   "setpoint_to_position_ms": 37.004181485351026,
+   "processed_vs_raw_mocap_ms": 7.909861366825169
+  },
+  "m6": {
+   "z_min_main": 0.4584974818150073,
+   "z_min_raw_flying": 0.033,
+   "status": "N/A: main bay ở z ≥ z_min, raw chỉ có cất cánh ngắn"
+  },
+  "firmware_columns": {
+   "torch_yaw_equals_thrust": 0.9983617661363535,
+   "corr_thrust_sumcmd": 0.14516230561777005,
+   "corr_troll_cmd": 0.028899896218641342
+  },
+  "idsia_code": {
+   "facts": {
+    "ω̇ bị nhân 0 (quay không có động lực học)": true,
+    "Kt = 3.72e-08": true,
+    "Kc = 7.74e-12": true,
+    "arm = 0.0353 nhân thẳng vào lực (không chia √2)": true,
+    "J = diag(2.3951e-5, 2.3951e-5, 3.2347e-6)": true,
+    "thrust_to_weight = 2.0 (kẹp lực)": true,
+    "không có drag": true
+   },
+   "comparison": [
+    {
+     "đại_lượng": "k_F (N·s²/rad²)",
+     "code": "3.72e-08",
+     "đo": "3.739402239091359e-08"
+    },
+    {
+     "đại_lượng": "κ = k_M/k_F (m)",
+     "code": "0.00020806451612903227",
+     "đo": NaN
+    },
+    {
+     "đại_lượng": "J_x (kg·m²)",
+     "code": "2.3951e-05",
+     "đo": "0.0002366324022919823"
+    },
+    {
+     "đại_lượng": "J_z / J_x",
+     "code": "0.1350549037618471",
+     "đo": NaN
+    },
+    {
+     "đại_lượng": "ρ = κ J_x/(arm_xy J_z)",
+     "code": "0.04364283534318547",
+     "đo": "0.30451888762368096"
+    },
+    {
+     "đại_lượng": "drag c (1/s)",
+     "code": "0.0",
+     "đo": "0.3351575077021539"
+    },
+    {
+     "đại_lượng": "J_r/J_z (quán tính rotor)",
+     "code": "0.0",
+     "đo": "0.0010821201291243718"
+    },
+    {
+     "đại_lượng": "dấu yaw m1..m4",
+     "code": "+ − + −",
+     "đo": "− + − +"
+    }
+   ]
+  },
+  "prediction_h50": {
+   "P2 + quay + drag": {
+    "mae_pos_m": 0.10828,
+    "p95_pos_m": 0.23862,
+    "mae_rot_deg": 22.08731
+   },
+   "P2-noquay: drag, ω̇ = 0": {
+    "mae_pos_m": 0.11083,
+    "p95_pos_m": 0.21653,
+    "mae_rot_deg": 14.38421
+   },
+   "P3: drag + chỉ quay yaw (mô hình B)": {
+    "mae_pos_m": 0.111,
+    "p95_pos_m": 0.21597,
+    "mae_rot_deg": 15.09067
+   },
+   "phys+res (paper)": {
+    "mae_pos_m": 0.1119,
+    "p95_pos_m": NaN,
+    "mae_rot_deg": NaN
+   },
+   "P0 ≈ Physics IDSIA (ω̇ = 0, không drag)": {
+    "mae_pos_m": 0.12421,
+    "p95_pos_m": 0.23771,
+    "mae_rot_deg": 14.38421
+   },
+   "physics (paper)": {
+    "mae_pos_m": 0.1269,
+    "p95_pos_m": NaN,
+    "mae_rot_deg": NaN
+   },
+   "P1 + quay": {
+    "mae_pos_m": 0.14357,
+    "p95_pos_m": 0.28183,
+    "mae_rot_deg": 22.08731
+   },
+   "residual (paper)": {
+    "mae_pos_m": 0.1712,
+    "p95_pos_m": NaN,
+    "mae_rot_deg": NaN
+   },
+   "LSTM (paper)": {
+    "mae_pos_m": 0.2572,
+    "p95_pos_m": NaN,
+    "mae_rot_deg": NaN
+   },
+   "naive (giữ trạng thái)": {
+    "mae_pos_m": 0.67559,
+    "p95_pos_m": 0.91154,
+    "mae_rot_deg": NaN
+   },
+   "naive (paper)": {
+    "mae_pos_m": 0.6797,
+    "p95_pos_m": NaN,
+    "mae_rot_deg": NaN
+   }
+  },
+  "card": [
+   {
+    "mechanism": "M1 lực đẩy",
+    "measured": "k_F = 3.739e-08 N·s²/rad² (code 3.72e-08); p = 1.93; hover 16,618 RPM; T/W ≥ 1.60",
+    "confidence": "cao",
+    "sim_comparison": "đổi đơn vị rồi so trực tiếp với k_F của từng sim"
+   },
+   {
+    "mechanism": "M2 động học motor",
+    "measured": "d = 10 ms, τ = 30 ms (lệnh → RPM đo); ω ∝ c^0.69",
+    "confidence": "cao (đo trực tiếp)",
+    "sim_comparison": "PyBullet/MuJoCo: tức thời; Crazyflow: có τ"
+   },
+   {
+    "mechanism": "M3 yaw + M3b quán tính rotor",
+    "measured": "J_r/J_z ≈ 1.08e-03 (yaw R² 0,43 → 0.84); ρ = 0.305 (tin cậy thấp); dấu yaw khớp quy ước; R² yaw test 0.66",
+    "confidence": "cao cho M3b, thấp cho ρ",
+    "sim_comparison": "cf2x.urdf ρ ≈ 0,58; NanoBench ρ ≈ 0,034; J_r: PyBullet/MuJoCo không có, Crazyflow cf21B_500 ≈ 7,9e-4"
+   },
+   {
+    "mechanism": "M4 drag",
+    "measured": "c ≈ 0.353 / 0.317 1/s; rotor-drag k_d ≈ 5.2e-05",
+    "confidence": "cao",
+    "sim_comparison": "PyBullet 0,077; MuJoCo 0,056; code IDSIA 0"
+   },
+   {
+    "mechanism": "M5 trễ",
+    "measured": "lệnh → RPM 10 ms + τ; setpoint → vị trí 37 ms",
+    "confidence": "cao",
+    "sim_comparison": "sim không có trễ truyền"
+   },
+   {
+    "mechanism": "M6 ground effect",
+    "measured": "N/A (z ≥ 0.46 m trong main)",
+    "confidence": "—",
+    "sim_comparison": "chỉ quét trong sim"
+   }
+  ]
+ }
+}

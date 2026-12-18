@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "History Length Moves Motor-Level RL Policies Along a Robustness-Precision Frontier: A Cross-Simulator Study on a Nano-Quadrotor (code and data)"
+authors:
+  - family-names: Tran
+    given-names: Minh Huy
+    affiliation: FPT University, Ho Chi Minh City
+  - family-names: Duong
+    given-names: Duy Loi
+    affiliation: FPT University, Ho Chi Minh City
+  - family-names: Tran
+    given-names: Thanh Dat
+    affiliation: FPT University, Ho Chi Minh City
+  - family-names: Hoang
+    given-names: Duy Luu
+    affiliation: FPT University, Ho Chi Minh City
+version: "v3"
+date-released: "2026-12-18"
+repository-code: "https://github.com/TranMinhHuy15/DRONE"
+license: MIT

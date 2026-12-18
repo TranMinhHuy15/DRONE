@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Screening on the validation split (seeds 0 and 1, 20 episodes per cell). Region: number of the 24 actuator cells with completion $\geq 0.9$.
+Anchor columns give the completion rate at the measured actuator ($d{=}1$, $\tau{=}30$\,ms) and at the Crazyflow-native actuator ($\tau{=}60$\,ms, $d{=}1$ or 2).
+RMSE is the tracking error of completed episodes at the measured actuator. CF: Crazyflow-native actuator.}
+\label{tab:screening}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Stage & Arm & Region per seed & Region $\uparrow$ & Measured & CF $d{=}1$ & CF $d{=}2$ & RMSE (cm) $\downarrow$ \\
+\midrule
+G1 & $N_H{=}1$ (baseline) & 8;9 & 8.5 & 0.95 & 0.20 & 0.00 & 3.2 \\
+G1 & $N_H{=}4$ & 9;9 & 9.0 & 1.00 & 0.12 & 0.00 & 2.8 \\
+G1 & $N_H{=}8$ & 12;13 & 12.5 & 1.00 & 0.75 & 0.00 & 3.5 \\
+G1 & $N_H{=}16$ & 16;17 & 16.5 & 1.00 & 1.00 & 0.60 & 10.9 \\
+G1 & $N_H{=}8$, slow-plant oracle & 17;17 & 17.0 & 0.97 & 0.97 & 0.97 & 7.3 \\
+G2 & $N_H{=}8$, hover-filled & 10;9 & 9.5 & 1.00 & 0.10 & 0.00 & 2.8 \\
+G2 & $N_H{=}1$ + rotor speed & 11;8 & 9.5 & 1.00 & 0.12 & 0.00 & 2.4 \\
+G2 & $N_H{=}8$ + measured DR & 19;20 & 19.5 & 1.00 & 1.00 & 1.00 & 9.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,483 @@
+{
+ "runs": [
+  {
+   "sim": "pyb",
+   "engine": "PYB",
+   "drag": false,
+   "action": "cmd",
+   "T1_check_env": {
+    "ok": true,
+    "warnings": [
+     "\u001b[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.\u001b[0m",
+     "\u001b[33mWARN: A Box observation space maximum value is infinity. This is probably too high.\u001b[0m"
+    ]
+   },
+   "T2_hover": {
+    "ok": true,
+    "rpm_rel_err": 0.0,
+    "dpos_m": 2.6045232637272875e-10,
+    "tilt_deg": 0.0
+   },
+   "T3_cmd_path": {
+    "ok": true,
+    "err_step_k": 0.0,
+    "err_step_k1": 0.0,
+    "alpha": 0.25,
+    "delay": 1
+   },
+   "T4_timing": {
+    "ok": true,
+    "truncated_at": 1000,
+    "t": 10.0,
+    "native_time": 10.0,
+    "clock_source": "step_counter*PYB_TIMESTEP"
+   },
+   "T5_seeding": {
+    "ok": true,
+    "ref_seeds": [
+     154,
+     8793
+    ],
+    "max_train_seed": 9774
+   },
+   "T6_crash": {
+    "ok": true,
+    "steps": 54,
+    "reward": -10.0
+   },
+   "T7_obs": {
+    "ok": true,
+    "max_err": 1.5052966539919055e-08
+   },
+   "T8_plant": {
+    "ok": true,
+    "plant_mode": "matched",
+    "phys_mods": [
+     "no_damping",
+     "g981"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "sim": "pyb",
+   "engine": "PYB",
+   "drag": false,
+   "action": "cmd_static",
+   "T1_check_env": {
+    "ok": true,
+    "warnings": [
+     "\u001b[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.\u001b[0m",
+     "\u001b[33mWARN: A Box observation space maximum value is infinity. This is probably too high.\u001b[0m"
+    ]
+   },
+   "T2_hover": {
+    "ok": true,
+    "rpm_rel_err": 0.0,
+    "dpos_m": 2.6045232637272875e-10,
+    "tilt_deg": 0.0
+   },
+   "T3_cmd_path": {
+    "ok": true,
+    "err_step_k": 0.0,
+    "err_step_k1": 0.0,
+    "alpha": 0.25,
+    "delay": 1
+   },
+   "T4_timing": {
+    "ok": true,
+    "truncated_at": 1000,
+    "t": 10.0,
+    "native_time": 10.0,
+    "clock_source": "step_counter*PYB_TIMESTEP"
+   },
+   "T5_seeding": {
+    "ok": true,
+    "ref_seeds": [
+     154,
+     8793
+    ],
+    "max_train_seed": 9774
+   },
+   "T6_crash": {
+    "ok": true,
+    "steps": 51,
+    "reward": -10.0
+   },
+   "T7_obs": {
+    "ok": true,
+    "max_err": 5.253327395315921e-08
+   },
+   "T8_plant": {
+    "ok": true,
+    "plant_mode": "matched",
+    "phys_mods": [
+     "no_damping",
+     "g981"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "sim": "pyb",
+   "engine": "PYB",
+   "drag": true,
+   "action": "cmd",
+   "T1_check_env": {
+    "ok": true,
+    "warnings": [
+     "\u001b[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.\u001b[0m",
+     "\u001b[33mWARN: A Box observation space maximum value is infinity. This is probably too high.\u001b[0m"
+    ]
+   },
+   "T2_hover": {
+    "ok": true,
+    "rpm_rel_err": 0.0,
+    "dpos_m": 2.6045232637272875e-10,
+    "tilt_deg": 0.0
+   },
+   "T3_cmd_path": {
+    "ok": true,
+    "err_step_k": 0.0,
+    "err_step_k1": 0.0,
+    "alpha": 0.25,
+    "delay": 1
+   },
+   "T4_timing": {
+    "ok": true,
+    "truncated_at": 1000,
+    "t": 10.0,
+    "native_time": 10.0,
+    "clock_source": "step_counter*PYB_TIMESTEP"
+   },
+   "T5_seeding": {
+    "ok": true,
+    "ref_seeds": [
+     154,
+     8793
+    ],
+    "max_train_seed": 9774
+   },
+   "T6_crash": {
+    "ok": true,
+    "steps": 54,
+    "reward": -10.0
+   },
+   "T7_obs": {
+    "ok": true,
+    "max_err": 1.5052966539919055e-08
+   },
+   "T8_plant": {
+    "ok": true,
+    "plant_mode": "matched+drag_body",
+    "phys_mods": [
+     "no_damping",
+     "g981",
+     "drag_body_effective"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "sim": "pyb",
+   "engine": "PYB",
+   "drag": true,
+   "action": "cmd_static",
+   "T1_check_env": {
+    "ok": true,
+    "warnings": [
+     "\u001b[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.\u001b[0m",
+     "\u001b[33mWARN: A Box observation space maximum value is infinity. This is probably too high.\u001b[0m"
+    ]
+   },
+   "T2_hover": {
+    "ok": true,
+    "rpm_rel_err": 0.0,
+    "dpos_m": 2.6045232637272875e-10,
+    "tilt_deg": 0.0
+   },
+   "T3_cmd_path": {
+    "ok": true,
+    "err_step_k": 0.0,
+    "err_step_k1": 0.0,
+    "alpha": 0.25,
+    "delay": 1
+   },
+   "T4_timing": {
+    "ok": true,
+    "truncated_at": 1000,
+    "t": 10.0,
+    "native_time": 10.0,
+    "clock_source": "step_counter*PYB_TIMESTEP"
+   },
+   "T5_seeding": {
+    "ok": true,
+    "ref_seeds": [
+     154,
+     8793
+    ],
+    "max_train_seed": 9774
+   },
+   "T6_crash": {
+    "ok": true,
+    "steps": 51,
+    "reward": -10.0
+   },
+   "T7_obs": {
+    "ok": true,
+    "max_err": 5.253327395315921e-08
+   },
+   "T8_plant": {
+    "ok": true,
+    "plant_mode": "matched+drag_body",
+    "phys_mods": [
+     "no_damping",
+     "g981",
+     "drag_body_effective"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "sim": "pyb",
+   "engine": "DYN",
+   "drag": false,
+   "action": "cmd",
+   "T1_check_env": {
+    "ok": true,
+    "warnings": [
+     "\u001b[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.\u001b[0m",
+     "\u001b[33mWARN: A Box observation space maximum value is infinity. This is probably too high.\u001b[0m"
+    ]
+   },
+   "T2_hover": {
+    "ok": true,
+    "rpm_rel_err": 0.0,
+    "dpos_m": 2.604518822835189e-10,
+    "tilt_deg": 0.0
+   },
+   "T3_cmd_path": {
+    "ok": true,
+    "err_step_k": 0.0,
+    "err_step_k1": 0.0,
+    "alpha": 0.25,
+    "delay": 1
+   },
+   "T4_timing": {
+    "ok": true,
+    "truncated_at": 1000,
+    "t": 10.0,
+    "native_time": 10.0,
+    "clock_source": "step_counter*PYB_TIMESTEP"
+   },
+   "T5_seeding": {
+    "ok": true,
+    "ref_seeds": [
+     154,
+     8793
+    ],
+    "max_train_seed": 9774
+   },
+   "T6_crash": {
+    "ok": true,
+    "steps": 54,
+    "reward": -10.0
+   },
+   "T7_obs": {
+    "ok": true,
+    "max_err": 1.5052966539919055e-08
+   },
+   "T8_plant": {
+    "ok": true,
+    "plant_mode": "matched",
+    "phys_mods": [
+     "no_damping",
+     "g981"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "sim": "pyb",
+   "engine": "DYN",
+   "drag": false,
+   "action": "cmd_static",
+   "T1_check_env": {
+    "ok": true,
+    "warnings": [
+     "\u001b[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.\u001b[0m",
+     "\u001b[33mWARN: A Box observation space maximum value is infinity. This is probably too high.\u001b[0m"
+    ]
+   },
+   "T2_hover": {
+    "ok": true,
+    "rpm_rel_err": 0.0,
+    "dpos_m": 2.604518822835189e-10,
+    "tilt_deg": 0.0
+   },
+   "T3_cmd_path": {
+    "ok": true,
+    "err_step_k": 0.0,
+    "err_step_k1": 0.0,
+    "alpha": 0.25,
+    "delay": 1
+   },
+   "T4_timing": {
+    "ok": true,
+    "truncated_at": 1000,
+    "t": 10.0,
+    "native_time": 10.0,
+    "clock_source": "step_counter*PYB_TIMESTEP"
+   },
+   "T5_seeding": {
+    "ok": true,
+    "ref_seeds": [
+     154,
+     8793
+    ],
+    "max_train_seed": 9774
+   },
+   "T6_crash": {
+    "ok": true,
+    "steps": 51,
+    "reward": -10.0
+   },
+   "T7_obs": {
+    "ok": true,
+    "max_err": 6.957803133644802e-08
+   },
+   "T8_plant": {
+    "ok": true,
+    "plant_mode": "matched",
+    "phys_mods": [
+     "no_damping",
+     "g981"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "sim": "pyb",
+   "engine": "DYN",
+   "drag": true,
+   "action": "cmd",
+   "T1_check_env": {
+    "ok": true,
+    "warnings": [
+     "\u001b[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.\u001b[0m",
+     "\u001b[33mWARN: A Box observation space maximum value is infinity. This is probably too high.\u001b[0m"
+    ]
+   },
+   "T2_hover": {
+    "ok": true,
+    "rpm_rel_err": 0.0,
+    "dpos_m": 2.604518822835189e-10,
+    "tilt_deg": 0.0
+   },
+   "T3_cmd_path": {
+    "ok": true,
+    "err_step_k": 0.0,
+    "err_step_k1": 0.0,
+    "alpha": 0.25,
+    "delay": 1
+   },
+   "T4_timing": {
+    "ok": true,
+    "truncated_at": 1000,
+    "t": 10.0,
+    "native_time": 10.0,
+    "clock_source": "step_counter*PYB_TIMESTEP"
+   },
+   "T5_seeding": {
+    "ok": true,
+    "ref_seeds": [
+     154,
+     8793
+    ],
+    "max_train_seed": 9774
+   },
+   "T6_crash": {
+    "ok": true,
+    "steps": 54,
+    "reward": -10.0
+   },
+   "T7_obs": {
+    "ok": true,
+    "max_err": 1.5052966539919055e-08
+   },
+   "T8_plant": {
+    "ok": true,
+    "plant_mode": "matched+drag_body",
+    "phys_mods": [
+     "no_damping",
+     "g981",
+     "drag_body_effective"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "sim": "pyb",
+   "engine": "DYN",
+   "drag": true,
+   "action": "cmd_static",
+   "T1_check_env": {
+    "ok": true,
+    "warnings": [
+     "\u001b[33mWARN: A Box observation space minimum value is -infinity. This is probably too low.\u001b[0m",
+     "\u001b[33mWARN: A Box observation space maximum value is infinity. This is probably too high.\u001b[0m"
+    ]
+   },
+   "T2_hover": {
+    "ok": true,
+    "rpm_rel_err": 0.0,
+    "dpos_m": 2.604518822835189e-10,
+    "tilt_deg": 0.0
+   },
+   "T3_cmd_path": {
+    "ok": true,
+    "err_step_k": 0.0,
+    "err_step_k1": 0.0,
+    "alpha": 0.25,
+    "delay": 1
+   },
+   "T4_timing": {
+    "ok": true,
+    "truncated_at": 1000,
+    "t": 10.0,
+    "native_time": 10.0,
+    "clock_source": "step_counter*PYB_TIMESTEP"
+   },
+   "T5_seeding": {
+    "ok": true,
+    "ref_seeds": [
+     154,
+     8793
+    ],
+    "max_train_seed": 9774
+   },
+   "T6_crash": {
+    "ok": true,
+    "steps": 51,
+    "reward": -10.0
+   },
+   "T7_obs": {
+    "ok": true,
+    "max_err": 6.957803133644802e-08
+   },
+   "T8_plant": {
+    "ok": true,
+    "plant_mode": "matched+drag_body",
+    "phys_mods": [
+     "no_damping",
+     "g981",
+     "drag_body_effective"
+    ]
+   },
+   "ok": true
+  }
+ ],
+ "skipped": [],
+ "n_expected": 8,
+ "all_ok": true
+}

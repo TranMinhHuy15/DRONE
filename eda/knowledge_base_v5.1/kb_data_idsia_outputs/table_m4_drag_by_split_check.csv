@@ -1,0 +1,7 @@
+split,axis,median,count
+fit,x,0.3531,9
+fit,y,0.325,9
+test,x,0.1634,3
+test,y,0.0977,3
+val,x,0.3809,3
+val,y,0.3172,3

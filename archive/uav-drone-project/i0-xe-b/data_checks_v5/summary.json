@@ -1,0 +1,90 @@
+{
+ "kF_reference": 3.72e-08,
+ "split_version": "v5-2026-11-25",
+ "fit_flights": [
+  "chirp_20251017_run1",
+  "chirp_20251017_run2",
+  "chirp_20251017_run3",
+  "random_20251017_run1",
+  "random_20251017_run2",
+  "random_20251017_run3",
+  "square_20251017_run1",
+  "square_20251017_run2",
+  "square_20251017_run3"
+ ],
+ "stats_by_split": [
+  {
+   "split": "fit",
+   "rotor_samples": 166800,
+   "flights": 9,
+   "rpm_main_p50": 16596.379312,
+   "rpm_main_p99": 21170.345888,
+   "rpm_main_p999": 22613.04037,
+   "rpm_main_max": 23760.893826,
+   "rpm_raw_max": 23866.666667,
+   "F_main_max_N": 0.230317,
+   "pct_F_gt_0p2": 0.316547,
+   "pct_F_gt_0p255": 0.0,
+   "pct_cmd_sat": 0.323741,
+   "vbat_min": 3.262,
+   "vbat_max": 3.948,
+   "share_Fgt0p2_confirmed_by_raw": 78.409091,
+   "share_Fgt0p2_with_cmd_sat": 16.098485
+  },
+  {
+   "split": "val",
+   "rotor_samples": 55596,
+   "flights": 3,
+   "rpm_main_p50": 16622.939663,
+   "rpm_main_p99": 21286.331702,
+   "rpm_main_p999": 22956.391257,
+   "rpm_main_max": 24166.112554,
+   "rpm_raw_max": 24450.0,
+   "F_main_max_N": 0.238239,
+   "pct_F_gt_0p2": 0.444277,
+   "pct_F_gt_0p255": 0.0,
+   "pct_cmd_sat": 0.408303,
+   "vbat_min": 3.278,
+   "vbat_max": 4.069,
+   "share_Fgt0p2_confirmed_by_raw": 89.068826,
+   "share_Fgt0p2_with_cmd_sat": 21.862348
+  },
+  {
+   "split": "test",
+   "rotor_samples": 77988,
+   "flights": 3,
+   "rpm_main_p50": 16811.667183,
+   "rpm_main_p99": 20499.16348,
+   "rpm_main_p999": 23197.344067,
+   "rpm_main_max": 23782.465126,
+   "rpm_raw_max": 23866.666667,
+   "F_main_max_N": 0.230735,
+   "pct_F_gt_0p2": 0.527004,
+   "pct_F_gt_0p255": 0.0,
+   "pct_cmd_sat": 0.303893,
+   "vbat_min": 3.394,
+   "vbat_max": 3.995,
+   "share_Fgt0p2_confirmed_by_raw": 90.26764,
+   "share_Fgt0p2_with_cmd_sat": 24.574209
+  }
+ ],
+ "replay_limit": {
+  "rpm": 25000.0,
+  "thrust_per_motor_N": 0.2549647803614751,
+  "t2w_at_limit": 2.3102483213181566,
+  "samples_above_limit": {
+   "fit": 0,
+   "val": 0,
+   "test": 0
+  },
+  "note": "giới hạn phục vụ replay, không phải trần phần cứng hay giới hạn action RL"
+ },
+ "cmd_to_rpm_lag_samples": {
+  "values": {
+   "1": 35,
+   "2": 5
+  },
+  "median": 1.0,
+  "note": "trễ hiệu dụng trên lưới 10 ms (dữ liệu 100 Hz), chưa phải hằng số cơ học"
+ }
+}

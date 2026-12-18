@@ -1,0 +1,41 @@
+KIEM TRA LAI ZIP PYBULLET - 22/11/2026
+
+Archive: C:\Users\Admin\Downloads\drone-xsim_nb06_2026-11-22.zip
+The original ZIP was read directly and was not modified. ZIP CRC passed.
+
+Confirmed resources:
+- Source: 23 files (22 Python files + README), consistent with the previously
+  checked notebook v2 payload and preserved snapshot.
+- RPM: checkpoints 20000/50000/100000/150000, 2 progress-log segments,
+  8 Monitor files, final.zip, policy.npz and all matching VecNormalize files.
+- CTBR: checkpoints 50000/100000/150000, 1 progress-log segment,
+  8 Monitor files, final.zip, policy.npz and all matching VecNormalize files.
+- Final model timesteps: RPM 151072; CTBR 151552.
+
+Actual SB3 load check:
+- PyTorch 2.14.1+cpu; stable-baselines3 2.9.2.
+- All 7 intermediate checkpoints + 2 final models loaded successfully.
+- All 9 matching VecNormalize files loaded successfully.
+- Each restored optimizer had 13 parameter states; tensor values were finite.
+- Critic networks were present; final-model critic predictions were finite.
+- Exported observation means and variances matched vecnorm_final.pkl exactly.
+
+NumPy-only inference:
+- Torch and SB3 imports deliberately blocked in a fresh process.
+- Each exported actor evaluated 2048 observations successfully.
+- Output shape (2048, 4), all finite, all actions within [-1, 1].
+- MLP: 22 -> 64 -> 64 -> 4; Tanh on the two hidden layers.
+- The output layer is linear followed by clipping to [-1, 1], not output Tanh.
+
+Deterministic SB3 vs NumPy action comparison on 2048 identical observations:
+- RPM maximum absolute error: 3.905849323970756e-7.
+- CTBR maximum absolute error: 5.117577751567737e-7.
+- Both passed the pre-existing 1e-6 parity threshold.
+
+Reading note: Monitor CSVs have no column header. Read with explicit r,l,t
+column names (and handle repeated headers/comments if combining other runs).
+
+Scope: verified model loading, stored optimizer/critic, normalization and
+actor inference. No PyBullet engine rollout or new PPO training was performed.
+
+Evidence: zip-recheck-numpy.json; zip-recheck-sb3.json; recheck_zip.py.

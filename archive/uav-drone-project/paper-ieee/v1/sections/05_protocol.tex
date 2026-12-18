@@ -1,0 +1,87 @@
+\subsection{Data Splits}\label{sec:splits}
+Every episode is defined by a reference trajectory and an initial perturbation drawn from a random stream seeded with a pair
+(split code, episode index). Different split codes yield independent streams, so training, validation, and test episodes cannot
+coincide. We use a validation split with 20 episodes per grid cell for screening and two test splits with 30 episodes per cell for
+confirmation: test$_4$ for H1 and test$_5$ for H2. Each test split was locked in the evaluation code and opened once.
+
+\subsection{Metrics}
+For every episode we record completion and the tracking error $\|\mathbf{e}_p\|$ over $t\in[1,10)$\,s, excluding the first second to
+remove the transient from the perturbed initial state. The primary metric is the flyable region $\Region$ of~\eqref{eq:region},
+computed per training seed from the completion rates of the 24 cells. Secondary metrics are the mean completion over the grid, the
+completion at the three anchor actuators, and $\mathrm{RMSE}_c$, the root-mean-square position error of completed episodes at the
+identified actuator, which measures precision where the vehicle actually operates. During checkpoint selection we additionally use
+$\mathrm{RMSE}_{\mathrm{pad}}$, in which the error after a termination is set to the 1\,m termination threshold, so that failures and
+imprecision enter one number.
+
+\subsection{Staged Protocol}
+Experiments proceeded in two screening stages on validation data and two confirmation stages on test data (Fig.~\ref{fig:protocol},
+Algorithm~\ref{alg:protocol}). The decision rules of each stage were written into the analysis code before the corresponding runs.
+
+\emph{G1 (screening, history length).} Nominal arms with $\NH\in\{4,8,16\}$ were trained with seeds 0 and 1 and compared with the
+existing $\NH=1$ policies of the same seeds. A candidate was valid if, at the identified actuator, its completion was at least 0.95
+and its $\mathrm{RMSE}_c$ exceeded that of $\NH=1$ by at most 1\,cm. The selected $\NH^\star$ was the valid candidate with the largest
+mean region (ties to the shorter history). Screening passed if $\NH^\star$ improved the region by at least two cells for both seeds.
+A slow-plant oracle with $\NH=8$ (two seeds, $2\times10^6$ steps) checked feasibility of the slowest anchor.
+
+\emph{G2 (screening, controls and DR).} With $\NH=8$ fixed, three arms were screened with seeds 0 and 1: the hover-filled control,
+the rotor-speed observation with $\NH=1$, and measured-range DR. Pre-set rules decided which configuration entered confirmation;
+DR was to be selected only if it completed at least 90\,\% of episodes at all three anchors and kept $\mathrm{RMSE}_c$ at the
+identified actuator within 1\,cm of nominal $\NH=8$.
+
+\emph{G3 (confirmation of H1).} Four arms were trained with five new seeds (100--104): nominal $\NH=1$, nominal $\NH=8$, DR, and the
+slow-plant oracle. All 20 actors were loaded from their checkpoints, verified, and frozen as a list of SHA-256 hashes before test$_4$
+was opened. The primary family compares nominal $\NH=8$ with $\NH=1$ on region, mean completion, and $\mathrm{RMSE}_c$. H1 is
+confirmed if the 95\,\% confidence interval of the region difference lies above zero, at least four of five seeds show a positive
+difference, and the Holm-adjusted $p$-value is below 0.05. A secondary family compares DR with nominal $\NH=8$ (region,
+$\mathrm{RMSE}_c$) and the oracle with nominal $\NH=8$ (completion at $(2,60)$). The same frozen nominal actors were also run at the
+three anchors in PyBullet and MuJoCo with matched vehicle and actuator parameters, as a descriptive cross-simulator check.
+
+\emph{G3b (confirmation of H2).} Because G3 contained no control for input size, we added the hover-filled arm with seeds 100--104
+and evaluated it together with the G3 nominal actors, whose hashes were checked against the G3 list, on the unused test$_5$.
+The primary family compares nominal $\NH=8$ with the hover-filled control on region and mean completion, with the same confirmation
+criterion. Secondary comparisons re-test H1 on the new episodes and compare the hover-filled control with $\NH=1$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_protocol}
+  \caption{Staged protocol. Screening uses only the validation split and seeds 0--1. Rules, arms, and tests are fixed, and actors
+  are frozen by hash, before each confirmation stage; test$_4$ and test$_5$ are disjoint and each is opened once. G3b reuses the
+  frozen G3 actors and adds the hover-filled control.}
+  \label{fig:protocol}
+\end{figure}
+
+\begin{algorithm}[t]
+\caption{Screening-then-confirmation protocol}\label{alg:protocol}
+\begin{algorithmic}[1]
+\Require arms $\mathcal{M}$, screening seeds $S_0$, confirmation seeds $S_1$, splits $\mathcal{D}_{\mathrm{val}},\mathcal{D}_{\mathrm{test}}$, grid $\mathcal{G}$
+\Ensure decision for each hypothesis, with intervals
+\For{each $m\in\mathcal{M}$ and $s\in S_0$}
+  \State train $\pi_{m,s}$; select checkpoint on $\mathcal{D}_{\mathrm{val}}$ (Section~\ref{sec:method})
+  \State compute $\Region(\pi_{m,s})$ on $\mathcal{D}_{\mathrm{val}}\times\mathcal{G}$
+\EndFor
+\State apply screening rules; write confirmation arms $\mathcal{M}^\star$, tests, and criteria to code
+\For{each $m\in\mathcal{M}^\star$ and $s\in S_1$}
+  \State train $\pi_{m,s}$; select checkpoint on $\mathcal{D}_{\mathrm{val}}$
+\EndFor
+\State load every checkpoint, verify, and store $H\gets\{\mathrm{SHA256}(\pi_{m,s})\}$
+\State open $\mathcal{D}_{\mathrm{test}}$ once; evaluate all $\pi_{m,s}$ on $\mathcal{D}_{\mathrm{test}}\times\mathcal{G}$
+\State check that evaluated actors match $H$ and that every cell has all episodes
+\State compute paired differences over $S_1$, bootstrap CIs, $p$-values; apply Holm per family
+\State \Return decisions by the pre-registered criteria
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Statistical Analysis}
+The unit of analysis is the training seed. For each comparison we form the seed-wise differences $\delta_s$ between two arms trained
+with the same seed and report their mean, a 95\,\% percentile bootstrap interval over seeds ($10^4$
+resamples)~\cite{efron1994bootstrap}, and the number of positive differences. The $p$-value entering the Holm
+correction~\cite{holm1979simple} is that of a one-sample $t$-test on $\delta_s$, as fixed in the analysis plan; we also report the
+exact sign-flip $p$-value, whose smallest attainable value with five seeds is $2/2^5=0.0625$. Corrections are applied within each
+family.
+
+\subsection{Integrity Checks and Compute}
+Each exported actor had to reproduce the actions of its training checkpoint within $10^{-5}$ (maximum observed difference
+$1.1\times10^{-6}$). Evaluation refused to run on a locked split unless explicitly unlocked, refused mixtures of observation designs,
+and checked coverage (every cell with its full episode count) and duplicates before any statistic was computed. In total
+39 runs were trained for G1--G3b and 38\,520 evaluation episodes were simulated with zero duplicates. One run of $10^6$ steps takes about
+0.85\,h on a two-core cloud CPU.

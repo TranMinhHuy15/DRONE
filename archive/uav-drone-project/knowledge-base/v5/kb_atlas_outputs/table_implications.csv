@@ -1,0 +1,7 @@
+cơ_chế,so_sánh,dữ_liệu_nhận_dạng,can_thiệp_trong_sim,ưu_tiên
+M4 drag,hàng M4 của ma trận (cùng định nghĩa ở thật và sim),"NanoBench calibration, IDSIA train",drag tuyến tính c (PyBullet: PYB_DRAG hoặc lực ngoài; MuJoCo: MJC_DRAG),cao
+M2 actuator,"chỉ M2a (lệnh → RPM) so được giữa IDSIA và Crazyflow; M2b, M2c chưa có cặp thật–sim cùng đầu ra","IDSIA raw (lệnh + eRPM), NanoBench multisine",lọc bậc 1 + trễ trên lệnh RPM (PyBullet/MuJoCo); chỉnh rotor_dyn_coef (Crazyflow),cao
+M3b quán tính rotor,hàng M3b,IDSIA,thêm τ_z = Σ s_i J_r ω̇_i (PyBullet/MuJoCo),trung bình
+"M1 lực đẩy, pin","M1a (T/W), M1b (RPM), M1c (điện áp) là ba feature khác nhau","NanoBench calibration, IDSIA train",matched: khớp T/W và hover; biên lực đẩy theo Vbat,trung bình
+M3 yaw k_M,hàng M3 (R² yaw thật thấp),"IDSIA (với M3b), NanoBench multisine",quét κ,trung bình
+M6 ground effect,chỉ định tính,không đủ,chỉ quét độ nhạy,thấp

@@ -1,0 +1,17 @@
+run,family,split,rows_raw,dur_raw_s,flying_frac_raw,vbat_start,vbat_end,main_run,rows_main,dur_main_s,raw_offset,align_corr
+chirp_20251017_run1,chirp,train,6533,65.32,1.0,3.639,3.673,chirp_20251017_run1,6000.0,59.99,252.0,1.0
+chirp_20251017_run2,chirp,train,6505,65.04,1.0,3.587,3.626,chirp_20251017_run2,6000.0,59.99,247.0,1.0
+chirp_20251017_run3,chirp,train,6481,64.8,1.0,3.56,3.563,chirp_20251017_run3,6000.0,59.99,247.0,1.0
+chirp_20251017_run4,chirp,train,6490,64.89,1.0,3.967,3.9,chirp_20251017_run4,6000.0,59.99,250.0,1.0
+melon_20251017_run1,melon,test,6995,69.94,1.0,3.782,3.745,melon_20251017_run1,6499.0,64.98,247.0,1.0
+melon_20251017_run2,melon,test,6994,69.93,1.0,3.893,3.816,melon_20251017_run2,6499.0,64.98,243.0,1.0
+melon_20251017_run3,melon,test,6983,69.82,1.0,3.753,3.71,melon_20251017_run3,6499.0,64.98,249.0,1.0
+random_20251017_run1,random,train,6419,64.18,1.0,3.832,3.621,random_20251017_run1,6000.0,59.99,254.0,1.0
+random_20251017_run2,random,train,6538,65.37,1.0,3.702,3.695,random_20251017_run2,6000.0,59.99,250.0,1.0
+random_20251017_run3,random,train,6597,65.96,1.0,3.61,3.636,random_20251017_run3,6000.0,59.99,249.0,1.0
+random_20251017_run4,random,train,6602,66.01,1.0,3.547,3.584,random_20251017_run4,5999.0,59.98,254.0,1.0
+square_20251017_run1,square,không có trong main,6973,69.72,0.475,3.953,3.787,,,,,
+square_20251017_run2,square,train,2310,23.09,1.0,3.731,3.615,square_20251017_run2,1900.0,18.99,239.0,1.0
+square_20251017_run3,square,train,2495,24.94,1.0,3.607,3.673,square_20251017_run3,1900.0,18.99,244.0,1.0
+square_20251017_run4,square,train,2499,24.98,1.0,3.576,3.652,square_20251017_run4,1900.0,18.99,249.0,1.0
+square_20251017_run5,square,train,2484,24.83,1.0,3.558,3.631,square_20251017_run1,1900.0,18.99,249.0,0.999

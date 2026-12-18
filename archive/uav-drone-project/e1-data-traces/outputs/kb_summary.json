@@ -1,0 +1,113 @@
+{
+ "notebook": "e1_data_traces",
+ "python": "3.13.18",
+ "figures": [
+  "mask_fractions.png",
+  "example_traces.png"
+ ],
+ "tables": [
+  "trace_schema",
+  "g2_checks",
+  "nanobench_manifest_summary",
+  "idsia_manifest",
+  "trace_warnings"
+ ],
+ "checks": {
+  "gate_G2": "PASS"
+ },
+ "asserts": {
+  "gate_G2": {
+   "pass": true,
+   "value": "PASS",
+   "expect": "PASS",
+   "rtol": null,
+   "atol": null,
+   "note": ""
+  }
+ },
+ "asserts_failed": [],
+ "kb": {
+  "g2": {
+   "gate_G2": "PASS",
+   "mandatory_passed": 9,
+   "mandatory_total": 9,
+   "traces": 102,
+   "raw_merged": true
+  },
+  "findings": {
+   "idsia_vel_lag_ms": {
+    "melon_20251017_run1": 0.0,
+    "melon_20251017_run2": 0.0,
+    "melon_20251017_run3": 0.0,
+    "chirp_20251017_run1": 9.999999999999787,
+    "chirp_20251017_run2": 9.999999999999787,
+    "chirp_20251017_run3": 9.999999999999787,
+    "chirp_20251017_run4": 9.999999999999787,
+    "random_20251017_run1": 0.0,
+    "random_20251017_run2": 9.999999999999787,
+    "random_20251017_run3": 0.0,
+    "random_20251017_run4": 0.0,
+    "square_20251017_run1": 19.99999999999602,
+    "square_20251017_run2": 19.999999999999574,
+    "square_20251017_run3": 19.999999999999574,
+    "square_20251017_run4": 19.999999999999574
+   },
+   "warnings": [
+    {
+     "dataset": "nanobench",
+     "flight": "B7_oval_slow_rep1",
+     "failed": "vel≈dpos/dt trong mask velocity (độ trễ của vel)",
+     "warnings": "",
+     "vel_lag_ms": 0.0,
+     "vel_corr_all": 0.8168881163290703,
+     "time_gaps": 0
+    },
+    {
+     "dataset": "nanobench",
+     "flight": "C4_battery_drain_rep2",
+     "failed": "",
+     "warnings": "t_đều (≥ 99% bước = dt trung vị; khoảng trống log là cảnh báo)",
+     "vel_lag_ms": 0.0,
+     "vel_corr_all": 0.998490555601264,
+     "time_gaps": 797
+    },
+    {
+     "dataset": "idsia",
+     "flight": "square_20251017_run1",
+     "failed": "",
+     "warnings": "tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s",
+     "vel_lag_ms": 19.99999999999602,
+     "vel_corr_all": 0.9703257368114981,
+     "time_gaps": 0
+    },
+    {
+     "dataset": "idsia",
+     "flight": "square_20251017_run2",
+     "failed": "",
+     "warnings": "tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s",
+     "vel_lag_ms": 19.999999999999574,
+     "vel_corr_all": 0.9422298714025977,
+     "time_gaps": 0
+    },
+    {
+     "dataset": "idsia",
+     "flight": "square_20251017_run3",
+     "failed": "",
+     "warnings": "tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s",
+     "vel_lag_ms": 19.999999999999574,
+     "vel_corr_all": 0.9706139918419346,
+     "time_gaps": 0
+    },
+    {
+     "dataset": "idsia",
+     "flight": "square_20251017_run4",
+     "failed": "",
+     "warnings": "tỉ lệ mẫu vel lệch đạo hàm vị trí > 0,3 m/s",
+     "vel_lag_ms": 19.999999999999574,
+     "vel_corr_all": 0.9763681616792759,
+     "time_gaps": 0
+    }
+   ]
+  }
+ }
+}

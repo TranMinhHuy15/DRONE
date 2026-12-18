@@ -1,0 +1,172 @@
+[
+  {
+    "name": "AUDIT_REPORT.html",
+    "bytes": 21510,
+    "sha256": "F2DC71E11C93FFB774E3B14FB9B6C64C9C91864094628B8B49E01EE51C8B8AFB"
+  },
+  {
+    "name": "BENCHMARK_SCORECARD.txt",
+    "bytes": 4251,
+    "sha256": "EC3A6B821D619690E31FFA23E83BCCA70D01EDA18CCE84BF3C81EE5BCCC58C6B"
+  },
+  {
+    "name": "benchmark-scorecard.json",
+    "bytes": 8956,
+    "sha256": "48B62E9DB5CA9D710983CF09173B59FDEF668F4607EEBD9BD65553BCF992F507"
+  },
+  {
+    "name": "build_audit_report.py",
+    "bytes": 21372,
+    "sha256": "326A6378C83CB02BDEA54C38A51AA16F874E209E2150A667A24C0A85684182F7"
+  },
+  {
+    "name": "build_benchmark_scorecard.py",
+    "bytes": 6542,
+    "sha256": "AB78E3905EC58EB23B1EB61C74DC2A4B80CE16025C238E1BEBEDCCD017B2EE7E"
+  },
+  {
+    "name": "crazyflow-2606.01478v3.pdf.txt",
+    "bytes": 122826,
+    "sha256": "D8D83617C601E78FF298DC31B204D1D133DB7809F31C6B7F314F40869ED524CB"
+  },
+  {
+    "name": "crazyflow-table1.png",
+    "bytes": 288093,
+    "sha256": "7C073CA4D46DD947E007AD6F743F142D65F5B58F4FFF45929E03B714690A5681"
+  },
+  {
+    "name": "fetch_audit_sources.ps1",
+    "bytes": 2325,
+    "sha256": "A40678770ACC3864E1E5F6A6F39AD76089AC46E587EE971032E717341D9CCF07"
+  },
+  {
+    "name": "finalize_paper_audit.ps1",
+    "bytes": 6724,
+    "sha256": "48765E26312E5BBB49BB87F0F6122D75F0081B0378F8DE3D8138429D42DF0673"
+  },
+  {
+    "name": "findings.json",
+    "bytes": 9382,
+    "sha256": "F203B0270732EA5AFBBA67354E4A8C5ABA3CEF863A2667B5C210B873676FB235"
+  },
+  {
+    "name": "idsia-2512.14450.pdf.txt",
+    "bytes": 64980,
+    "sha256": "FB9B9C42555ED648587DF3984D0DD380BA25F7AD6DB1155F7747D5A7354F46C5"
+  },
+  {
+    "name": "idsia-independent.json",
+    "bytes": 1315,
+    "sha256": "914419001BC284B916889821242A508A9F02F29004223C2D0FD1C874DA27462D"
+  },
+  {
+    "name": "independent_audit.py",
+    "bytes": 15663,
+    "sha256": "F58DB94A61F8306A6CEA84B5D25D2024715199D23CCC406CEE546E59572D8E0E"
+  },
+  {
+    "name": "lag-diagnostic.json",
+    "bytes": 13200,
+    "sha256": "58F8F2F6ADDFF29C177EC9C14F1B1FA60C6E76B953413371E3ADAABE45A9AA3D"
+  },
+  {
+    "name": "mujoco-2606.08039v1.pdf.txt",
+    "bytes": 41198,
+    "sha256": "BDB75AB5E8BF36C30BDDD048870F0C9F72C33504EA69CAEB1F5783FAD3F81890"
+  },
+  {
+    "name": "mujoco-page-14.png",
+    "bytes": 260462,
+    "sha256": "820BE70C076E14F52D8750FC0EABC96DFD7D03232174418BD983D1F515395CC5"
+  },
+  {
+    "name": "mujoco-page-15.png",
+    "bytes": 218190,
+    "sha256": "5FAF65F4A7DFCCEB21B617DD67D9F1660773389B09A11345BC7CA8308381580D"
+  },
+  {
+    "name": "nanobench-2603.09908.pdf.txt",
+    "bytes": 45945,
+    "sha256": "BF46B9D561CDC8674EB8A9BC1C7B3A4738079C5F49A39498863008AD3FA5D172"
+  },
+  {
+    "name": "nanobench-independent.json",
+    "bytes": 17622,
+    "sha256": "A0EBF938551D8F2AE60C040EF7A5925B1266A1DE62F0501D47A649F594955CF4"
+  },
+  {
+    "name": "paper-2103.02142.txt",
+    "bytes": 5078,
+    "sha256": "E55701954EB67AAB6B4B1F5941B1877FA0392421058FB923DE8B21CDFEFF9C2F"
+  },
+  {
+    "name": "paper-2512.14450.txt",
+    "bytes": 56202,
+    "sha256": "F9874E856171B0C82FE7AB0DF22040B2A824D96B1AF51A0249DA06011007C6C6"
+  },
+  {
+    "name": "paper-2603.09908.txt",
+    "bytes": 54470,
+    "sha256": "1126480BD3E61228F9D2DA8855D0EB95CB35EE062CF792AEE1C299B50FFD333A"
+  },
+  {
+    "name": "paper-2606.01478v3.txt",
+    "bytes": 100731,
+    "sha256": "C168A4F8BE34C739FDCAC88D3C7204330FC8E6979C2C9084280C798EBA6954E9"
+  },
+  {
+    "name": "paper-2606.08039v1.txt",
+    "bytes": 45129,
+    "sha256": "431EB75B84D8DED6ADBAF9A59F846D47E7B9ED83F0A2D9769B4C1F194A67B09A"
+  },
+  {
+    "name": "prepare_paper_audit.ps1",
+    "bytes": 4114,
+    "sha256": "8868529FE9CA2E257FB14B061771EE996739D5B36DC4C820D079D0A60349DFD3"
+  },
+  {
+    "name": "pybullet-2103.02142v3.pdf.txt",
+    "bytes": 41839,
+    "sha256": "B5253AD3572E9A88D10BC8C5B77BCF26C0616E6D2A438DA5DD1F749059C69F5E"
+  },
+  {
+    "name": "recheck_zip.py",
+    "bytes": 8720,
+    "sha256": "5B99AEBDB286300F88265CF2816C00332ECB4427ED4C6D67E851B80BA2B750F0"
+  },
+  {
+    "name": "runtime-cf.json",
+    "bytes": 9723,
+    "sha256": "58B4A6D5DC34382F461E6FDB3F5A7BDF1572387491AA005876E896448DB49E7C"
+  },
+  {
+    "name": "runtime-mj.json",
+    "bytes": 10308,
+    "sha256": "F70090529AF752A50907C5466146127408960B5C00A5C3E15C2E6C8FA9457AC8"
+  },
+  {
+    "name": "runtime-versions.json",
+    "bytes": 484,
+    "sha256": "A94C2D0A66F49B6DB249EB9BDAE02C0D29AEE873158C8702E2582429A674DF4A"
+  },
+  {
+    "name": "static.json",
+    "bytes": 8769,
+    "sha256": "5856A85F5E28968C8EEE2F01396C292EA9253E5C54BA08F05A36B0FA85409A46"
+  },
+  {
+    "name": "ZIP_RECHECK.txt",
+    "bytes": 2078,
+    "sha256": "F1F202FE51C74ABFB005B7A8E4578F0C81D3C3859C9DBB119A6A82488F26729E"
+  },
+  {
+    "name": "zip-recheck-numpy.json",
+    "bytes": 10727,
+    "sha256": "9434AF644C48A04D389763DF797C6BC5098932235EE4985D63EA9C43BB5F591F"
+  },
+  {
+    "name": "zip-recheck-sb3.json",
+    "bytes": 3988,
+    "sha256": "C5DA2D9F542AB2157EAE82E1B60929F2069DFFB2218C72C0689C3D7E9AC2C8FD"
+  }
+]

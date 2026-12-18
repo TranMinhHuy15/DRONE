@@ -1,0 +1,11 @@
+tên,loại,phiên_bản,drone,nội_dung,license,notebook
+NanoBench,dữ liệu,934a1ab,"CF2.1 brushed, 40,85 g","107 CSV (87 khác nhau), 52 cột, 100 Hz: Vicon, IMU, EKF, PWM, PID, setpoint, Vbat",BSD-3,kb_data_nanobench
+IDSIA main,dữ liệu,2d921b5,"CF2.1 Brushless, 45 g (code)","15 CSV, 21 cột: trạng thái + tốc độ rotor đo; train chirp/random/square, test melon",không có,kb_data_idsia
+IDSIA dev raw,dữ liệu,f17f6b3,như trên,"16 CSV, 70 cột: thêm lệnh motor, eRPM, Vbat, setpoint, cờ",không có,kb_data_idsia
+gym-pybullet-drones,simulator,781e434,CF2X 27 g,"Bullet/DYN; tùy chọn GND, DRAG, DW",MIT,kb_sim_pybullet
+MuJoCo-Drones-Gym,simulator,664e736,CF2X 27 g (chép pybullet),"MuJoCo/DYN; chất lưu bật; tùy chọn GND, DRAG, DW; ảnh gương",xem repo,kb_sim_mujoco
+Crazyflow,simulator,aa54a0e,"cf2x_L250/P250/T350, cf21B_500","JAX; first_principles có động học rotor, drag, quán tính rotor",MIT,kb_sim_crazyflow
+NanoBench (arXiv 2603.09908),paper,IROS 2026,CF2.1 brushed,"Task 1 sysid, Task 2 control",—,kb_data_nanobench §14
+"IDSIA sysid (CEP 172, 2026)",paper,—,CF2.1 Brushless,"naive/physics/residual/phys+res/LSTM, MAE h = 50",—,kb_data_idsia §13
+Crazyflow (Schuck et al. 2026),paper,—,nhiều,Bảng 1 sai số sim vs thật (mm),—,atlas §4
+MuJoCo-Drones-Gym,paper,—,CF2X,"vòng tròn đứng R = 0,3 m: sai số TB 0,7 cm, đỉnh 3,5 cm",—,atlas §4

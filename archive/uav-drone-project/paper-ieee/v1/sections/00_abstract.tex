@@ -1,0 +1,19 @@
+\begin{abstract}
+Reinforcement-learning policies that command the motors of a nano-quadrotor are sensitive to the speed of the actuators
+they were trained with. We identify the command-to-rotor-speed dynamics of a Crazyflie~2.1 Brushless from public
+flight logs (one 10\,ms step of delay and a 30\,ms first-order lag) and find that the default motor model of a widely used
+simulator is about twice as slow. To measure robustness to this mismatch we define the flyable region of a policy as the
+number of cells, on a $4\times6$ grid of delays and time constants, in which it completes a 10\,s trajectory-tracking task in at
+least 90\,\% of episodes. A proximal-policy-optimization policy that observes only its last action flies 9.4 of 24 cells.
+Adding the previous eight actions to the observation widens the region by 5.0 cells (95\,\% CI 3.8--6.2; five of five
+training seeds; Holm-adjusted $p=0.004$) on a test split opened once, after all rules were fixed.
+A control with the same input size but uninformative history gains nothing ($-0.2$ cells), so the improvement comes from the
+content of the history rather than from a larger input ($+5.2$ cells, $p=0.006$). The wider envelope costs precision:
+tracking error at the measured actuator rises from 2.3 to 5.6\,cm. Randomizing the actuator during training covers 19.2
+cells at 12.3\,cm error, and no policy trained on the nominal plant flies the Crazyflow-native actuator with two delay steps. All results are simulated with
+actuator parameters from real flight data; no hardware flight is reported.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Aerial systems, reinforcement learning, nano-quadrotor, actuator dynamics, partial observability, robustness evaluation.
+\end{IEEEkeywords}

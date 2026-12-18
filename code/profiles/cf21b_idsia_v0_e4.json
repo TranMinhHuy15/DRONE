@@ -1,0 +1,159 @@
+{
+ "vehicle_id": "cf21b_idsia_v0",
+ "doc": "Hồ sơ E4 (protocol v1.1 §4.2): bản sao cf21b_idsia_v0.json + biến thể ablation một cơ chế. Hồ sơ pilot không sửa (giữ fingerprint).",
+ "split_version": "v5-2026-11-25",
+ "mass_kg": {
+  "value": 0.045,
+  "label": "reported",
+  "source": "IDSIA §4.1"
+ },
+ "g": 9.81,
+ "L_xy_m": {
+  "value": 0.03535,
+  "label": "reported",
+  "source": "IDSIA Fig. 2 (khoảng cách vuông góc tới trục)"
+ },
+ "kF_rads": {
+  "value": 3.72e-08,
+  "label": "fit (IDSIA, tham chiếu)",
+  "source": "IDSIA §6.3 Eq. 21; dự án fit 9 chuyến: 3.744e-8"
+ },
+ "yaw_sign": {
+  "value": [
+   -1,
+   1,
+   -1,
+   1
+  ],
+  "label": "measured",
+  "source": "IDSIA Eq. 5; dữ liệu fit; mixing Crazyflow"
+ },
+ "rpm_limit_replay": {
+  "value": 25000,
+  "label": "chosen",
+  "note": "chỉ cho replay; 0 mẫu vượt ở fit/val/test"
+ },
+ "variants": {
+  "nominal_idsia": {
+   "J_diag": {
+    "value": [
+     2.3951e-05,
+     2.3951e-05,
+     3.2347e-05
+    ],
+    "label": "prior",
+    "source": "IDSIA §4.1 (lấy từ Crazyflow bản cũ)"
+   },
+   "kM_rads": {
+    "value": 7.73e-11,
+    "label": "fit (IDSIA)",
+    "source": "IDSIA §6.3 Eq. 22, fit với J ở trên"
+   }
+  },
+  "sens_cf21b": {
+   "J_diag": {
+    "value": [
+     2.5e-05,
+     2.8e-05,
+     4.9e-05
+    ],
+    "label": "prior",
+    "source": "Crazyflow params.toml [cf21B_500] @aa54a0e"
+   },
+   "kM_rpm": {
+    "value": 2.5528881555499814e-12,
+    "label": "derived",
+    "source": "fit bậc 2 thuần của rpm2torque cf21B_500 = [0, 1.6589e-9, 2.4693e-12] trên 12k–24k RPM (sai lệch ≤ 2,1%), để ba sim cùng dạng k·Ω²"
+   }
+  },
+  "J_only_cf21b": {
+   "J_diag": {
+    "value": [
+     2.5e-05,
+     2.8e-05,
+     4.9e-05
+    ],
+    "label": "prior",
+    "source": "Crazyflow params.toml [cf21B_500] @aa54a0e"
+   },
+   "kM_rads": {
+    "value": 7.73e-11,
+    "label": "fit (IDSIA)",
+    "source": "IDSIA §6.3 Eq. 22, fit với J ở trên"
+   },
+   "label_variant": "ablation E4: chỉ J lấy từ sens_cf21b, kM giữ nominal_idsia"
+  },
+  "kM_only_cf21b": {
+   "J_diag": {
+    "value": [
+     2.3951e-05,
+     2.3951e-05,
+     3.2347e-05
+    ],
+    "label": "prior",
+    "source": "IDSIA §4.1 (lấy từ Crazyflow bản cũ)"
+   },
+   "kM_rpm": {
+    "value": 2.5528881555499814e-12,
+    "label": "derived",
+    "source": "fit bậc 2 thuần của rpm2torque cf21B_500 = [0, 1.6589e-9, 2.4693e-12] trên 12k–24k RPM (sai lệch ≤ 2,1%), để ba sim cùng dạng k·Ω²"
+   },
+   "label_variant": "ablation E4: chỉ kM lấy từ sens_cf21b, J giữ nominal_idsia"
+  }
+ },
+ "matched_mode": {
+  "drag": "off",
+  "ground_effect": "off",
+  "downwash": "off",
+  "rotor_inertia": 0.0,
+  "rotor_dynamics": "none (đường RPM đo: RPM giữ bậc thang mỗi bước điều khiển)",
+  "fluid": "off",
+  "bullet_damping": "off"
+ },
+ "actuator_cmd_path": {
+  "label": "fit (dự án, kb v5.1, split fit + raw_only_fit)",
+  "source": "knowledge-base/v5/kb_data_idsia_outputs/table_m2_cmd_to_rpm_model_per_motor.csv; kb_summary checks m2_delay_ms=10, m2_tau_ms=30",
+  "input": "m*_thrust raw (0–1), 100 Hz",
+  "timestep_s": 0.01,
+  "delay_samples": 1,
+  "tau_s": 0.03,
+  "per_motor_rad_s": [
+   {
+    "motor": "m1",
+    "gain": 1903.8681111755968,
+    "offset": 541.9414678138162
+   },
+   {
+    "motor": "m2",
+    "gain": 1891.256572140011,
+    "offset": 574.9804420384298
+   },
+   {
+    "motor": "m3",
+    "gain": 1902.3576624712084,
+    "offset": 535.8451280088568
+   },
+   {
+    "motor": "m4",
+    "gain": 1861.6738601840825,
+    "offset": 542.5156483989294
+   }
+  ],
+  "validity": [
+   0.16,
+   0.99
+  ],
+  "r2_val_per_motor": 0.7128,
+  "note": "τ, d là hiệu dụng trên lưới 10 ms; chỉ dùng cho đường lệnh (tracking pilot), KHÔNG dùng khi replay RPM đo"
+ },
+ "drag_body_effective": {
+  "cx": 0.35217704827753243,
+  "cy": 0.3275311760138072,
+  "unit": "1/s",
+  "form": "F_body = -mass * [cx*vx_body, cy*vy_body, 0]; v_body = R^T v_world (vận tốc tâm khối, không gió)",
+  "label": "mô hình hiệu dụng đã fit (KHÔNG phải tham số vật lý đo trực tiếp)",
+  "source": "replay_fingerprint.drag_reference v2: chỉ dữ liệu FIT 9 chuyến, mask velocity, sai phân vận tốc trên [k,k+1]; KB v5.1: 0,353/0,325",
+  "default_enabled": false,
+  "note": "bật bằng load_vehicle(..., drag=True); bản không drag giữ làm đối chứng; không cộng chung với drag native của sim"
+ }
+}
